@@ -1,6 +1,7 @@
 from typing import Optional
 from langchain_huggingface import HuggingFaceEmbeddings
 from app.core.config import settings
+from app.core.logging import logger
 
 
 class EmbeddingService:
@@ -24,17 +25,17 @@ class EmbeddingService:
 
         for model_name in models_to_try:
             try:
-                print(f"Attempting to load embedding model: {model_name}")
+                logger.info(f"Loading embedding model: {model_name}")
                 self._model = HuggingFaceEmbeddings(
                     model_name=model_name,
                     model_kwargs={"device": "cpu"},
                     encode_kwargs={"normalize_embeddings": True},
                 )
                 self.active_model_name = model_name
-                print(f"Successfully loaded embedding model: {model_name}")
+                logger.info(f"Loaded embedding model: {model_name}")
                 return self._model
             except Exception as e:
-                print(f"Failed to load {model_name}: {e}. Trying fallback...")
+                logger.warning(f"Failed to load {model_name}: {e}. Trying fallback...")
 
         raise RuntimeError("Could not initialize primary or fallback embedding models.")
 
