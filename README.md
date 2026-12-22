@@ -185,11 +185,20 @@ Share of questions where the evidence is in the context sent to the LLM (hit@k):
 
 | Retrieval mode | Test (107 questions) | Unseen validation (89 questions) |
 | --- | --- | --- |
-| Dense only | 82.2% | 73.0% |
-| BM25 only | 77.6% | 73.0% |
-| **Hybrid (default)** | **85.0%** | **78.7%** |
+| Dense only | 82.2% (74-88%) | 73.0% (63-81%) |
+| BM25 only | 77.6% (69-84%) | 73.0% (63-81%) |
+| **Hybrid (default)** | **85.0% (77-91%)** | **78.7% (69-86%)** |
 
-Limits: QASPER covers NLP papers only, and scores vary by several points between paper samples.
+Answers are graded by a judge LLM from a different model family (`qwen3.8-27b`) against QASPER's human answers, on 28 answerable test questions:
+
+| Measure | Result |
+| --- | --- |
+| Correct | 85.7% (68-94%) |
+| Fully grounded in the retrieved passages | 92.0% (75-98%), none ungrounded |
+| Refused although answerable | 10.7% (4-27%) |
+| Cited sources that do not exist | 0% |
+
+Ranges in brackets are 95% intervals. The samples are small (tens of questions) because of the free API tier and a CPU-only laptop, and QASPER covers NLP papers only. See [`OPTIMIZATIONS.md`](OPTIMIZATIONS.md) section 11 for what these numbers can and cannot support.
 
 How it works and how to run it: [`eval/README.md`](eval/README.md). Design decisions and the alternatives considered: [`OPTIMIZATIONS.md`](OPTIMIZATIONS.md).
 

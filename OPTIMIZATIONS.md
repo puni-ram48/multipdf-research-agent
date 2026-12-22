@@ -15,6 +15,8 @@ This document details the step-by-step engineering challenges, debugging process
 7. **Retrieval Evaluation on QASPER**
 8. **Out-of-Memory Crashes During Embedding**
 9. **Hybrid Search (BM25 + Dense with Reciprocal Rank Fusion)**
+10. **Answer Evaluation (LLM-as-Judge on QASPER)**
+11. **How Much to Trust These Numbers (Sample Size and Constraints)**
 
 ---
 
@@ -265,4 +267,108 @@ Hybrid was chosen by comparing three modes on the same test papers it was report
 | Learned sparse retrieval (SPLADE) | Another large model to load on CPU next to `bge-large` and Docling, right after memory problems on a 16 GB machine |
 | LLM query expansion (multi-query, HyDE) | Costs LLM tokens on every question, against a ~200K tokens/day free tier |
 | Cross-encoder reranker (e.g. `bge-reranker-base`) | The most promising next step for the remaining misses and for hit@1 (~33-36%), but it scores every (question, chunk) pair with a transformer, adding CPU latency per question. It should be measured with this evaluation before being adopted |
+
+---
+
+## 10. Answer Evaluation (LLM-as-Judge on QASPER)
+
+### 🚨 Problem
+
+Retrieval scores say whether the evidence reached the LLM, but not whether the answer is right. The app's keyword-overlap "grounding" score is a heuristic: it gave a correct answer 53%.
+
+### 🛠️ What was built
+
+`eval/qasper_answers.py` uses the 30 QASPER test papers already cached by the retrieval evaluation. It takes one answerable question per paper (one that every annotator answered), plus every question all annotators marked unanswerable: 32 questions in total. For each one it:
+
+1. generates the answer with the app's real pipeline (hybrid retrieval, `gpt-oss-120b`), without writing to Postgres;
+2. checks without an LLM: refusals, and whether every cited `[S#]` exists;
+3. asks a judge LLM to grade **correctness** against QASPER's human answers, and **groundedness**: is every claim supported by the passages the app retrieved?
+4. sanity-checks the judge by having it grade one human annotator's answer against another's.
+
+Generations and judgments are cached, so hitting a rate limit loses nothing.
+
+### 📊 Result (test split, 28 answerable + 4 unanswerable questions)
+
+| Measure | Result |
+| --- | --- |
+| Correct | **85.7%** (24/28) |
+| Partially correct / incorrect | 7.1% / 7.1% |
+| Fully grounded (answers that were not refusals) | **92.0%** (23/25) |
+| Not grounded | **0%** (0/25) |
+| Refused although answerable | 10.7% (3/28) |
+| Answers with a citation / citing a non-existent source | 88.0% / 0% |
+| Correct when the evidence was retrieved / not retrieved | 87.0% (20/23) / 80.0% (4/5) |
+| Judge sanity check (human vs human graded correct) | 80% (8/10) |
+| Standard QASPER Answer-F1 | 0.121 |
+
+* **No ungrounded answers**: every answer that made claims was fully or mostly supported by the retrieved passages. This is the property the project was built for.
+* **The main weakness is over-caution, not hallucination**: both "incorrect" answers are refusals ("This information is not available..."). In one of them the evidence *was* retrieved, so the LLM declined to infer a Yes/No answer the passages supported.
+* **The judge is not too strict**: it marks 80% of human-vs-human answers correct (QASPER annotators often disagree), and the system scores 85.7%. So the system's answers are about as close to the references as another human's.
+* **Unanswerable questions are ambiguous**: the system refused 1 of 4. Of the 3 it answered, 2 were fully grounded inferences, e.g. "Do they evaluate only on English datasets?" → "Yes, only the English Ritter dataset [S2][S3]". QASPER marks a question unanswerable when the paper does not state the answer explicitly. With 4 questions this is indicative only.
+* **The old heuristic separates grounded from not-fully-grounded answers only weakly** (0.76 vs 0.58 on average, with only 2 answers in the second group). It is kept in the UI as a rough signal and clearly labelled as such.
+
+### 🐛 Found while building it
+
+* **Citation format**: gpt-oss sometimes cites as `【S1†L1-L3】`. The citation cleaner did not recognise it, so those answers showed no usable citation. It now handles the line-marker variant (a model output format, so the fix applies to every user).
+* **Groq free tier is 100 requests/day per model** (and 8K tokens/minute), not the 1,000/day reported by several guides. Evaluation size is planned around that, and the app's own use shares the same budget.
+* **Refusals were first scored as "not grounded"**. A refusal makes no claims, so grounding and citations are now measured on non-refusal answers only. This changed "not grounded" from 7.1% to 0%: a scoring bug, not a system change.
+
+### 🤔 Choices and the alternatives not taken
+
+| Decision | Chosen | Not chosen, and why |
+| --- | --- | --- |
+| Judge model | **`qwen3.8-27b`**, a different model family from the generator | **`gpt-oss-20b`/`-120b`**: models tend to rate their own family's answers favourably. **A paid frontier model**: no budget; the sanity check shows Qwen is usable |
+| Main correctness metric | **LLM judge** (correct / partial / incorrect) | **QASPER Answer-F1** alone: token overlap with short reference answers, so a correct, explained, cited answer scores ~0.12. Still reported for comparison with the literature |
+| Grounding metric | **One combined judge call** per question (correctness + groundedness) | **RAGAS**: faithfulness alone makes several LLM calls per question (claim extraction, then verification), which would exhaust 100 requests/day on a handful of questions, and it adds a dependency |
+| Question selection | **One fully-answerable question per paper** | **All 107 answerable questions**: over the daily request limit; one per paper also spreads the sample across 30 papers instead of a few long ones. Questions where annotators disagree on answerability are excluded |
+| Refusal check | **Exact refusal sentence** from the prompt, no LLM | **Judge-detected refusals**: costs requests; the prompt fixes the wording, so string matching is exact |
+
+### Next candidate
+
+The over-caution finding points at the generation prompt ("If the answer is not contained within the sources, say...") being applied too strictly to Yes/No questions. Following the protocol in section 9, any prompt change must be decided on validation papers and confirmed on test papers, since 3 refusals out of 28 is a small sample.
+
+---
+
+## 11. How Much to Trust These Numbers (Sample Size and Constraints)
+
+### 🚨 Problem
+
+Every result above comes from tens of questions, not thousands. A single percentage such as "85.7% correct" hides how much it could move with a different sample.
+
+### 🛠️ What was added
+
+Every report now shows a **95% range** (Wilson score interval) next to each rate. That is the range the true rate likely lies in, given the sample size.
+
+| Result | Measured | 95% range |
+| --- | --- | --- |
+| Correct answers (test) | 85.7% (24/28) | 68%-94% |
+| Fully grounded answers (test) | 92.0% (23/25) | 75%-98% |
+| Ungrounded answers (test) | 0% (0/25) | 0%-13% |
+| Hybrid retrieval hit@k, test | 85.0% (91/107) | 77%-91% |
+| Dense retrieval hit@k, test | 82.2% (88/107) | 74%-88% |
+| Hybrid retrieval hit@k, unseen validation | 78.7% (70/89) | 69%-86% |
+| Dense retrieval hit@k, unseen validation | 73.0% (65/89) | 63%-81% |
+
+### 📌 What can and cannot be claimed
+
+* **Can claim**: answers are usually correct (at least ~68%) and rarely ungrounded (at most ~13% even in the worst case, 0 observed), and hybrid retrieval helps in the same direction on two independent paper samples.
+* **Cannot claim**: an exact accuracy, or that hybrid is *significantly* better than dense. The ranges overlap. Pooling both samples, hybrid fixed 14 questions and broke 6. A sign test on those 20 changed questions gives p ≈ 0.12 (two-sided), which is suggestive but not significant at 0.05. Hybrid is kept because it is consistently in the right direction, cheap (~5 ms), and a standard technique, not because it is proven better.
+
+### ⚙️ Why the samples are small
+
+| Constraint | Effect |
+| --- | --- |
+| Groq free tier: **100 requests/day per model**, 8K tokens/minute | Answer evaluation is limited to ~30-40 questions per day; the app's own use shares the budget |
+| **CPU-only laptop** | Docling parsing and `bge-large` embedding take ~1 minute per paper |
+| **16 GB RAM** shared with other applications | Caused out-of-memory crashes (section 8); embedding batches were reduced |
+| **No budget for a paid judge** | A free open model judges, checked against human-vs-human grading |
+
+The scripts are built to scale without code changes: everything is cached and resumable, and sample size is a command-line flag. With a paid API key or a GPU, the same evaluation can run on all 1,451 QASPER test questions.
+
+### 🏢 What a production evaluation would add
+
+* **Hundreds to thousands of questions from real users**, collected in production and labelled by domain experts, across the document types the system will actually see. QASPER covers NLP papers only.
+* **Judge calibration**: measure how often the judge agrees with human labels on a sample before trusting it at scale.
+* **Pass/fail thresholds tied to the use case** (for example ≥95% grounded, ≤2% ungrounded claims), checked automatically on every change, like the unit tests in CI.
+* **Live monitoring**: refusal rate, user feedback, p95 latency and cost per question over time.
 
