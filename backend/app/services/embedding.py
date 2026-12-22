@@ -29,7 +29,7 @@ class EmbeddingService:
                 self._model = HuggingFaceEmbeddings(
                     model_name=model_name,
                     model_kwargs={"device": "cpu"},
-                    encode_kwargs={"normalize_embeddings": True},
+                    encode_kwargs={"normalize_embeddings": True, "batch_size": settings.EMBED_BATCH_SIZE},
                 )
                 self.active_model_name = model_name
                 logger.info(f"Loaded embedding model: {model_name}")

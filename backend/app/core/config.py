@@ -18,6 +18,10 @@ class Settings(BaseSettings):
     # Embedding Models
     PRIMARY_EMBED_MODEL: str = "BAAI/bge-large-en-v1.5"
     FALLBACK_EMBED_MODEL: str = "sentence-transformers/all-MiniLM-L6-v2"
+    # Chunks embedded per forward pass. sentence-transformers defaults to 32; with long
+    # chunks (512 tokens) bge-large then needs >1 GB extra at peak, which crashed the
+    # process (native access violation) on a machine with ~3 GB of free RAM.
+    EMBED_BATCH_SIZE: int = 8
 
     # Ingestion & Performance Settings
     INDEX_STORAGE_PATH: str = "./faiss_indices"

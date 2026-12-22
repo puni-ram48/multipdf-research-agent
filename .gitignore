@@ -29,3 +29,5 @@ chat_history/
 check_missing_code.py
 setup_project.py
 test_groq.py
+# Evaluation downloads and caches (PDFs, parsed blocks, indexes)
+eval/data/
