@@ -6,6 +6,19 @@ BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:8000")
 API_V1_STR = "/api/v1"
 
 
+def _error_message(action: str, response: requests.Response) -> str:
+    """The server's own message (e.g. "please wait a minute") plus the request id to report."""
+    try:
+        detail = response.json().get("detail", response.text)
+    except ValueError:
+        detail = response.text
+    if isinstance(detail, list):  # FastAPI validation errors
+        detail = "; ".join(str(d.get("msg", d)) for d in detail)
+    request_id = response.headers.get("X-Request-ID")
+    suffix = f" (request id: {request_id})" if request_id else ""
+    return f"{action} failed ({response.status_code}): {detail}{suffix}"
+
+
 class APIClient:
     def __init__(self, base_url: str = BACKEND_URL):
         self.base_url = base_url.rstrip("/")
@@ -35,7 +48,7 @@ class APIClient:
         if response.status_code == 201:
             return response.json()
         else:
-            raise RuntimeError(f"Ingestion failed ({response.status_code}): {response.text}")
+            raise RuntimeError(_error_message("Ingestion", response))
 
     def send_chat_question(self, session_id: str, question: str) -> Dict[str, Any]:
         """
@@ -47,7 +60,7 @@ class APIClient:
         if response.status_code == 200:
             return response.json()
         else:
-            raise RuntimeError(f"Chat request failed ({response.status_code}): {response.text}")
+            raise RuntimeError(_error_message("Chat request", response))
 
     def clear_memory(self, session_id: str) -> bool:
         """
