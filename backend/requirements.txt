@@ -8,15 +8,15 @@ python-multipart>=0.0.9
 
 # Document Intelligence & Parser Engine
 docling>=2.15.0
-pymupdf>=1.24.0          # Kept as ultra-fast raw fallback
-pdfplumber>=0.11.0       # Direct table fallback if needed
+pymupdf>=1.24.0          # Scanned-PDF check, block-level fallback parser, abstract fallback
 
 # AI & RAG Orchestration (LangChain)
 langchain>=0.1.14
 langchain-community>=0.0.31
 langchain-core>=0.1.40
 langchain-text-splitters>=0.0.1
-langchain-google-genai>=1.0.1
+langchain-groq>=0.3.0
+tenacity>=8.2.0          # Retry/backoff for LLM calls
 langchain-huggingface>=0.0.1
 
 # Embeddings & Vector Storage

@@ -9,7 +9,7 @@ router = APIRouter()
 async def chat_with_papers(request: ChatRequest):
     """
     Executes RAG Q&A query against session vector index:
-    Retrieves context -> injects memory -> executes Gemini 2.5 Flash -> scores faithfulness.
+    Rewrites follow-ups -> retrieves context -> injects memory -> Groq LLM -> cites sources & scores grounding.
     """
     if not request.question.strip():
         raise HTTPException(
