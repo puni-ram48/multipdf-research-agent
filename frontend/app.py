@@ -46,7 +46,8 @@ else:
                     "question": prompt,
                     "answer": response["answer"],
                     "sources": response.get("sources", []),
-                    "faithfulness_score": response.get("faithfulness_score")
+                    "faithfulness_score": response.get("faithfulness_score"),
+                    "search_query": response.get("search_query"),
                 })
                 st.rerun()
             except Exception as e:
