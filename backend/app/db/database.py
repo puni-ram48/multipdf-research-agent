@@ -9,7 +9,14 @@ POSTGRES_URL = os.getenv(
     f"postgresql://{settings.POSTGRES_USER}:{settings.POSTGRES_PASSWORD}@{settings.POSTGRES_HOST}:{settings.POSTGRES_PORT}/{settings.POSTGRES_DB}"
 )
 
-engine = create_engine(POSTGRES_URL, echo=False, pool_pre_ping=True)
+# Fail fast if Postgres is down: persistence is best-effort, and the libpq default
+# (no timeout per host, tried for ::1 and 127.0.0.1) stalled startup and every chat turn for minutes.
+engine = create_engine(
+    POSTGRES_URL,
+    echo=False,
+    pool_pre_ping=True,
+    connect_args={"connect_timeout": 3},
+)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
