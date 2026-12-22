@@ -67,6 +67,7 @@ This is a **deterministic "advanced RAG" pipeline**, not an agentic one: every q
 * **Layout-aware chunking**: chunks follow the paper's own sections and keep the page + bounding box of every paragraph they contain.
 * **Query-intent routing**: summary/contribution questions retrieve more chunks (`SEARCH_TOP_K`) with section boosting; specific questions use `RETRIEVAL_K`.
 * **Metadata reranking**: Abstract / Introduction / Methodology / Conclusion chunks are boosted for broad questions.
+* **Hybrid retrieval**: BM25 keyword search and dense embeddings merged with Reciprocal Rank Fusion (evidence hit rate +2.8 points on QASPER test papers and +5.7 on unseen validation papers, see below).
 * **Conversational query rewriting**: follow-ups ("how many parameters does *it* have?") are rewritten into standalone queries before retrieval.
 
 ---
@@ -173,6 +174,24 @@ cd backend
 pytest tests/ -v
 
 ```
+
+---
+
+## 🎯 Evaluation
+
+Retrieval is evaluated on [QASPER](https://huggingface.co/datasets/allenai/qasper), questions about NLP papers with evidence paragraphs marked by human annotators. The evaluation uses the app's real pipeline and calls no LLM. Each setting is compared on two separate samples of 30 papers: the test split, and validation-split papers that were not used to make the choice.
+
+Share of questions where the evidence is in the context sent to the LLM (hit@k):
+
+| Retrieval mode | Test (107 questions) | Unseen validation (89 questions) |
+| --- | --- | --- |
+| Dense only | 82.2% | 73.0% |
+| BM25 only | 77.6% | 73.0% |
+| **Hybrid (default)** | **85.0%** | **78.7%** |
+
+Limits: QASPER covers NLP papers only, and scores vary by several points between paper samples.
+
+How it works and how to run it: [`eval/README.md`](eval/README.md). Design decisions and the alternatives considered: [`OPTIMIZATIONS.md`](OPTIMIZATIONS.md).
 
 ---
 

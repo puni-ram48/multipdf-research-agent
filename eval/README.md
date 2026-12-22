@@ -11,7 +11,17 @@ python eval/qasper_retrieval.py              # 30 papers from the test split, se
 python eval/qasper_retrieval.py --papers 5   # quick run
 ```
 
-Results are written to `eval/results/<name>.md` (readable report) and `.json` (every question). Downloads and caches live in `eval/data/`, which is gitignored. A second run reuses the parsed papers, and the indexes too, unless the chunk size, overlap or embedding model changed.
+Results are written to `eval/results/<name>.md` (readable report) and `.json` (every question). To compare retrieval modes on the same questions:
+
+```bash
+RETRIEVAL_MODE=dense  python eval/qasper_retrieval.py --name retrieval_dense
+RETRIEVAL_MODE=bm25   python eval/qasper_retrieval.py --name retrieval_bm25
+RETRIEVAL_MODE=hybrid python eval/qasper_retrieval.py --name retrieval_hybrid
+```
+
+(PowerShell: `$env:RETRIEVAL_MODE="hybrid"; python eval/qasper_retrieval.py --name retrieval_hybrid`)
+
+Use `--split validation` to make decisions, and the test split (the default) to report them. Results for both are summarised in `OPTIMIZATIONS.md`, section 9. Hybrid is the default: on unseen validation papers its hit@k is 78.7%, against 73.0% for dense alone. Downloads and caches live in `eval/data/`, which is gitignored. A second run reuses the parsed papers, and the indexes too, unless the chunk size, overlap or embedding model changed.
 
 ### How evidence is matched
 
@@ -34,4 +44,6 @@ Unanswerable questions, and annotations without evidence, are skipped because th
 ### Caveats
 
 - PDFs are downloaded from arXiv's latest version, which can differ slightly from the version QASPER annotated.
-- The sample is 30 papers, which is enough to compare settings but not a full benchmark score.
+- The sample is 30 papers, which is enough to compare settings but not a full benchmark score. Absolute scores differ by ~9 points between two 30-paper samples, so compare modes on the same papers.
+- QASPER contains NLP papers only.
+- When several annotators answered a question, *parse_coverage* is taken from the annotator that best matches the retrieved chunks, so it can differ slightly between modes.

@@ -12,6 +12,9 @@ This document details the step-by-step engineering challenges, debugging process
 4. **Incremental Multi-PDF Indexing (Session Persistence)**
 5. **Page-Accurate, Layout-Aware Chunking**
 6. **Startup Stalls When Postgres Is Down**
+7. **Retrieval Evaluation on QASPER**
+8. **Out-of-Memory Crashes During Embedding**
+9. **Hybrid Search (BM25 + Dense with Reciprocal Rank Fusion)**
 
 ---
 
@@ -157,4 +160,109 @@ libpq has no connection timeout by default and tries `localhost` on both `::1` a
 ### Related finding: model pre-warming was a no-op for Docling
 
 `main.py` "pre-warmed" Docling by reading `pdf_parser_service.digital_converter`, but `DocumentConverter` only loads its models on the first `convert()`. Startup now calls `initialize_pipeline(InputFormat.PDF)`. Parsing the same 15-page paper took **38 s** on the first upload after startup, compared with **89 s** on a cold converter.
+
+---
+
+## 7. Retrieval Evaluation on QASPER
+
+### 🚨 Problem
+
+No change to the RAG pipeline could be shown to help or hurt, because nothing measured quality. The keyword-overlap "grounding" score gave a correct answer 53%, so it was not a usable metric.
+
+### 🛠️ What was built
+
+`eval/qasper_retrieval.py` takes a fixed random sample of 30 papers (107 answerable questions) from the QASPER test split. It downloads each PDF from arXiv and runs it through the app's real parser, chunker, embedding model and `retrieve()`. It then checks whether the retrieved chunks contain the evidence paragraphs that QASPER's human annotators marked. See `eval/README.md` for the metrics.
+
+### 🤔 Choices and the alternatives not taken
+
+| Decision | Chosen | Not chosen, and why |
+| --- | --- | --- |
+| Question set | **QASPER** (5,049 human-written questions on 1,585 NLP papers, evidence marked by annotators, includes unanswerable questions, CC-BY-4.0) | **Handwritten questions**: slow to write and less credible than a published benchmark. **PeerQA**: higher quality but only 579 questions and a non-commercial license; a good second benchmark later. **SPIQA**: questions about figure images, which this text-only pipeline cannot read. **MMLongBench-Doc**: mostly charts and images across 7 domains, not research papers |
+| What to measure first | **Retrieval only, with no LLM** | **Full answer evaluation**: Groq's free tier is ~200K tokens/day per model, about 30 questions/day at 5-8K tokens each. Retrieval also has to work first: if the evidence is not retrieved, no LLM can answer correctly |
+| Matching evidence to chunks | **Overlapping 4-word sequences**, ≥50% of an evidence paragraph's sequences present | **Exact string match**: QASPER's text comes from a different extractor (S2ORC), which writes `BIBREF12` where the PDF has `[12]`, so exact matching would fail on correct retrievals. Control: evidence matched its own paper 41/41 and other papers 0/41 |
+| Sample size | **30 papers / 107 questions** | **All 1,451 test questions**: each paper costs ~1 minute of CPU parsing and embedding. 30 papers is enough to compare settings, with the caveat that differences of 2-3 questions are within noise |
+
+### 📊 Baseline (dense retrieval, chunk 2000/400, `bge-large-en-v1.5`, k=7)
+
+| Parse coverage | hit@1 | hit@3 | hit@k (sent to LLM) | MRR |
+| --- | --- | --- | --- | --- |
+| 97.7% | 32.7% | 64.5% | 82.2% | 0.494 |
+
+* **Parsing is not the bottleneck**: 97.7% of evidence paragraphs exist somewhere in the chunks.
+* **Retrieval is**: in about 1 of 5 questions the LLM never sees the evidence. Misses were mostly short, generic questions ("What are their baselines?", "How big is the dataset?").
+
+---
+
+## 8. Out-of-Memory Crashes During Embedding
+
+### 🚨 Problem
+
+The evaluation crashed three times with exit code 139 and no Python error. Windows reported a native access violation inside `torch`, always while embedding the same 21-page paper. Separately, the Docling parsing loop died silently after ~25 papers.
+
+### 💡 Root Cause
+
+* **Embedding batch size**: embedding that paper's chunks one at a time worked, so the text was fine. sentence-transformers embeds 32 chunks per batch by default. Dense reference lists hit the 512-token limit, and 32 such chunks need over 1 GB of extra memory in `bge-large`. With ~3 GB of RAM free the allocation failed, and torch crashed instead of raising an error.
+* **Memory build-up in one long parsing process**: the same paper parsed fine on its own (24 s), but failed as the 25th paper in one process.
+
+### 🛠️ Fix
+
+* `EMBED_BATCH_SIZE` setting, default **8**: about as fast on CPU and roughly a quarter of the peak memory. **This also protects the app**, whose upload endpoint uses the same embedding service.
+* The evaluation parses each paper in its own short-lived process, so Docling's memory returns to the OS after every paper and a crash loses only that paper.
+
+**Not chosen**: a smaller embedding model (e.g. `bge-small`) would also avoid the crash, but changes retrieval quality. That is a separate decision for the evaluation to make, not a side effect of a memory fix.
+
+---
+
+## 9. Hybrid Search (BM25 + Dense with Reciprocal Rank Fusion)
+
+### 🚨 Problem
+
+Dense (embedding) retrieval missed the evidence for 18% of QASPER questions, mostly short, generic ones. "How big is the test set?" has few distinctive words for an embedding to match, while the answer paragraph contains the literal words "test corpus" and "3084".
+
+### 🛠️ Fix
+
+* **BM25 keyword search** over the same chunks (`backend/app/services/keyword_search.py`): Okapi BM25 with the Lucene IDF, lowercase tokens, stopwords removed (including question words like *what* and *how*), naive plural folding (*datasets* → *dataset*).
+* **Reciprocal Rank Fusion**: each chunk scores `1/(60 + rank)` summed over the dense and BM25 rankings (k = 60, the standard value from Cormack et al., 2009).
+* References filtering and broad-question Abstract handling apply as before. `RETRIEVAL_MODE` (`dense` / `bm25` / `hybrid`) switches modes; default `hybrid`.
+
+### 📊 Result (same 30 papers / 107 questions)
+
+| Mode | hit@1 | hit@3 | hit@5 | hit@k (sent to LLM) | recall@k | MRR | Table/figure hit@k (11 q) | Median latency |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dense only | 32.7% | 64.5% | 75.7% | 82.2% | 78.5% | 0.494 | 90.9% | 86 ms |
+| BM25 only | 25.2% | 57.0% | 68.2% | 77.6% | 71.8% | 0.429 | 63.6% | 0.1 ms |
+| **Hybrid (RRF)** | **35.5%** | **69.2%** | **78.5%** | **85.0%** | **80.3%** | **0.533** | 90.9% | 91 ms |
+
+* Hybrid is best on every metric, for ~5 ms extra per question.
+* Per question it **fixed 6 misses and broke 3** (net +3 of 107). Fixed examples: "How big is the test set used for evaluating the proposed re-ranking approach?" and "Do the authors report only on English data?".
+* BM25 alone is clearly worse, especially on tables (63.6% vs 90.9%), where numbers and symbols carry little keyword signal. That is why it is fused with dense retrieval rather than used on its own.
+* 10 questions are missed by all three modes; these need a different fix.
+
+### 🔁 Check against overfitting: 30 unseen papers
+
+Hybrid was chosen by comparing three modes on the same test papers it was reported on, which slightly flatters the winner. To check that the choice generalises, the comparison was repeated on **30 different papers from QASPER's validation split** (89 questions) that had not been looked at before:
+
+| Mode | hit@1 | hit@3 | hit@5 | hit@k (sent to LLM) | recall@k | MRR | Table/figure hit@k (22 q) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Dense only | 32.6% | 56.2% | 68.5% | 73.0% | 63.9% | 0.467 | 77.3% |
+| BM25 only | 23.6% | 49.4% | 60.7% | 73.0% | 61.4% | 0.389 | 63.6% |
+| **Hybrid (RRF)** | 32.6% | 56.2% | 67.4% | **78.7%** | **71.1%** | **0.474** | 72.7% |
+
+* **The main gain generalises, and is larger on unseen papers**: hit@k +5.7 points, recall@k +7.2 points. Hybrid fixed 8 misses and broke 3. The evidence reaches the LLM more often.
+* **The ranking gain at the very top did not replicate**: hit@1 and hit@3 are unchanged on these papers, so "better top-3 ranking" is not claimed.
+* Table questions dropped by one (17 → 16 of 22).
+* **Scores vary by about 9 points between 30-paper samples** (dense hit@k 82.2% on one sample, 73.0% on the other), so single numbers are approximate. Comparisons between modes on the *same* papers are more reliable than absolute values.
+
+**Protocol from here on**: changes are decided on the validation papers and only reported on the test papers, and fixes must be general techniques, never patches for individual evaluation questions.
+
+### 🤔 Alternatives considered and why they were not chosen
+
+| Alternative | Why not (for now) |
+| --- | --- |
+| `rank-bm25` package | Not updated since 2022 and ~100 lines; BM25 is a short formula, so writing it avoids a dependency and every line can be explained |
+| Weighted score fusion (`α·dense + (1-α)·bm25`) | BM25 and cosine scores are on unrelated scales, so they need normalising, and α needs tuning per corpus. RRF uses ranks only and has one standard constant |
+| Elasticsearch / OpenSearch for BM25 | A separate server to run and secure, for per-session indexes of tens to a few hundred chunks. BM25 in-process is microseconds |
+| Learned sparse retrieval (SPLADE) | Another large model to load on CPU next to `bge-large` and Docling, right after memory problems on a 16 GB machine |
+| LLM query expansion (multi-query, HyDE) | Costs LLM tokens on every question, against a ~200K tokens/day free tier |
+| Cross-encoder reranker (e.g. `bge-reranker-base`) | The most promising next step for the remaining misses and for hit@1 (~33-36%), but it scores every (question, chunk) pair with a transformer, adding CPU latency per question. It should be measured with this evaluation before being adopted |
 

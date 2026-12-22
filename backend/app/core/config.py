@@ -34,6 +34,10 @@ class Settings(BaseSettings):
     RETRIEVAL_K: int = 7    # Default K for standard specific questions
     SEARCH_TOP_K: int = 12  # Expanded K for high-level summary / overview questions
     SECTION_BOOST_WEIGHT: float = 1.5        # Priority weight multiplier for Abstract/Intro/Conclusion chunks
+    # "dense" = embeddings only, "bm25" = keywords only, "hybrid" = both merged with RRF.
+    # Chosen from the QASPER retrieval evaluation (eval/results/).
+    RETRIEVAL_MODE: str = "hybrid"
+    RRF_K: int = 60                  # Reciprocal Rank Fusion constant (standard value from Cormack et al., 2009)
     MAX_MEMORY_TURNS: int = 6         # Number of Q&A turns retained in conversation memory
 
     # PostgreSQL Database Configuration

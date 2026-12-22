@@ -202,14 +202,16 @@ def evaluate_question(question: str, annotations: list, db, all_chunk_shingles: 
             "hit_at_k": any(found_at_k),
             "recall_at_k": sum(found_at_k) / len(ev),
             "rr": 1.0 / first_rank if first_rank else 0.0,
-            "evidence_type": "table/figure" if any(f for _, f, _ in ev) else "text",
             "evidence": [p[:200] for _, _, p in ev],
         }
         if best is None or (scores["recall_at_k"], scores["rr"]) > (best["recall_at_k"], best["rr"]):
             best = scores
 
+    # Evidence type depends only on the annotations, never on what was retrieved
+    any_float = any(_FLOAT_PREFIX.match(p) for evidence in annotations for p in evidence)
     return {
         "question": question,
+        "evidence_type": "table/figure" if any_float else "text",
         "broad": broad,
         "k": k,
         "latency_ms": round(latency_ms, 1),
@@ -258,7 +260,8 @@ def write_report(summary: dict, rows: list, meta: dict, name: str) -> Path:
         f"- Papers: {meta['papers']} (QASPER {meta['split']} split, seed {meta['seed']}); "
         f"answerable questions with evidence: {len(rows)}; skipped (unanswerable / no evidence): {meta['skipped_questions']}",
         f"- Settings: chunk_size={meta['chunk_size']}, overlap={meta['chunk_overlap']}, "
-        f"embedding={meta['embedding_model']}, k={meta['retrieval_k']} (broad questions: {meta['search_top_k']})",
+        f"embedding={meta['embedding_model']}, retrieval_mode={meta['retrieval_mode']}, "
+        f"k={meta['retrieval_k']} (broad questions: {meta['search_top_k']})",
         f"- PDFs failed to download/parse: {meta['failed_papers'] or 'none'}",
         f"- Median retrieval latency: {summary['retrieval_latency_ms_p50']} ms per question\n",
         "**How to read this.** *hit@n*: the top n chunks contain at least one evidence paragraph the annotators "
@@ -348,6 +351,7 @@ def main():
         "chunk_size": settings.CHUNK_SIZE, "chunk_overlap": settings.CHUNK_OVERLAP,
         "embedding_model": settings.PRIMARY_EMBED_MODEL,
         "retrieval_k": settings.RETRIEVAL_K, "search_top_k": settings.SEARCH_TOP_K,
+        "retrieval_mode": settings.RETRIEVAL_MODE,
     }
     report = write_report(summary, rows, meta, args.name)
     print(json.dumps(summary, indent=2))
