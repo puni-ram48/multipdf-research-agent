@@ -19,6 +19,10 @@
       "hit@3": 0.562,
       "hit@5": 0.674,
       "hit@k (sent to LLM)": 0.787,
+      "hit@k_95ci": [
+        0.69,
+        0.859
+      ],
       "recall@k": 0.711,
       "mrr": 0.474,
       "parse_coverage": 0.96
@@ -29,6 +33,10 @@
       "hit@3": 0.552,
       "hit@5": 0.687,
       "hit@k (sent to LLM)": 0.806,
+      "hit@k_95ci": [
+        0.696,
+        0.883
+      ],
       "recall@k": 0.752,
       "mrr": 0.47,
       "parse_coverage": 0.962
@@ -39,11 +47,15 @@
       "hit@3": 0.591,
       "hit@5": 0.636,
       "hit@k (sent to LLM)": 0.727,
+      "hit@k_95ci": [
+        0.518,
+        0.868
+      ],
       "recall@k": 0.589,
       "mrr": 0.485,
       "parse_coverage": 0.955
     },
-    "retrieval_latency_ms_p50": 110.9
+    "retrieval_latency_ms_p50": 107.2
   },
   "questions": [
     {
@@ -51,7 +63,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 274.9,
+      "latency_ms": 188.8,
       "retrieved_sections": [
         "Abstract",
         "8 Conclusions",
@@ -80,7 +92,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 129.9,
+      "latency_ms": 110.6,
       "retrieved_sections": [
         "1. Introduction",
         "1. Introduction",
@@ -109,7 +121,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 142.9,
+      "latency_ms": 129.1,
       "retrieved_sections": [
         "2.2. Unwarranted inferences",
         "1. Introduction",
@@ -138,7 +150,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 126.1,
+      "latency_ms": 105.4,
       "retrieved_sections": [
         "5. Conclusion",
         "Abstract",
@@ -169,7 +181,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 157.1,
+      "latency_ms": 125.6,
       "retrieved_sections": [
         "6.4 Comparison with State of the Art",
         "5.2 Objective Function: Ranking Loss",
@@ -199,7 +211,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 110.8,
+      "latency_ms": 105.5,
       "retrieved_sections": [
         "6 Experiments and Results",
         "5.2 Objective Function: Ranking Loss",
@@ -228,7 +240,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 108.9,
+      "latency_ms": 96.6,
       "retrieved_sections": [
         "6.3 Combination of CNNs and RNNs",
         "1 Introduction",
@@ -257,7 +269,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 121.5,
+      "latency_ms": 107.9,
       "retrieved_sections": [
         "4 Recurrent Neural Networks (RNN)",
         "7 Conclusion",
@@ -286,7 +298,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 123.7,
+      "latency_ms": 96.4,
       "retrieved_sections": [
         "3.1 Input: ExtendedMiddle Context",
         "4 Recurrent Neural Networks (RNN)",
@@ -316,7 +328,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 117.5,
+      "latency_ms": 97.4,
       "retrieved_sections": [
         "2 MElt",
         "Contents",
@@ -346,7 +358,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 89.7,
+      "latency_ms": 108.0,
       "retrieved_sections": [
         "3.1 Corpora",
         "4.2 Models enriched with external lexical information",
@@ -375,7 +387,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 105.4,
+      "latency_ms": 117.9,
       "retrieved_sections": [
         "Data Set and Toolkits",
         "Experimental Results",
@@ -404,7 +416,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 111.5,
+      "latency_ms": 106.9,
       "retrieved_sections": [
         "5.2 Datasets",
         "6.1.2 Approach Effectiveness",
@@ -436,7 +448,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 106.7,
+      "latency_ms": 90.5,
       "retrieved_sections": [
         "6.1.1 Evaluation Setup",
         "6.2.1 Evaluation Setup",
@@ -470,7 +482,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 99.0,
+      "latency_ms": 102.4,
       "retrieved_sections": [
         "1. INTRODUCTION",
         "1. INTRODUCTION",
@@ -499,7 +511,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 122.2,
+      "latency_ms": 110.3,
       "retrieved_sections": [
         "3.2 Approach Overview",
         "4.2.2 News-section fit",
@@ -529,7 +541,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 126.7,
+      "latency_ms": 116.2,
       "retrieved_sections": [
         "4.1.3 Novelty-based features",
         "2. RELATEDWORK",
@@ -559,7 +571,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 121.6,
+      "latency_ms": 107.2,
       "retrieved_sections": [
         "6.1.3 Feature Analysis",
         "4.1.1 Salience-based features",
@@ -588,7 +600,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 113.6,
+      "latency_ms": 110.2,
       "retrieved_sections": [
         "5.4.1 Test framework",
         "5 Architecture Implementation and Evaluation",
@@ -617,7 +629,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 90.9,
+      "latency_ms": 115.3,
       "retrieved_sections": [
         "Data-oriented",
         "5.2.6 Intention Classifier",
@@ -647,7 +659,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 108.3,
+      "latency_ms": 135.7,
       "retrieved_sections": [
         "(iii) Coordinated Aware Chatbots in a Multiparty Conversation",
         "Rule-oriented",
@@ -680,7 +692,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 111.4,
+      "latency_ms": 117.4,
       "retrieved_sections": [
         "5 Experiment",
         "5.5 Discussion and Qualitative Analysis",
@@ -709,7 +721,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 98.4,
+      "latency_ms": 103.5,
       "retrieved_sections": [
         "6.2 Need of an newDataset and Evaluation Metric",
         "5.5 Effectiveness of the Generator",
@@ -738,7 +750,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 110.9,
+      "latency_ms": 100.5,
       "retrieved_sections": [
         "3 Datasets",
         "1 Introduction",
@@ -767,7 +779,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 99.8,
+      "latency_ms": 98.6,
       "retrieved_sections": [
         "5.2 Procedure to Analyze and Evaluate each step",
         "5.2 Procedure to Analyze and Evaluate each step",
@@ -798,7 +810,7 @@
       "evidence_type": "text",
       "broad": true,
       "k": 12,
-      "latency_ms": 107.4,
+      "latency_ms": 101.2,
       "retrieved_sections": [
         "Text Summarization using Abstract Meaning Representation",
         "Abstract",
@@ -832,7 +844,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 105.4,
+      "latency_ms": 96.0,
       "retrieved_sections": [
         "Experimental setup",
         "Experimental setup",
@@ -864,7 +876,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 93.6,
+      "latency_ms": 106.7,
       "retrieved_sections": [
         "Experimental setup",
         "Conclusion",
@@ -897,7 +909,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 84.7,
+      "latency_ms": 97.7,
       "retrieved_sections": [
         "Experimental setup",
         "Experimental setup",
@@ -926,7 +938,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 126.6,
+      "latency_ms": 139.0,
       "retrieved_sections": [
         "2 Intrinsic Analysis",
         "Abstract",
@@ -955,7 +967,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 116.2,
+      "latency_ms": 109.8,
       "retrieved_sections": [
         "Analysis",
         "Abstract",
@@ -984,7 +996,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 107.5,
+      "latency_ms": 112.7,
       "retrieved_sections": [
         "1 Introduction",
         "2 Intrinsic Analysis",
@@ -1014,7 +1026,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 119.9,
+      "latency_ms": 112.3,
       "retrieved_sections": [
         "4 Sentence Ranking with Reinforcement Learning",
         "2 Summarization as Sentence Ranking",
@@ -1043,7 +1055,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 109.7,
+      "latency_ms": 96.0,
       "retrieved_sections": [
         "5 Experimental Setup",
         "6 Results",
@@ -1073,7 +1085,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 120.9,
+      "latency_ms": 98.0,
       "retrieved_sections": [
         "4.4. Word Representation of Equations",
         "4. Empirical Study",
@@ -1102,7 +1114,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 101.0,
+      "latency_ms": 92.6,
       "retrieved_sections": [
         "4.4. Word Representation of Equations",
         "4.5. Discovering Semantically Similar Equations",
@@ -1131,7 +1143,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 104.8,
+      "latency_ms": 119.9,
       "retrieved_sections": [
         "4.2 Translation Results (Q2)",
         "4.2 Translation Results (Q2)",
@@ -1163,7 +1175,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 100.2,
+      "latency_ms": 113.1,
       "retrieved_sections": [
         "2.3 Ancient-Modern Chinese Dataset",
         "Ancient-Modern Chinese Translation with a New Large Training Dataset",
@@ -1192,7 +1204,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 107.9,
+      "latency_ms": 100.7,
       "retrieved_sections": [
         "4.1 Quantitative Analysis",
         "2 RelatedWork",
@@ -1222,7 +1234,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 115.5,
+      "latency_ms": 114.9,
       "retrieved_sections": [
         "5.1 Experimental Settings",
         "1 Introduction",
@@ -1252,7 +1264,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 120.0,
+      "latency_ms": 116.8,
       "retrieved_sections": [
         "5.2 Model Comparison in both Performance and the Robustness to Noise",
         "5.3 Model Comparison in the Hunger for Data",
@@ -1282,7 +1294,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 98.0,
+      "latency_ms": 99.1,
       "retrieved_sections": [
         "5.3 Model Comparison in the Hunger for Data",
         "5.2 Model Comparison in both Performance and the Robustness to Noise",
@@ -1316,7 +1328,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 141.1,
+      "latency_ms": 125.8,
       "retrieved_sections": [
         "1 Introduction",
         "5.2 Model Comparison in both Performance and the Robustness to Noise",
@@ -1345,7 +1357,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 109.0,
+      "latency_ms": 84.7,
       "retrieved_sections": [
         "The Question Generation Model",
         "Hierarchical seq2seq GenerationModel",
@@ -1374,7 +1386,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 94.8,
+      "latency_ms": 92.0,
       "retrieved_sections": [
         "2 Model",
         "2 Model",
@@ -1403,7 +1415,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 92.0,
+      "latency_ms": 106.5,
       "retrieved_sections": [
         "4 Results",
         "5 Conclusion",
@@ -1433,7 +1445,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 101.3,
+      "latency_ms": 110.6,
       "retrieved_sections": [
         "1 Background",
         "Abstract",
@@ -1463,7 +1475,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 107.0,
+      "latency_ms": 99.6,
       "retrieved_sections": [
         "3.3.1. Annotation",
         "4.2. Labeling History of Present Illness Notes",
@@ -1492,7 +1504,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 105.1,
+      "latency_ms": 109.4,
       "retrieved_sections": [
         "5. Conclusion",
         "2. Related Work",
@@ -1524,7 +1536,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 105.5,
+      "latency_ms": 94.5,
       "retrieved_sections": [
         "5. Conclusion",
         "Abstract",
@@ -1553,7 +1565,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 107.0,
+      "latency_ms": 105.7,
       "retrieved_sections": [
         "5.3 Results on GERBIL",
         "5.1 Baselines and Datasets",
@@ -1582,7 +1594,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 107.7,
+      "latency_ms": 99.2,
       "retrieved_sections": [
         "Impact of NCEL Modules",
         "5.4 Results on TAC2010 andWW",
@@ -1611,7 +1623,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 99.6,
+      "latency_ms": 85.5,
       "retrieved_sections": [
         "5 Experiments",
         "5.3 Results on GERBIL",
@@ -1640,7 +1652,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 125.1,
+      "latency_ms": 122.1,
       "retrieved_sections": [
         "3.3 Global Features",
         "1 Introduction",
@@ -1669,7 +1681,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 114.6,
+      "latency_ms": 127.5,
       "retrieved_sections": [
         "Abstract",
         "5 Results",
@@ -1699,7 +1711,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 96.2,
+      "latency_ms": 104.0,
       "retrieved_sections": [
         "4 Method",
         "7 Conclusion",
@@ -1729,7 +1741,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 155.9,
+      "latency_ms": 149.2,
       "retrieved_sections": [
         "1. INTRODUCTION",
         "4. CONCLUSIONAND FUTURE DIRECTION",
@@ -1759,7 +1771,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 100.6,
+      "latency_ms": 100.2,
       "retrieved_sections": [
         "3.1. Dataset",
         "3.3. Performance analysis and discussion",
@@ -1788,7 +1800,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 113.2,
+      "latency_ms": 107.7,
       "retrieved_sections": [
         "2.1. Preprocessing step",
         "1. INTRODUCTION",
@@ -1817,7 +1829,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 124.5,
+      "latency_ms": 114.4,
       "retrieved_sections": [
         "3.1. Dataset",
         "3.3. Performance analysis and discussion",
@@ -1846,7 +1858,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 114.1,
+      "latency_ms": 110.8,
       "retrieved_sections": [
         "2.2. Joint variability of electrodes",
         "3.3. Performance analysis and discussion",
@@ -1875,7 +1887,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 102.3,
+      "latency_ms": 101.7,
       "retrieved_sections": [
         "3.3. Performance analysis and discussion",
         "3.2. Training and hyperparameter selection",
@@ -1904,7 +1916,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 114.7,
+      "latency_ms": 124.1,
       "retrieved_sections": [
         "4.3 Implementation Details",
         "4.2 Baselines",
@@ -1941,7 +1953,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 127.6,
+      "latency_ms": 126.7,
       "retrieved_sections": [
         "1 Introduction",
         "Abstract",
@@ -1970,7 +1982,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 128.6,
+      "latency_ms": 114.1,
       "retrieved_sections": [
         "5.2 Model Analysis",
         "6 Conclusions",
@@ -2000,7 +2012,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 106.4,
+      "latency_ms": 96.7,
       "retrieved_sections": [
         "4.2 Implementation Details",
         "5.1 Automatic Evaluation",
@@ -2030,7 +2042,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 112.1,
+      "latency_ms": 102.4,
       "retrieved_sections": [
         "5.3 Human Evaluation",
         "5.3 Human Evaluation",
@@ -2059,7 +2071,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 142.3,
+      "latency_ms": 121.1,
       "retrieved_sections": [
         "3.2 Results: Fragment-Level Propaganda",
         "3.1 Results: Sentence-Level Propaganda",
@@ -2088,7 +2100,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 128.6,
+      "latency_ms": 98.7,
       "retrieved_sections": [
         "2.1 Linguistic, Layout and Topical Features",
         "2.2 Sentence-level Propaganda Detection",
@@ -2119,7 +2131,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 114.7,
+      "latency_ms": 109.5,
       "retrieved_sections": [
         "3.1 Results: Sentence-Level Propaganda",
         "2.1 Linguistic, Layout and Topical Features",
@@ -2153,7 +2165,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 110.7,
+      "latency_ms": 103.4,
       "retrieved_sections": [
         "3.2 Results: Fragment-Level Propaganda",
         "Neural Architectures for Fine-Grained Propaganda Detection in News",
@@ -2182,7 +2194,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 104.4,
+      "latency_ms": 128.8,
       "retrieved_sections": [
         "3.1 Results: Sentence-Level Propaganda",
         "3 Experiments and Evaluation",
@@ -2211,7 +2223,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 135.7,
+      "latency_ms": 149.3,
       "retrieved_sections": [
         "4 Conclusion and FutureWork",
         "1 Introduction",
@@ -2240,7 +2252,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 114.0,
+      "latency_ms": 118.4,
       "retrieved_sections": [
         "1 Introduction",
         "3 Propaganda Techniques",
@@ -2305,7 +2317,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 101.8,
+      "latency_ms": 105.5,
       "retrieved_sections": [
         "9.1 Teams Participating in the Fragment-Level Classification Only",
         "11 Conclusion and FurtherWork",
@@ -2334,7 +2346,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 112.4,
+      "latency_ms": 98.4,
       "retrieved_sections": [
         "8 Baselines",
         "4 Tasks",
@@ -2364,7 +2376,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 121.6,
+      "latency_ms": 105.4,
       "retrieved_sections": [
         "4.4 Error Analysis",
         "4.3 Implementation and Results Analysis",
@@ -2393,7 +2405,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 131.1,
+      "latency_ms": 128.9,
       "retrieved_sections": [
         "4.4 Error Analysis",
         "2 Previous Works",
@@ -2422,7 +2434,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 98.7,
+      "latency_ms": 108.2,
       "retrieved_sections": [
         "4.3 Implementation and Results Analysis",
         "4.1 Dataset Description",
@@ -2451,7 +2463,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 94.2,
+      "latency_ms": 100.5,
       "retrieved_sections": [
         "4.3 Implementation and Results Analysis",
         "4.3 Implementation and Results Analysis",
@@ -2480,7 +2492,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 115.8,
+      "latency_ms": 105.2,
       "retrieved_sections": [
         "3.1 Fine-Tuning Strategies",
         "1 Introduction",
@@ -2512,7 +2524,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 99.8,
+      "latency_ms": 91.2,
       "retrieved_sections": [
         "4.4 Error Analysis",
         "1 Introduction",
@@ -2542,7 +2554,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 111.3,
+      "latency_ms": 98.7,
       "retrieved_sections": [
         "2 Previous Works",
         "4.4 Error Analysis",
@@ -2571,7 +2583,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 115.9,
+      "latency_ms": 92.2,
       "retrieved_sections": [
         "2 Previous Works",
         "4.3 Implementation and Results Analysis",
@@ -2600,7 +2612,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 143.1,
+      "latency_ms": 130.4,
       "retrieved_sections": [
         "2. ELMo",
         "6. Conclusion",
@@ -2630,7 +2642,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 119.2,
+      "latency_ms": 107.2,
       "retrieved_sections": [
         "5.2. Named Entity Recognition",
         "6. Conclusion",
@@ -2659,7 +2671,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 101.3,
+      "latency_ms": 92.7,
       "retrieved_sections": [
         "6.1 Results",
         "1 Introduction",
@@ -2690,7 +2702,7 @@
       "evidence_type": "table/figure",
       "broad": false,
       "k": 7,
-      "latency_ms": 105.6,
+      "latency_ms": 110.4,
       "retrieved_sections": [
         "4.2 Finetuning",
         "Notes on Covid-QA",
@@ -2719,7 +2731,7 @@
       "evidence_type": "text",
       "broad": false,
       "k": 7,
-      "latency_ms": 103.9,
+      "latency_ms": 110.0,
       "retrieved_sections": [
         "3 Method",
         "2.2 Domain-adapted PTLMs",

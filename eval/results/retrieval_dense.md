@@ -3,15 +3,17 @@
 - Papers: 30 (QASPER test split, seed 42); answerable questions with evidence: 107; skipped (unanswerable / no evidence): 4
 - Settings: chunk_size=2000, overlap=400, embedding=BAAI/bge-large-en-v1.5, retrieval_mode=dense, k=7 (broad questions: 12)
 - PDFs failed to download/parse: none
-- Median retrieval latency: 86.5 ms per question
+- Median retrieval latency: 109.1 ms per question
 
-**How to read this.** *hit@n*: the top n chunks contain at least one evidence paragraph the annotators marked. *hit@k (sent to LLM)*: same, for all chunks the app actually sends to the LLM. *recall@k*: share of the evidence paragraphs found in those chunks. *MRR*: 1 / rank of the first chunk with evidence. *parse_coverage*: share of evidence paragraphs that exist anywhere in the parsed chunks; anything below 100% is lost during PDF parsing (or by the text matching), before retrieval even runs.
+**How to read this.** *hit@n*: the top n chunks contain at least one evidence paragraph the annotators marked. *hit@k (sent to LLM)*: same, for all chunks the app actually sends to the LLM. *recall@k*: share of the evidence paragraphs found in those chunks. *MRR*: 1 / rank of the first chunk with evidence. *parse_coverage*: share of evidence paragraphs that exist anywhere in the parsed chunks; anything below 100% is lost during PDF parsing (or by the text matching), before retrieval even runs. The *95% range* (Wilson interval) is where the true rate likely lies given the sample size.
 
 ### Overall (107 questions)
 
 | hit@1 | hit@3 | hit@5 | hit@k (sent to LLM) | recall@k | mrr | parse_coverage |
 |---|---|---|---|---|---|---|
 | 32.7% | 64.5% | 75.7% | 82.2% | 78.5% | 0.494 | 97.7% |
+
+95% range for hit@k: 74% to 88%
 
 
 ### Evidence in text (96 questions)
@@ -20,12 +22,16 @@
 |---|---|---|---|---|---|---|
 | 30.2% | 62.5% | 74.0% | 81.2% | 77.1% | 0.473 | 97.5% |
 
+95% range for hit@k: 72% to 88%
+
 
 ### Evidence in a table or figure (11 questions)
 
 | hit@1 | hit@3 | hit@5 | hit@k (sent to LLM) | recall@k | mrr | parse_coverage |
 |---|---|---|---|---|---|---|
 | 54.5% | 81.8% | 90.9% | 90.9% | 90.9% | 0.685 | 100.0% |
+
+95% range for hit@k: 62% to 98%
 
 
 ## Sample of misses (no evidence in any retrieved chunk)
