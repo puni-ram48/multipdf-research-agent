@@ -47,3 +47,24 @@ Unanswerable questions, and annotations without evidence, are skipped because th
 - The sample is 30 papers, which is enough to compare settings but not a full benchmark score. Absolute scores differ by ~9 points between two 30-paper samples, so compare modes on the same papers.
 - QASPER contains NLP papers only.
 - When several annotators answered a question, *parse_coverage* is taken from the annotator that best matches the retrieved chunks, so it can differ slightly between modes.
+
+## Answers on QASPER (uses the LLM)
+
+`qasper_answers.py` reuses the papers cached by the retrieval evaluation (run that first). It takes one fully-answerable question per paper, plus every question all annotators marked unanswerable. It generates answers with the app's real pipeline, then grades them:
+
+| Measure | How |
+| --- | --- |
+| Correctness | Judge LLM (`qwen/qwen3.8-27b`, a different family from the generator) vs QASPER's human answers: correct / partially correct / incorrect |
+| Groundedness | Same judge call: is every claim supported by the passages the app retrieved? Measured on answers that are not refusals |
+| Refusals | Exact match on the refusal sentence the prompt prescribes (no LLM) |
+| Citations | Every `[S#]` must point to a retrieved passage (no LLM) |
+| Judge sanity check | The judge grades one human annotator's answer against another's |
+| Answer-F1 | QASPER's standard token-overlap score, for comparison only (it penalises long answers) |
+
+```bash
+python eval/qasper_answers.py                     # 30 test papers, ~32 questions
+python eval/qasper_answers.py --max-questions 3   # smoke test
+```
+
+It needs `GROQ_API_KEY`. Groq's free tier allows 100 requests/day per model, and a full run uses ~32 generator and ~41 judge requests. Generations and judgments are cached in `eval/data/`, so a run stopped by the daily limit continues where it left off.
+

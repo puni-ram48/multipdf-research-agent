@@ -45,6 +45,20 @@ FOUND_THRESHOLD = 0.5  # share of an evidence paragraph's n-grams that must be i
 
 
 # --------------------------------------------------------------------------- #
+# Statistics
+# --------------------------------------------------------------------------- #
+def wilson_interval(k: int, n: int, z: float = 1.96) -> tuple:
+    """95% Wilson score interval for a proportion k/n (well-behaved for small n and rates near 0/100%)."""
+    if n == 0:
+        return (0.0, 0.0)
+    p = k / n
+    denom = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / denom
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / denom
+    return (round(max(0.0, centre - half), 3), round(min(1.0, centre + half), 3))
+
+
+# --------------------------------------------------------------------------- #
 # Text matching
 # --------------------------------------------------------------------------- #
 # QASPER's text comes from S2ORC, which replaces citations, maths and references
@@ -227,7 +241,9 @@ def summarize(rows: list) -> dict:
         out = {"questions": len(subset)}
         for n in CUTOFFS:
             out[f"hit@{n}"] = round(sum(r["hit"][n] for r in subset) / len(subset), 3)
-        out["hit@k (sent to LLM)"] = round(sum(r["hit_at_k"] for r in subset) / len(subset), 3)
+        hits = sum(r["hit_at_k"] for r in subset)
+        out["hit@k (sent to LLM)"] = round(hits / len(subset), 3)
+        out["hit@k_95ci"] = wilson_interval(hits, len(subset))
         out["recall@k"] = round(statistics.mean(r["recall_at_k"] for r in subset), 3)
         out["mrr"] = round(statistics.mean(r["rr"] for r in subset), 3)
         out["parse_coverage"] = round(statistics.mean(r["parse_coverage"] for r in subset), 3)
@@ -250,9 +266,11 @@ def write_report(summary: dict, rows: list, meta: dict, name: str) -> Path:
     def table(title, s):
         if not s:
             return ""
-        keys = [k for k in s if k != "questions"]
+        keys = [k for k in s if k not in ("questions", "hit@k_95ci")]
+        lo, hi = s["hit@k_95ci"]
         return (f"### {title} ({s['questions']} questions)\n\n| " + " | ".join(keys) + " |\n|"
-                + "---|" * len(keys) + "\n| " + " | ".join(f"{s[k]:.1%}" if k != "mrr" else f"{s[k]:.3f}" for k in keys) + " |\n\n")
+                + "---|" * len(keys) + "\n| " + " | ".join(f"{s[k]:.1%}" if k != "mrr" else f"{s[k]:.3f}" for k in keys)
+                + f" |\n\n95% range for hit@k: {lo:.0%} to {hi:.0%}\n\n")
 
     misses = [r for r in rows if not r["hit_at_k"]][:15]
     md = [
@@ -268,7 +286,8 @@ def write_report(summary: dict, rows: list, meta: dict, name: str) -> Path:
         "marked. *hit@k (sent to LLM)*: same, for all chunks the app actually sends to the LLM. *recall@k*: share "
         "of the evidence paragraphs found in those chunks. *MRR*: 1 / rank of the first chunk with evidence. "
         "*parse_coverage*: share of evidence paragraphs that exist anywhere in the parsed chunks; anything below "
-        "100% is lost during PDF parsing (or by the text matching), before retrieval even runs.\n",
+        "100% is lost during PDF parsing (or by the text matching), before retrieval even runs. The *95% range* "
+        "(Wilson interval) is where the true rate likely lies given the sample size.\n",
         table("Overall", summary["overall"]),
         table("Evidence in text", summary["text_evidence"]),
         table("Evidence in a table or figure", summary["table_figure_evidence"]),

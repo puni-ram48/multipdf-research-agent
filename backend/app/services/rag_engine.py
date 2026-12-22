@@ -1,5 +1,5 @@
 import re
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from langchain_core.documents import Document
 from langchain_core.messages import HumanMessage
@@ -71,11 +71,12 @@ def save_chat_turn_to_db(
             db.close()
 
 
-_CITATION_VARIANTS = re.compile(r"[【\[]\s*S(\d+)\s*[】\]]")
+# gpt-oss writes citations as 【S1】 and sometimes with line markers, 【S1†L1-L3】
+_CITATION_VARIANTS = re.compile(r"[【\[]\s*S(\d+)\s*(?:†[^】\]]*)?[】\]]")
 
 
 def normalize_citations(answer: str) -> str:
-    """gpt-oss often writes 【S1】; normalize every variant to [S1] for the UI and highlighting."""
+    """Normalize every citation variant gpt-oss produces to [S1] for the UI and highlighting."""
     return _CITATION_VARIANTS.sub(r"[S\1]", answer)
 
 
@@ -274,6 +275,17 @@ class RAGEngineService:
                 sources=[],
                 faithfulness_score=None
             )
+        response, _ = self.answer_with_index(db, session_id, question)
+        return response
+
+    def answer_with_index(
+        self, db, session_id: str, question: str, persist: bool = True
+    ) -> Tuple[ChatResponse, List[Document]]:
+        """
+        The full answer pipeline against an already-loaded index. Returns the
+        response and the exact chunks the LLM saw (used by the evaluation, which
+        passes persist=False so nothing is written to Postgres).
+        """
 
         # 1. Turn follow-ups into standalone queries
         search_query = self.rewrite_query(session_id, question, papers=vector_store_service.paper_names(db))
@@ -301,15 +313,17 @@ class RAGEngineService:
         faithfulness = self.compute_faithfulness_score(answer, "\n".join(d.page_content for d in source_docs))
         self.add_to_memory(session_id, question, answer)
         citations = self.build_citations(source_docs)
-        save_chat_turn_to_db(session_id, question, answer, faithfulness, citations)
+        if persist:
+            save_chat_turn_to_db(session_id, question, answer, faithfulness, citations)
 
-        return ChatResponse(
+        response = ChatResponse(
             question=question,
             answer=answer,
             sources=citations,
             faithfulness_score=faithfulness,
             search_query=search_query if search_query != question else None,
         )
+        return response, source_docs
 
 
 # Global singleton instance
