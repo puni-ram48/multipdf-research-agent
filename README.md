@@ -27,14 +27,14 @@ flowchart TB
 
     subgraph Parsing ["Ingestion & Document Intelligence"]
         D --> G[PDF Processing Pipeline]
-        G --> H[Docling Layout Engine]
-        H -->|Extracts Structure & Tables| J[Structured Markdown Docs]
+        G --> H[Docling Layout Engine<br/>PyMuPDF fallback]
+        H -->|Paragraphs, headings, tables<br/>+ page & bounding box| J[Layout Blocks]
     end
 
     subgraph Processing ["Chunking & Embedding Engine"]
-        J --> L[Markdown Header Splitter]
-        L --> M[Recursive Character Splitter]
-        M --> N[All Body Chunks]
+        J --> L[Section-Aware Block Grouping]
+        L --> M[Tables split by rows<br/>with repeated header]
+        M --> N[Chunks + page/bbox spans]
         N --> O[Embedding Service]
         O -->|BAAI/bge-large-en-v1.5| P[1024-dim Vectors]
     end
@@ -45,13 +45,14 @@ flowchart TB
     end
 
     subgraph RAG ["RAG Query & Evaluation Engine"]
-        E -->|Retrieve Top-K Chunks| Q
+        E --> X[Follow-up Query Rewriter<br/>gpt-oss-20b]
+        X -->|Retrieve Top-K Chunks| Q
         Q -->|Retrieved Context| S[RAG Context Builder]
         R -->|Last-N Turns History| S
         S --> T[Prompt Template]
         T --> U[Groq Cloud LLM]
         U --> V[Answer Generation]
-        V --> W[Faithfulness Scorer Engine]
+        V --> W[Grounding Heuristic]
         W & V -->|Response + Citations + Score| C
     end
 
@@ -59,13 +60,25 @@ flowchart TB
 
 ---
 
+## 🧭 RAG Approach
+
+This is a **deterministic "advanced RAG" pipeline**, not an agentic one: every question goes through the same fixed steps (rewrite → retrieve → generate → cite), which keeps it cheap, fast, and measurable. On top of basic retrieve-then-generate it adds:
+
+* **Layout-aware chunking**: chunks follow the paper's own sections and keep the page + bounding box of every paragraph they contain.
+* **Query-intent routing**: summary/contribution questions retrieve more chunks (`SEARCH_TOP_K`) with section boosting; specific questions use `RETRIEVAL_K`.
+* **Metadata reranking**: Abstract / Introduction / Methodology / Conclusion chunks are boosted for broad questions.
+* **Conversational query rewriting**: follow-ups ("how many parameters does *it* have?") are rewritten into standalone queries before retrieval.
+
+---
+
 ## ✨ Key Technical Features
 
-1. **Decoupled Microservice Design**: Streamlit serves exclusively as a UI presentation layer communicating with a non-blocking FastAPI backend.
-2. **Deep-Learning Layout Parsing (Docling)**: Replaces naive top-to-bottom text extractors by preserving reading order, multi-column continuity, and Markdown tables (`|---|`).
+1. **Decoupled Microservice Design**: Streamlit serves exclusively as a UI presentation layer communicating with a FastAPI backend.
+2. **Deep-Learning Layout Parsing (Docling)**: Preserves reading order, multi-column continuity, section headings, and tables. Every paragraph keeps its page number and bounding box, so citations point to real pages (and can later be highlighted in the PDF).
 3. **High-Density Vector Storage**: Utilizes `BAAI/bge-large-en-v1.5` (1024-dimensional embeddings) paired with isolated per-session FAISS indices to prevent multi-tenant data leakage.
 4. **Fault-Tolerant LPU Inference**: Powered by Groq (`openai/gpt-oss-120b` / `llama-3.3-70b-versatile`) wrapped in `tenacity` exponential backoff retries for 429/503 status resilience.
-5. **Faithfulness & Grounding Guardrails**: Evaluates contextual overlap to assign real-time hallucination risk metrics (🟢 High, 🟡 Medium, 🔴 Low) alongside page and section citations.
+5. **Numbered Source Citations**: The LLM sees each chunk labelled `[S1]`, `[S2]`… with its paper, pages and section, cites them inline, and the API returns the matching sources with page numbers and snippets.
+6. **Grounding Heuristic**: A keyword-overlap score (🟢/🟡/🔴) flags answers that drift from the sources. It is a heuristic, not a faithfulness metric; LLM-judged evaluation is on the roadmap.
 
 ---
 
@@ -90,7 +103,7 @@ Ensure you have Python 3.12+, Git, and Docker installed.
 
 ### 2. Environment Setup
 
-Clone the repository and create a `.env` file in the root directory:
+Clone the repository and copy `.env.example` to `.env` in the root directory:
 
 ```bash
 git clone [https://github.com/your-username/multipdf-agent.git](https://github.com/your-username/multipdf-agent.git)
@@ -98,22 +111,11 @@ cd multipdf-agent
 
 ```
 
-Create a `.env` file:
-
-```ini
-PROJECT_NAME="MultiPDF Research Agent"
-LOG_LEVEL="INFO"
-
-# API Credentials
-GROQ_API_KEY="gsk_your_groq_api_key_here"
-GEMINI_API_KEY="dummy_key_for_pydantic_validation"
-
-# Hyperparameters
-RETRIEVAL_K=6
-MAX_MEMORY_TURNS=5
-FAISS_INDEX_DIR="faiss_index"
-
+```bash
+cp .env.example .env   # then set GROQ_API_KEY
 ```
+
+Only `GROQ_API_KEY` is required; every other setting has a default in `backend/app/core/config.py`.
 
 ---
 
@@ -164,7 +166,7 @@ docker-compose up --build
 
 ## 🧪 Running Automated Tests
 
-Run unit, RAG grounding, and endpoint integration tests:
+Run parser, chunker, RAG and endpoint tests (no API key or model downloads needed):
 
 ```bash
 cd backend
@@ -176,18 +178,14 @@ pytest tests/ -v
 
 ## 📊 Analytics & Monitoring
 
-Navigate to the **Analytics** page in the Streamlit sidebar (`pages/1_Analytics.py`) to inspect:
+Navigate to the **Analytics** page in the Streamlit sidebar (`pages/1_Analytics.py`) for the current session:
 
-* Real-time query volume and session faithfulness averages.
-* Section citation distribution charts across uploaded papers.
-* Detailed grounding audit logs per user turn.
+* Questions asked, average grounding score, sources per answer, and how many follow-ups were rewritten.
+* Retrieved passages by section group.
+* A per-question log with the search query used, papers and pages cited.
 
 ---
 
 ## 📜 License
 
 Distributed under the MIT License. See `LICENSE` for more information.
-
-```
-
-```
