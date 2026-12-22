@@ -1,0 +1,2709 @@
+{
+  "meta": {
+    "split": "validation",
+    "seed": 42,
+    "papers": 30,
+    "failed_papers": [],
+    "skipped_questions": 6,
+    "chunk_size": 2000,
+    "chunk_overlap": 400,
+    "embedding_model": "BAAI/bge-large-en-v1.5",
+    "retrieval_k": 7,
+    "search_top_k": 12,
+    "retrieval_mode": "bm25"
+  },
+  "summary": {
+    "overall": {
+      "questions": 89,
+      "hit@1": 0.236,
+      "hit@3": 0.494,
+      "hit@5": 0.607,
+      "hit@k (sent to LLM)": 0.73,
+      "recall@k": 0.614,
+      "mrr": 0.389,
+      "parse_coverage": 0.96
+    },
+    "text_evidence": {
+      "questions": 67,
+      "hit@1": 0.194,
+      "hit@3": 0.478,
+      "hit@5": 0.627,
+      "hit@k (sent to LLM)": 0.761,
+      "recall@k": 0.69,
+      "mrr": 0.368,
+      "parse_coverage": 0.962
+    },
+    "table_figure_evidence": {
+      "questions": 22,
+      "hit@1": 0.364,
+      "hit@3": 0.545,
+      "hit@5": 0.545,
+      "hit@k (sent to LLM)": 0.636,
+      "recall@k": 0.38,
+      "mrr": 0.455,
+      "parse_coverage": 0.955
+    },
+    "retrieval_latency_ms_p50": 0.2
+  },
+  "questions": [
+    {
+      "question": "Is it valid to presume a bad medical wikipedia article should not contain much domain-specific jargon?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 8.9,
+      "retrieved_sections": [
+        "Abstract",
+        "8 Conclusions",
+        "4 The medical domain model",
+        "1 Introduction",
+        "6.2 Classification results",
+        "5 Bio-medical entities",
+        "1 Introduction"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.3333333333333333,
+      "evidence": [
+        "The idea of considering infoboxes is not novel: for example, in BIBREF7 the authors noticed that the presence of an infobox is a characteristic featured by good articles. However, in the specific case"
+      ],
+      "paper_id": "1603.01987"
+    },
+    {
+      "question": "What is the size of the dataset?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 2.6,
+      "retrieved_sections": [
+        "1. Introduction",
+        "1. Introduction",
+        "Abstract",
+        "2.2. Unwarranted inferences",
+        "3. Detecting stereotype-driven descriptions",
+        "5. Conclusion",
+        "3.2. Other methods"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 1.0,
+      "evidence": [
+        "The Flickr30K dataset BIBREF0 is a collection of over 30,000 images with 5 crowdsourced descriptions each. It is commonly used to train and evaluate neural network models that generate image descripti"
+      ],
+      "paper_id": "1605.06083"
+    },
+    {
+      "question": "Which methods are considered to find examples of biases and unwarranted inferences??",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.2,
+      "retrieved_sections": [
+        "Abstract",
+        "5. Conclusion",
+        "1. Introduction",
+        "2.2. Unwarranted inferences",
+        "2. Stereotype-driven descriptions",
+        "3.2. Other methods",
+        "2.2. Unwarranted inferences"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.16666666666666666,
+      "evidence": [
+        "It may be difficult to spot patterns by just looking at a collection of images. Another method is to tag all descriptions with part-of-speech information, so that it becomes possible to see e.g. which"
+      ],
+      "paper_id": "1605.06083"
+    },
+    {
+      "question": "What biases are found in the dataset?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.2,
+      "retrieved_sections": [
+        "Abstract",
+        "3. Detecting stereotype-driven descriptions",
+        "5. Conclusion",
+        "1. Introduction",
+        "4. Discussion",
+        "1. Introduction",
+        "1. Introduction"
+      ],
+      "parse_coverage": 0.6666666666666666,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "Ethnicity/race",
+        "One interesting pattern is that the ethnicity/race of babies doesn't seem to be mentioned unless the baby is black or asian. In other words: white seems to be the default, and others seem to be marked",
+        "The numbers in Table TABREF22 are striking: there seems to be a real, systematic difference in ethnicity marking between the groups. We can take one step further and look at all the 697 pictures with "
+      ],
+      "paper_id": "1605.06083"
+    },
+    {
+      "question": "By how much does their best model outperform the state-of-the-art?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 3.5,
+      "retrieved_sections": [
+        "6.4 Comparison with State of the Art",
+        "Abstract",
+        "7 Conclusion",
+        "6.3 Combination of CNNs and RNNs",
+        "5.2 Objective Function: Ranking Loss",
+        "6.2 Performance of RNNs",
+        "2 RelatedWork"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 1.0,
+      "evidence": [
+        "Table TABREF16 shows the results of our models ER-CNN (extended ranking CNN) and R-RNN (ranking RNN) in the context of other state-of-the-art models. Our proposed models obtain state-of-the-art result",
+        "FLOAT SELECTED: Table 3: State-of-the-art results for relation classification"
+      ],
+      "paper_id": "1605.07333"
+    },
+    {
+      "question": "Which dataset do they train their models on?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.2,
+      "retrieved_sections": [
+        "6 Experiments and Results",
+        "5.2 Objective Function: Ranking Loss",
+        "5.1 Word Representations",
+        "2 RelatedWork",
+        "1 Introduction",
+        "6.4 Comparison with State of the Art",
+        "6.3 Combination of CNNs and RNNs"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 1.0,
+      "evidence": [
+        "We used the relation classification dataset of the SemEval 2010 task 8 BIBREF8 . It consists of sentences which have been manually labeled with 19 relations (9 directed relations and one artificial cl"
+      ],
+      "paper_id": "1605.07333"
+    },
+    {
+      "question": "How does their simple voting scheme work?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.2,
+      "retrieved_sections": [
+        "Abstract",
+        "1 Introduction",
+        "7 Conclusion",
+        "6.3 Combination of CNNs and RNNs",
+        "6 Experiments and Results"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.25,
+      "evidence": [
+        "Finally, we combine our CNN and RNN models using a voting process. For each sentence in the test set, we apply several CNN and RNN models presented in Tables TABREF12 and TABREF14 and predict the clas"
+      ],
+      "paper_id": "1605.07333"
+    },
+    {
+      "question": "Which variant of the recurrent neural network do they use?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.2,
+      "retrieved_sections": [
+        "7 Conclusion",
+        "Abstract",
+        "4 Recurrent Neural Networks (RNN)",
+        "4 Recurrent Neural Networks (RNN)",
+        "Combining Recurrent and Convolutional Neural Networks for Relation Classification",
+        "1 Introduction",
+        "3 Convolutional Neural Networks (CNN)"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "As a baseline for the RNN models, we apply a uni-directional RNN which predicts the relation after processing the whole sentence. With this model, we achieve an F1 score of 61.2 on the SemEval test se"
+      ],
+      "paper_id": "1605.07333"
+    },
+    {
+      "question": "How do they obtain the new context represetation?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "6.4 Comparison with State of the Art",
+        "6.1 Performance of CNNs",
+        "7 Conclusion",
+        "3.1 Input: ExtendedMiddle Context",
+        "Abstract",
+        "1 Introduction",
+        "4 Recurrent Neural Networks (RNN)"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.25,
+      "evidence": [
+        "(1) We propose extended middle context, a new context representation for CNNs for relation classification. The extended middle context uses all parts of the sentence (the relation arguments, left of t",
+        "One of our contributions is a new input representation especially designed for relation classification. The contexts are split into three disjoint regions based on the two relation arguments: the left"
+      ],
+      "paper_id": "1605.07333"
+    },
+    {
+      "question": "which datasets did they experiment with?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 8.2,
+      "retrieved_sections": [
+        "2 MElt",
+        "3.1 Corpora",
+        "Contents",
+        "3.2 Lexicons",
+        "Abstract",
+        "Contents",
+        "4.2 Models enriched with external lexical information"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.5,
+      "evidence": [
+        "We carried out our experiments on the Universal Dependencies v1.2 treebanks BIBREF21 , hereafter UD1.2, from which morphosyntactically annotated corpora can be trivially extracted. All UD1.2 corpora u",
+        "As our goal is to study the impact of lexical information for PoS tagging, we have restricted our experiments to UD1.2 corpora that cover languages for which we have morphosyntactic lexicons at our di"
+      ],
+      "paper_id": "1606.03676"
+    },
+    {
+      "question": "which languages are explored?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "1 Introduction",
+        "3.1 Corpora",
+        "1 Introduction",
+        "4.2 Models enriched with external lexical information",
+        "4.2 Models enriched with external lexical information",
+        "Abstract",
+        "2 MElt"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.5,
+      "evidence": [
+        "As our goal is to study the impact of lexical information for PoS tagging, we have restricted our experiments to UD1.2 corpora that cover languages for which we have morphosyntactic lexicons at our di"
+      ],
+      "paper_id": "1606.03676"
+    },
+    {
+      "question": "Did they only experiment with one language pair?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 8.6,
+      "retrieved_sections": [
+        "Abstract",
+        "Data Set and Toolkits",
+        "Capturing Word Pair Ordering in Phrase-Based Beam Search",
+        "Our Approach",
+        "Conclusion",
+        "Dependency Swap Features",
+        "+DDP+Path+DS (ours)"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "We built a phrase-based Chinese-to-English SMT system by using Moses BIBREF18 . Our parallel training text is a collection of parallel corpora from LDC, which we divide into older corpora and newer co"
+      ],
+      "paper_id": "1608.01084"
+    },
+    {
+      "question": "Do they report results only on English data?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 11.0,
+      "retrieved_sections": [
+        "6.1 Article-Entity Placement",
+        "Automated News Suggestions for Populating Wikipedia Entity Pages",
+        "5.2 Datasets",
+        "5.3 Data Pre-Processing",
+        "4.1.3 Novelty-based features",
+        "4.1.2 Authority-based features",
+        "6.1.2 Approach Effectiveness"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 0.5,
+      "rr": 0.3333333333333333,
+      "evidence": [
+        "We evaluate the proposed approach on a news corpus consisting of 351,982 articles crawled from the news external references in Wikipedia from 73,734 entity pages. Given the Wikipedia snapshot at a giv",
+        "The datasets we use for our experimental evaluation are directly extracted from the Wikipedia entity pages and their revision history. The generated data represents one of the contributions of our pap",
+        "Entity Classes. We focus on a manually predetermined set of entity classes for which we expect to have news coverage. The number of analyzed entity classes is 27, including INLINEFORM0 entities with a",
+        "News Articles. We extract all news references from the collected Wikipedia entity pages. The extracted news references are associated with the sections in which they appear. In total there were INLINE"
+      ],
+      "paper_id": "1703.10344"
+    },
+    {
+      "question": "What baseline model is used?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "6.1.1 Evaluation Setup",
+        "6.2.1 Evaluation Setup",
+        "6.1.3 Feature Analysis",
+        "6.1.2 Approach Effectiveness",
+        "6.2.3 Article-Section Performance per Entity Class",
+        "4.1.1 Salience-based features",
+        "6.1.2 Approach Effectiveness"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 1.0,
+      "evidence": [
+        "Baselines. We consider the following baselines for this task.",
+        "B1. The first baseline uses only the salience-based features by Dunietz and Gillick BIBREF11 .",
+        "B2. The second baseline assigns the value relevant to a pair INLINEFORM0 , if and only if INLINEFORM1 appears in the title of INLINEFORM2 .",
+        "Baselines. To the best of our knowledge, we are not aware of any comparable approach for this task. Therefore, the baselines we consider are the following:",
+        "S1: Pick the section from template INLINEFORM0 with the highest lexical similarity to INLINEFORM1 : S1 INLINEFORM2",
+        "S2: Place the news into the most frequent section in INLINEFORM0"
+      ],
+      "paper_id": "1703.10344"
+    },
+    {
+      "question": "What news article sources are used?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "ABSTRACT",
+        "1. INTRODUCTION",
+        "1. INTRODUCTION",
+        "4.1.2 Authority-based features",
+        "Automated News Suggestions for Populating Wikipedia Entity Pages",
+        "2. RELATEDWORK",
+        "1. INTRODUCTION"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "We evaluate the proposed approach on a news corpus consisting of 351,982 articles crawled from the news external references in Wikipedia from 73,734 entity pages. Given the Wikipedia snapshot at a giv"
+      ],
+      "paper_id": "1703.10344"
+    },
+    {
+      "question": "How do they determine the exact section to use the input article?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.2,
+      "retrieved_sections": [
+        "ABSTRACT",
+        "1. INTRODUCTION",
+        "4. NEWS ARTICLE SUGGESTION",
+        "3.2 Approach Overview",
+        "1. INTRODUCTION",
+        "7. CONCLUSIONAND FUTUREWORK",
+        "5.2 Datasets"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": true,
+      "recall_at_k": 0.5,
+      "rr": 0.14285714285714285,
+      "evidence": [
+        "We model the ASP placement task as a successor of the AEP task. For all the `relevant' news entity pairs, the task is to determine the correct entity section. Each section in a Wikipedia entity page r",
+        "Article-Section Ground-truth. The dataset consists of the triple INLINEFORM0 , where INLINEFORM1 , where we assume that INLINEFORM2 has already been determined as relevant. We therefore have a multi-c"
+      ],
+      "paper_id": "1703.10344"
+    },
+    {
+      "question": "What features are used to represent the novelty of news articles to entity pages?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.3,
+      "retrieved_sections": [
+        "4.1 Article-Entity Placement",
+        "2. RELATEDWORK",
+        "4.1.3 Novelty-based features",
+        "2. RELATEDWORK",
+        "ABSTRACT",
+        "1. INTRODUCTION",
+        "4. NEWS ARTICLE SUGGESTION"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.3333333333333333,
+      "evidence": [
+        "An important feature when suggesting an article INLINEFORM0 to an entity INLINEFORM1 is the novelty of INLINEFORM2 w.r.t the already existing entity profile INLINEFORM3 . Studies BIBREF17 have shown t",
+        "Given an entity INLINEFORM0 and the already added news references INLINEFORM1 up to year INLINEFORM2 , the novelty of INLINEFORM3 at year INLINEFORM4 is measured by the KL divergence between the langu"
+      ],
+      "paper_id": "1703.10344"
+    },
+    {
+      "question": "What features are used to represent the salience and relative authority of entities?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.3,
+      "retrieved_sections": [
+        "4.1 Article-Entity Placement",
+        "6.1.3 Feature Analysis",
+        "4.1.2 Authority-based features",
+        "4.1.1 Salience-based features",
+        "1. INTRODUCTION",
+        "4.1 Article-Entity Placement",
+        "2. RELATEDWORK"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.25,
+      "evidence": [
+        "Baseline Features. As discussed in Section SECREF2 , a variety of features that measure salience of an entity in text are available from the NLP community. We reimplemented the ones in Dunietz and Gil"
+      ],
+      "paper_id": "1703.10344"
+    },
+    {
+      "question": "What evaluation metrics did look at?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 31.1,
+      "retrieved_sections": [
+        "5.4 Testing SABIA",
+        "5 Architecture Implementation and Evaluation",
+        "5.3 Intention Classifier Accuracy",
+        "5.3 Intention Classifier Accuracy",
+        "5.4.1 Test framework",
+        "5.3 Intention Classifier Accuracy",
+        "2 Challenges on Chattering"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 1.0,
+      "evidence": [
+        "In this section, we describe the validation framework that we created for integration tests. For this, we developed it as a new component of SABIA's system architecture and it provides a high level la",
+        "FLOAT SELECTED: Table 15: Evaluation of different classifiers in the first version of the training set"
+      ],
+      "paper_id": "1705.01214"
+    },
+    {
+      "question": "What datasets are used?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.2,
+      "retrieved_sections": [
+        "4.1.4 Intent Classifier",
+        "Data-oriented",
+        "5.2.6 Intention Classifier"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.3333333333333333,
+      "evidence": [
+        "Given that there is no public dataset available with financial intents in Portuguese, we have employed the incremental approach to create our own training set for the Intent Classifier. First, we appl",
+        "We have created domain-specific word vectors by considering a set 246,945 documents, corresponding to of 184,001 Twitter posts and and 62,949 news articles, all related to finance ."
+      ],
+      "paper_id": "1705.01214"
+    },
+    {
+      "question": "What is the state of the art described in the paper?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 1.3,
+      "retrieved_sections": [
+        "Rule-oriented",
+        "5.2 CognIA: A Cognitive Investment Advisor",
+        "(iii) Coordinated Aware Chatbots in a Multiparty Conversation",
+        "1 Introduction",
+        "Abstract",
+        "Dyadic Chatbot",
+        "5.2.8 Action Execution"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "In this section we discuss the state of the art on conversational systems in three perspectives: types of interactions, types of architecture, and types of context reasoning. Then we present a table t",
+        "ELIZA BIBREF11 was one of the first softwares created to understand natural language processing. Joseph Weizenbaum created it at the MIT in 1966 and it is well known for acting like a psychotherapist ",
+        "Right after ELIZA came PARRY, developed by Kenneth Colby, who is psychiatrist at Stanford University in the early 1970s. The program was written using the MLISP language (meta-lisp) on the WAITS opera",
+        "A.L.I.C.E. (Artificial Linguistic Internet Computer Entity) BIBREF12 appeared in 1995 but current version utilizes AIML, an XML language designed for creating stimulus-response chat robots BIBREF13 . ",
+        "Cleverbot (1997-2014) is a chatbot developed by the British AI scientist Rollo Carpenter. It passed the 2011 Turing Test at the Technique Techno-Management Festival held by the Indian Institute of Tec"
+      ],
+      "paper_id": "1705.01214"
+    },
+    {
+      "question": "What tasks do they experiment with?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 6.4,
+      "retrieved_sections": [
+        "5 Experiment",
+        "7 Conclusion",
+        "4 Application of Dynamic Compositional Neural Networks",
+        "4.2 Text Semantic Matching",
+        "5.5 Discussion and Qualitative Analysis",
+        "5.5 Discussion and Qualitative Analysis",
+        "Abstract"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "We evaluate our models on two typical tasks: text classification and text semantic matching. The results show that our models are more expressive due to their learning to learn nature, yet without inc"
+      ],
+      "paper_id": "1705.04153"
+    },
+    {
+      "question": "Which evaluation methods are used?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 5.8,
+      "retrieved_sections": [
+        "1 Introduction",
+        "6.2 Need of an newDataset and Evaluation Metric",
+        "Abstract",
+        "5.2 Procedure to Analyze and Evaluate each step",
+        "5.5 Effectiveness of the Generator",
+        "4.2.1 Selecting Important Sentences",
+        "1 Introduction"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.25,
+      "evidence": [
+        "For the evaluation of summaries we use the standard ROGUE metric. For comparison with previous AMR based summarization methods, we report the Recall, Precision and INLINEFORM0 scores for ROGUE-1. Sinc"
+      ],
+      "paper_id": "1706.01678"
+    },
+    {
+      "question": "What dataset is used in this paper?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "3 Datasets",
+        "1 Introduction",
+        "5.1 Baselines",
+        "5.5 Effectiveness of the Generator",
+        "6.2 Need of an newDataset and Evaluation Metric",
+        "5.2 Procedure to Analyze and Evaluate each step",
+        "5.1 Baselines"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 1.0,
+      "evidence": [
+        "We used two datasets for the task - AMR Bank BIBREF10 and CNN-Dailymail ( BIBREF11 BIBREF12 ). We use the proxy report section of the AMR Bank, as it is the only one that is relevant for the task beca"
+      ],
+      "paper_id": "1706.01678"
+    },
+    {
+      "question": "Which other methods do they compare with?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "5.2 Procedure to Analyze and Evaluate each step",
+        "5.2 Procedure to Analyze and Evaluate each step",
+        "5.5 Effectiveness of the Generator",
+        "6.2 Need of an newDataset and Evaluation Metric",
+        "3 Datasets",
+        "4.2.1 Selecting Important Sentences",
+        "1 Introduction"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 0.3333333333333333,
+      "rr": 1.0,
+      "evidence": [
+        "For the CNN-Dailymail dataset, the Lead-3 model is considered a strong baseline; both the abstractive BIBREF16 and extractive BIBREF14 state-of-the art methods on this dataset beat this baseline only ",
+        "For the proxy report section of the AMR bank, we consider the Lead-1-AMR model as the baseline. For this dataset we already have the gold-standard AMR graphs of the sentences. Therefore, we only need ",
+        "In order to compare our summary graph extraction step with the previous work ( BIBREF0 ), we generate the final summary using the same generation method as used by them. Their method uses a simple mod"
+      ],
+      "paper_id": "1706.01678"
+    },
+    {
+      "question": "How are sentences selected from the summary graph?",
+      "evidence_type": "text",
+      "broad": true,
+      "k": 12,
+      "latency_ms": 0.2,
+      "retrieved_sections": [
+        "Text Summarization using Abstract Meaning Representation",
+        "Abstract",
+        "1 Introduction",
+        "6.2 Need of an newDataset and Evaluation Metric",
+        "5.2 Procedure to Analyze and Evaluate each step",
+        "4 Pipeline for Summary Generation",
+        "6.1 RelatedWork",
+        "4.2 Step 2: Story AMR to Summary AMR",
+        "7 Possible Future Directions",
+        "1 Introduction",
+        "4.2.2 Extracting Summary Graph",
+        "3 Datasets"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.125,
+      "evidence": [
+        "After parsing (Step 1) we have the AMR graphs for the story sentences. In this step we extract the AMR graphs of the summary sentences using story sentence AMRs. We divide this task in two parts. Firs"
+      ],
+      "paper_id": "1706.01678"
+    },
+    {
+      "question": "What was the baseline?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 4.7,
+      "retrieved_sections": [
+        "Experimental setup",
+        "Experimental setup"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 0.25,
+      "rr": 1.0,
+      "evidence": [
+        "Experimental results Table TABREF9 illustrates the performance of the models for the different data representations. The upper part of the Table summarizes the performance of the baselines. The entry ",
+        "The models To evaluate the multitask learning approach, we compared it with several other models. Support Vector Machines (SVMs) are maximum margin classification algorithms that have been shown to ac",
+        "For multitask learning we use the architecture shown in Figure FIGREF2 , which we implemented with Keras BIBREF20 . The embeddings are initialized with the 50-dimensional GloVe embeddings while the ou",
+        "FLOAT SELECTED: Table 3 The scores on MAEM for the systems. The best (lowest) score is shown in bold and is achieved in the multitask setting with the biLSTM architecture of Figure 1."
+      ],
+      "paper_id": "1707.03569"
+    },
+    {
+      "question": "By how much did they improve?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "Experimental setup",
+        "Conclusion",
+        "Multitask Learning for Fine-Grained Twitter Sentiment Analysis",
+        "Introduction",
+        "Multitask Learning for Twitter Sentiment Classification",
+        "Experimental setup"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 0.2,
+      "rr": 1.0,
+      "evidence": [
+        "Concerning the neural network architecture, we focus on Recurrent Neural Networks (RNNs) that are capable of modeling short-range and long-range dependencies like those exhibited in sequence data of a",
+        "The models To evaluate the multitask learning approach, we compared it with several other models. Support Vector Machines (SVMs) are maximum margin classification algorithms that have been shown to ac",
+        "Experimental results Table TABREF9 illustrates the performance of the models for the different data representations. The upper part of the Table summarizes the performance of the baselines. The entry ",
+        "FLOAT SELECTED: Table 3 The scores on MAEM for the systems. The best (lowest) score is shown in bold and is achieved in the multitask setting with the biLSTM architecture of Figure 1.",
+        "Evaluation measure To reproduce the setting of the SemEval challenges BIBREF16 , we optimize our systems using as primary measure the macro-averaged Mean Absolute Error ( INLINEFORM0 ) given by: INLIN"
+      ],
+      "paper_id": "1707.03569"
+    },
+    {
+      "question": "What dataset did they use?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "Experimental setup",
+        "Experimental setup",
+        "Experimental setup",
+        "Experimental setup"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 1.0,
+      "evidence": [
+        "Ternary and fine-grained sentiment classification were part of the SemEval-2016 \u201cSentiment Analysis in Twitter\u201d task BIBREF16 . We use the high-quality datasets the challenge organizers released. The "
+      ],
+      "paper_id": "1707.03569"
+    },
+    {
+      "question": "Do they employ their indexing-based method to create a sample of a QA Wikipedia dataset?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 1.8,
+      "retrieved_sections": [
+        "Abstract",
+        "3 Answer Retrieval",
+        "2 Intrinsic Analysis",
+        "6 Conclusion",
+        "2 Intrinsic Analysis",
+        "1 Introduction",
+        "4.3 Answer Triggering"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.5,
+      "evidence": [
+        "If there exists a sentence whose INLINEFORM0 , the paragraph consisting of that sentence is considered the silver-standard answer passage. Table TABREF3 shows how robust these silver-standard passages"
+      ],
+      "paper_id": "1801.02073"
+    },
+    {
+      "question": "How many question types do they find in the datasets analyzed?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.2,
+      "retrieved_sections": [
+        "Abstract",
+        "4.3 Answer Triggering",
+        "1 Introduction",
+        "Analysis",
+        "Analysis",
+        "Analysis",
+        "3 Answer Retrieval"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.25,
+      "evidence": [
+        "Fig. FIGREF4 shows the distributions of seven question types grouped deterministically from the lexicons. Although these corpora have been independently developed, a general trend is found, where the "
+      ],
+      "paper_id": "1801.02073"
+    },
+    {
+      "question": "How do they analyze contextual similaries across datasets?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "Abstract",
+        "2 Intrinsic Analysis",
+        "3 Answer Retrieval",
+        "1 Introduction",
+        "4.3 Answer Triggering",
+        "6 Conclusion",
+        "Analysis"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.14285714285714285,
+      "evidence": [
+        "All corpora provide datasets/splits for answer selection, whereas only (WikiQA, SQuAD) and (WikiQA, SelQA) provide datasets for answer extraction and answer triggering, respectively. SQuAD is much lar",
+        "All corpora show similar average answer candidate lengths ( INLINEFORM0 ), except for InfoboxQA where each line in the infobox is considered a candidate. SelQA and SQuAD show similar average question "
+      ],
+      "paper_id": "1801.02073"
+    },
+    {
+      "question": "Do they use other evaluation metrics besides ROUGE?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 6.4,
+      "retrieved_sections": [
+        "1 Introduction",
+        "4 Sentence Ranking with Reinforcement Learning",
+        "Abstract",
+        "2 Summarization as Sentence Ranking",
+        "7 RelatedWork",
+        "6 Results",
+        "8 Conclusions"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 1.0,
+      "evidence": [
+        "We report results on the CNN and DailyMail news highlights datasets BIBREF14 which have been recently used as testbeds for the evaluation of neural summarization systems. Experimental results show tha"
+      ],
+      "paper_id": "1802.08636"
+    },
+    {
+      "question": "What are the baselines?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "6 Results",
+        "5 Experimental Setup",
+        "5 Experimental Setup",
+        "5 Experimental Setup",
+        "5 Experimental Setup"
+      ],
+      "parse_coverage": 0.5,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "Experimental Setup",
+        "In this section we present our experimental setup for assessing the performance of our model which we call Refresh as a shorthand for REinFoRcement Learning-based Extractive Summarization. We describe"
+      ],
+      "paper_id": "1802.08636"
+    },
+    {
+      "question": "What word embeddings do they test?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 8.1,
+      "retrieved_sections": [
+        "4.4. Word Representation of Equations",
+        "4.4. Word Representation of Equations",
+        "4.4. Word Representation of Equations",
+        "4.4. Word Representation of Equations",
+        "4.4. Word Representation of Equations",
+        "4.4. Word Representation of Equations",
+        "3. Equation Embeddings Models"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "We present a comparison of the proposed models to existing word embeddings approaches. These are: the Bernoulli embeddings (b-emb) BIBREF1 , continuous bag-of-words (CBOW) BIBREF5 , Distributed Memory"
+      ],
+      "paper_id": "1803.09123"
+    },
+    {
+      "question": "How do they define similar equations?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.2,
+      "retrieved_sections": [
+        "3.2. Equation Unit Embeddings",
+        "4.5. Discovering Semantically Similar Equations",
+        "1. Introduction",
+        "B. Additional Examples of Query Equations",
+        "4.4. Word Representation of Equations",
+        "3.3. Computation",
+        "4.4. Word Representation of Equations"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.5,
+      "evidence": [
+        "In addition to words, EqEmb models can capture the semantic similarity between equations in the collection. We performed qualitative analysis of the model performance using all discovered equations ac"
+      ],
+      "paper_id": "1803.09123"
+    },
+    {
+      "question": "what NMT models did they compare with?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 7.3,
+      "retrieved_sections": [
+        "4 EXPERIMENTS",
+        "4.3 Analysis",
+        "4.2 Translation Results (Q2)",
+        "4.2 Translation Results (Q2)",
+        "4.2 Translation Results (Q2)",
+        "4.2 Translation Results (Q2)",
+        "5 CONCLUSIONAND FUTUREWORK"
+      ],
+      "parse_coverage": 0.75,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 0.25,
+      "rr": 0.3333333333333333,
+      "evidence": [
+        "RNN-based NMT model",
+        "We first briefly introduce the RNN based Neural Machine Translation (RNN-based NMT) model. The RNN-based NMT with attention mechanism BIBREF0 has achieved remarkable performance on many translation ta",
+        "Transformer-NMT",
+        "Recently, the Transformer model BIBREF4 has made remarkable progress in machine translation. This model contains a multi-head self-attention encoder and a multi-head self-attention decoder."
+      ],
+      "paper_id": "1808.03738"
+    },
+    {
+      "question": "Where does the ancient Chinese dataset come from?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.3,
+      "retrieved_sections": [
+        "2.3 Ancient-Modern Chinese Dataset",
+        "2.2 Clause Alignment",
+        "2.3 Ancient-Modern Chinese Dataset",
+        "2.1 Overview",
+        "Ancient-Modern Chinese Translation with a New Large Training Dataset",
+        "5 CONCLUSIONAND FUTUREWORK",
+        "1 INTRODUCTION"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 1.0,
+      "evidence": [
+        "Data Collection. To build the large ancient-modern Chinese dataset, we collected 1.7K bilingual ancient-modern Chinese articles from the internet. More specifically, a large part of the ancient Chines"
+      ],
+      "paper_id": "1808.03738"
+    },
+    {
+      "question": "Which baselines did they compare against?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 3.4,
+      "retrieved_sections": [
+        "Abstract",
+        "2 RelatedWork",
+        "4.1 Quantitative Analysis"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 0.5,
+      "rr": 0.3333333333333333,
+      "evidence": [
+        "FLOAT SELECTED: Table 1: The comparison of various models on different sentence classification tasks. We report the test accuracy of each model in percentage. Our SATA Tree-LSTM shows superior or comp",
+        "Our experimental results on the SNLI dataset are shown in table 2 . In this table, we report the test accuracy and number of trainable parameters for each model. Our SATA-LSTM again demonstrates its d"
+      ],
+      "paper_id": "1809.02286"
+    },
+    {
+      "question": "Do they report results only on English datasets?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 5.5,
+      "retrieved_sections": [
+        "2 Data Enrichment Method",
+        "5.1 Experimental Settings",
+        "2.1 Semantic Relation Chain",
+        "6 Analysis",
+        "2.3 General Knowledge Extraction",
+        "1 Introduction",
+        "7 Conclusion"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 0.5,
+      "rr": 0.3333333333333333,
+      "evidence": [
+        "A promising strategy to bridge the gap mentioned above is to integrate the neural networks of MRC models with the general knowledge of human beings. To this end, it is necessary to solve two problems:",
+        "WordNet is a lexical database of English, where words are organized into synsets according to their senses. A synset is a set of words expressing the same sense so that a word having multiple senses b"
+      ],
+      "paper_id": "1809.03449"
+    },
+    {
+      "question": "How do the authors examine whether a model is robust to noise or not?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "1 Introduction",
+        "Abstract",
+        "5.2 Model Comparison in both Performance and the Robustness to Noise",
+        "5.3 Model Comparison in the Hunger for Data",
+        "2.2 Inter-word Semantic Connection",
+        "6 Analysis",
+        "1 Introduction"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 0.5,
+      "rr": 0.3333333333333333,
+      "evidence": [
+        "MRC Dataset. The MRC dataset used in this paper is SQuAD 1.1, which contains over INLINEFORM0 passage-question pairs and has been randomly partitioned into three parts: a training set ( INLINEFORM1 ),",
+        "We compare KAR with other MRC models in both performance and the robustness to noise. Specifically, we not only evaluate the performance of KAR on the development set and the test set, but also do thi"
+      ],
+      "paper_id": "1809.03449"
+    },
+    {
+      "question": "What type of model is KAR?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "2.1 Semantic Relation Chain",
+        "5.2 Model Comparison in both Performance and the Robustness to Noise",
+        "5.3 Model Comparison in the Hunger for Data",
+        "Abstract",
+        "1 Introduction",
+        "5.3 Model Comparison in the Hunger for Data",
+        "7 Conclusion"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "As shown in Figure FIGREF7 , KAR is an end-to-end MRC model consisting of five layers:",
+        "Lexicon Embedding Layer. This layer maps the words to the lexicon embeddings. The lexicon embedding of each word is composed of its word embedding and character embedding. For each word, we use the pr",
+        "Context Embedding Layer. This layer maps the lexicon embeddings to the context embeddings. For both the passage and the question, we process the lexicon embeddings (i.e. INLINEFORM0 for the passage an",
+        "Coarse Memory Layer. This layer maps the context embeddings to the coarse memories. First we use knowledge aided mutual attention (introduced later) to fuse INLINEFORM0 into INLINEFORM1 , the outputs ",
+        "Refined Memory Layer. This layer maps the coarse memories to the refined memories. First we use knowledge aided self attention (introduced later) to fuse INLINEFORM0 into themselves, the outputs of wh",
+        "Answer Span Prediction Layer. This layer predicts the answer start position and the answer end position based on the above layers. First we obtain the answer start position distribution INLINEFORM0 : "
+      ],
+      "paper_id": "1809.03449"
+    },
+    {
+      "question": "Do the authors hypothesize that humans' robustness to noise is due to their general knowledge?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "Abstract",
+        "1 Introduction",
+        "7 Conclusion",
+        "2.3 General Knowledge Extraction",
+        "5.2 Model Comparison in both Performance and the Robustness to Noise",
+        "5.2 Model Comparison in both Performance and the Robustness to Noise",
+        "1 Introduction"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.5,
+      "evidence": [
+        "OF COURSE NOT. There is a huge gap between MRC models and human beings, which is mainly reflected in the hunger for data and the robustness to noise. On the one hand, developing MRC models requires a "
+      ],
+      "paper_id": "1809.03449"
+    },
+    {
+      "question": "Where is a question generation model used?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 3.8,
+      "retrieved_sections": [
+        "The Question Generation Model",
+        "Hierarchical seq2seq GenerationModel",
+        "Hierarchical seq2seq GenerationModel",
+        "Analysis: Generative Models",
+        "Approach Overview",
+        "Introduction",
+        "Settings"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.16666666666666666,
+      "evidence": [
+        "We implement a framework consisting of both a question answering model and a question generation model, both of which take the knowledge extracted from the document as well as relevant facts from an e"
+      ],
+      "paper_id": "1809.04267"
+    },
+    {
+      "question": "Do they use attention?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 2.2,
+      "retrieved_sections": [
+        "2 Model",
+        "2 Model"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 1.0,
+      "evidence": [
+        "Memory Generation Layer. In this layer, we generate a working memory by fusing information from both passages INLINEFORM0 and questions INLINEFORM1 . The attention function BIBREF11 is used to compute"
+      ],
+      "paper_id": "1809.09194"
+    },
+    {
+      "question": "What other models do they compare to?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.0,
+      "retrieved_sections": [
+        "4 Results",
+        "4 Results",
+        "1 Background",
+        "5 Conclusion",
+        "2 Model",
+        "1 Background",
+        "2 Model"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 0.5,
+      "rr": 1.0,
+      "evidence": [
+        "FLOAT SELECTED: Table 2: Comparison with published results in literature. 1: results are extracted from (Rajpurkar et al., 2018); 2: results are extracted from (Hu et al., 2018). \u2217: it is unclear whic",
+        "Table TABREF21 reports comparison results in literature published . Our model achieves state-of-the-art on development dataset in setting without pre-trained large language model (ELMo). Comparing wit"
+      ],
+      "paper_id": "1809.09194"
+    },
+    {
+      "question": "What is the architecture of the span detector?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.0,
+      "retrieved_sections": [
+        "1 Background",
+        "4 Results",
+        "Abstract",
+        "2 Model",
+        "4 Results",
+        "2 Model",
+        "1 Background"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.25,
+      "evidence": [
+        "Span detector. We adopt a multi-turn answer module for the span detector BIBREF1 . Formally, at time step INLINEFORM0 in the range of INLINEFORM1 , the state is defined by INLINEFORM2 . The initial st",
+        "The final prediction is the average of each time step: INLINEFORM0 . We randomly apply dropout on the step level in each time step during training, as done in BIBREF1 ."
+      ],
+      "paper_id": "1809.09194"
+    },
+    {
+      "question": "what topics did they label?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 2.9,
+      "retrieved_sections": [
+        "3.3.1. Annotation",
+        "Abstract",
+        "2. Related Work",
+        "3.3.2. Model",
+        "4.2. Labeling History of Present Illness Notes",
+        "5. Conclusion",
+        "1. Introduction"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 1.0,
+      "evidence": [
+        "We developed a classifier to label topics in the history of present illness (HPI) notes, including demographics, diagnosis history, and symptoms/signs, among others. A random sample of 515 history of "
+      ],
+      "paper_id": "1810.12085"
+    },
+    {
+      "question": "did they compare with other extractive summarization methods?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "5. Conclusion",
+        "Abstract",
+        "1. Introduction",
+        "2. Related Work",
+        "4.1. Upper Bound on Summarization",
+        "4.2. Labeling History of Present Illness Notes",
+        "2. Related Work"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": true,
+      "recall_at_k": 0.25,
+      "rr": 0.16666666666666666,
+      "evidence": [
+        "We evaluated our model on the 515 annotated history of present illness notes, which were split in a 70% train set, 15% development set, and a 15% test set. The model is trained using the Adam algorith",
+        "We evaluated the impact of character embeddings, the choice of pretrained w2v embeddings, and the addition of learned word embeddings on model performance on the dev set. We report performance of the ",
+        "Table TABREF16 compares dev set performance of the model using various pretrained word embeddings, with and without character embeddings, and with pretrained versus learned word embeddings. The first ",
+        "FLOAT SELECTED: Table 3. Average Recall for five sections of the discharge summary. Recall for each patient\u2019s sex was calculated by examining the structured data for the patient\u2019s current admission, a"
+      ],
+      "paper_id": "1810.12085"
+    },
+    {
+      "question": "what datasets were used?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.0,
+      "retrieved_sections": [
+        "5. Conclusion",
+        "Abstract"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "MIMIC-III is a freely available, deidentified database containing electronic health records of patients admitted to an Intensive Care Unit (ICU) at Beth Israel Deaconess Medical Center between 2001 an"
+      ],
+      "paper_id": "1810.12085"
+    },
+    {
+      "question": "Which datasets do they use?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 15.4,
+      "retrieved_sections": [
+        "5.3 Results on GERBIL",
+        "5.3 Results on GERBIL",
+        "5 Experiments",
+        "5.1 Baselines and Datasets",
+        "5.4 Results on TAC2010 andWW",
+        "5.5 Qualitative Analysis",
+        "1 Introduction"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.25,
+      "evidence": [
+        "For fairly comparison, we report the original scores of the baselines in the papers. Following these methods, we evaluate NCEL on the following five datasets: (1) CoNLL-YAGO BIBREF22 : the CoNLL 2003 "
+      ],
+      "paper_id": "1811.08603"
+    },
+    {
+      "question": "How effective is their NCEL approach overall?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.2,
+      "retrieved_sections": [
+        "Impact of NCEL Modules",
+        "4 Neural Collective Entity Linking",
+        "4.3 Training",
+        "1 Introduction",
+        "2 Preliminaries and Framework",
+        "5.5 Qualitative Analysis",
+        "5.4 Results on TAC2010 andWW"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.25,
+      "evidence": [
+        "In experiments, we first verify the efficiency of NCEL via theoretically comparing its time complexity with other collective alternatives. Afterwards, we train our neural model using collected Wikiped"
+      ],
+      "paper_id": "1811.08603"
+    },
+    {
+      "question": "How do they verify generalization ability?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "5 Experiments",
+        "Abstract",
+        "Impact of NCEL Modules",
+        "5.3 Results on GERBIL",
+        "1 Introduction",
+        "1 Introduction"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 1.0,
+      "evidence": [
+        "To avoid overfitting with some dataset, we train NCEL using collected Wikipedia hyperlinks instead of specific annotated data. We then evaluate the trained model on five different benchmarks to verify"
+      ],
+      "paper_id": "1811.08603"
+    },
+    {
+      "question": "Do they only use adjacent entity mentions or use more than that in some cases (next to adjacent)?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "4.2 Model Architecture",
+        "3.3 Global Features",
+        "7 Acknowledgments",
+        "2 Preliminaries and Framework",
+        "1 Introduction",
+        "5.2 Training Details and Running Time Analysis",
+        "Abstract"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.5,
+      "evidence": [
+        "Formally, we define neighbor mentions as INLINEFORM0 adjacent mentions before and after current mention INLINEFORM1 : INLINEFORM2 , where INLINEFORM3 is the pre-defined window size. Thus, the topical "
+      ],
+      "paper_id": "1811.08603"
+    },
+    {
+      "question": "Which two pairs of ERPs from the literature benefit from joint training?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 9.0,
+      "retrieved_sections": [
+        "Abstract",
+        "6 Discussion",
+        "5 Results",
+        "6 Discussion",
+        "4 Method",
+        "5 Results",
+        "A Appendix"
+      ],
+      "parse_coverage": 0.5,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "This work is most closely related to the paper from which we get the ERP data: BIBREF0 . In that work, the authors relate the surprisal of a word, i.e. the (negative log) probability of the word appea",
+        "Discussion"
+      ],
+      "paper_id": "1904.01548"
+    },
+    {
+      "question": "What datasets are used?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.2,
+      "retrieved_sections": [
+        "4 Method",
+        "7 Conclusion",
+        "6 Discussion",
+        "6 Discussion",
+        "5 Results",
+        "4 Method"
+      ],
+      "parse_coverage": 0.5,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "This work is most closely related to the paper from which we get the ERP data: BIBREF0 . In that work, the authors relate the surprisal of a word, i.e. the (negative log) probability of the word appea",
+        "Discussion"
+      ],
+      "paper_id": "1904.01548"
+    },
+    {
+      "question": "How do they demonstrate that this type of EEG has discriminative information about the intended articulatory movements responsible for speech?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 3.2,
+      "retrieved_sections": [
+        "ABSTRACT",
+        "1. INTRODUCTION",
+        "2. PROPOSED FRAMEWORK",
+        "4. CONCLUSIONAND FUTURE DIRECTION",
+        "3.3. Performance analysis and discussion",
+        "2.3. CNN&LSTM",
+        "2.2. Joint variability of electrodes"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": true,
+      "recall_at_k": 0.5,
+      "rr": 0.16666666666666666,
+      "evidence": [
+        "To further investigate the feature representation achieved by our model, we plot T-distributed Stochastic Neighbor Embedding (tSNE) corresponding to INLINEFORM0 and V/C classification tasks in Fig. FI",
+        "FLOAT SELECTED: Fig. 3. tSNE feature visualization for \u00b1nasal (left) and V/C classification (right). Red and green colours indicate the distribution of two different types of features"
+      ],
+      "paper_id": "1904.04358"
+    },
+    {
+      "question": "What are the five different binary classification tasks?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "4. CONCLUSIONAND FUTURE DIRECTION",
+        "ABSTRACT",
+        "3.1. Dataset",
+        "3.3. Performance analysis and discussion",
+        "2.3. CNN&LSTM",
+        "3.3. Performance analysis and discussion",
+        "1. INTRODUCTION"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.3333333333333333,
+      "evidence": [
+        "We evaluate our model on a publicly available dataset, KARA ONE BIBREF17 , composed of multimodal data for stimulus-based, imagined and articulated speech state corresponding to 7 phonemic/syllabic ( "
+      ],
+      "paper_id": "1904.04358"
+    },
+    {
+      "question": "How was the spatial aspect of the EEG signal computed?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "1. INTRODUCTION",
+        "2.1. Preprocessing step",
+        "1. INTRODUCTION",
+        "3.1. Dataset",
+        "2.4. Deep autoencoder for spatio-temporal information",
+        "4. CONCLUSIONAND FUTURE DIRECTION",
+        "2.3. CNN&LSTM"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.14285714285714285,
+      "evidence": [
+        "In order to decode spatial connections between the electrodes from the channel covariance matrix, we use a CNN BIBREF19 , in particular a four-layered 2D CNN stacking two convolutional and two fully c"
+      ],
+      "paper_id": "1904.04358"
+    },
+    {
+      "question": "What data was presented to the subjects to elicit event-related responses?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.4,
+      "retrieved_sections": [
+        "3.1. Dataset",
+        "3.3. Performance analysis and discussion",
+        "ABSTRACT",
+        "Keywords",
+        "4. CONCLUSIONAND FUTURE DIRECTION",
+        "1. INTRODUCTION",
+        "3.2. Training and hyperparameter selection"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 1.0,
+      "evidence": [
+        "We evaluate our model on a publicly available dataset, KARA ONE BIBREF17 , composed of multimodal data for stimulus-based, imagined and articulated speech state corresponding to 7 phonemic/syllabic ( "
+      ],
+      "paper_id": "1904.04358"
+    },
+    {
+      "question": "How many electrodes were used on the subject in EEG sessions?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.4,
+      "retrieved_sections": [
+        "2.2. Joint variability of electrodes",
+        "ABSTRACT",
+        "3.3. Performance analysis and discussion",
+        "2.3. CNN&LSTM",
+        "1. INTRODUCTION",
+        "4. CONCLUSIONAND FUTURE DIRECTION",
+        "3.2. Training and hyperparameter selection"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.14285714285714285,
+      "evidence": [
+        "We performed two sets of experiments with the single-trial EEG data. In PHASE-ONE, our goals was to identify the best architectures and hyperparameters for our networks with a reasonable number of run"
+      ],
+      "paper_id": "1904.04358"
+    },
+    {
+      "question": "How many subjects does the EEG data come from?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "3.3. Performance analysis and discussion",
+        "4. CONCLUSIONAND FUTURE DIRECTION",
+        "ABSTRACT",
+        "3.2. Training and hyperparameter selection",
+        "1. INTRODUCTION",
+        "1. INTRODUCTION",
+        "2.2. Joint variability of electrodes"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "We evaluate our model on a publicly available dataset, KARA ONE BIBREF17 , composed of multimodal data for stimulus-based, imagined and articulated speech state corresponding to 7 phonemic/syllabic ( "
+      ],
+      "paper_id": "1904.04358"
+    },
+    {
+      "question": "What GAN models were used as baselines to compare against?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 9.2,
+      "retrieved_sections": [
+        "4.3 Implementation Details",
+        "4.2 Baselines",
+        "5 Conclusion",
+        "4.4 Language Generation on COCO and EMNLP2017 WMT",
+        "4.6 Further Analysis on Stability",
+        "4.7.2 Impact of Sampling Strategy",
+        "3.3.1 Sampling"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.5,
+      "evidence": [
+        "We compared our model with MLE, RL and GAN baselines. Since COCO and EMNLP2017 WMT don't have input while WeiboDial regards posts as input, we chose the following baselines respectively:",
+        "MLE: a RNN model trained with MLE objective BIBREF4 . Its extension, Seq2Seq, can work on the dialogue dataset BIBREF2 .",
+        "SeqGAN: The first text GAN model that updates the generator with policy gradient based on the rewards from the discriminator BIBREF7 .",
+        "LeakGAN: A variant of SeqGAN that provides rewards based on the leaked information of the discriminator for the generator BIBREF11 .",
+        "MaliGAN: A variant of SeqGAN that optimizes the generator with a normalized maximum likelihood objective BIBREF8 .",
+        "IRL: This inverse reinforcement learning method replaces the discriminator with a reward approximator to provide dense rewards BIBREF12 .",
+        "RAML: A RL approach to incorporate MLE objective into RL training framework, which regards BLEU as rewards BIBREF17 .",
+        "DialogGAN: An extension of SeqGAN tuned to dialogue generation task with MLE objective added to the adversarial objective BIBREF16 .",
+        "DPGAN: A variant of DialogGAN which uses a language model based discriminator and regards cross-entropy as rewards BIBREF13 ."
+      ],
+      "paper_id": "1908.07195"
+    },
+    {
+      "question": "How much improvement is gained from Adversarial Reward Augmented Maximum Likelihood (ARAML)?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.2,
+      "retrieved_sections": [
+        "Abstract",
+        "1 Introduction",
+        "1 Introduction",
+        "2 RelatedWork",
+        "3.1 Task Definition andModel Overview",
+        "2 RelatedWork",
+        "4.2 Baselines"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "FLOAT SELECTED: Table 4: Automatic evaluation on COCO and EMNLP2017 WMT. Each metric is presented with mean and standard deviation."
+      ],
+      "paper_id": "1908.07195"
+    },
+    {
+      "question": "What is novel about their document-level encoder?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 12.0,
+      "retrieved_sections": [
+        "6 Conclusions",
+        "Abstract",
+        "5.2 Model Analysis",
+        "1 Introduction",
+        "1 Introduction",
+        "3.1 Summarization Encoder",
+        "3.3 Abstractive Summarization"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.16666666666666666,
+      "evidence": [
+        "In order to represent individual sentences, we insert external [cls] tokens at the start of each sentence, and each [cls] symbol collects features for the sentence preceding it. We also use interval s",
+        "Position embeddings in the original Bert model have a maximum length of 512; we overcome this limitation by adding more position embeddings that are initialized randomly and fine-tuned with other para"
+      ],
+      "paper_id": "1908.08345"
+    },
+    {
+      "question": "What rouge score do they achieve?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "2.2 Extractive Summarization",
+        "4.2 Implementation Details",
+        "6 Conclusions",
+        "1 Introduction",
+        "5.1 Automatic Evaluation",
+        "Abstract",
+        "5.3 Human Evaluation"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "We evaluated summarization quality automatically using ROUGE BIBREF32. We report unigram and bigram overlap (ROUGE-1 and ROUGE-2) as a means of assessing informativeness and the longest common subsequ",
+        "Table TABREF26 summarizes our results on the XSum dataset. Recall that summaries in this dataset are highly abstractive (see Table TABREF12) consisting of a single sentence conveying the gist of the d",
+        "FLOAT SELECTED: Table 2: ROUGE F1 results on CNN/DailyMail test set (R1 and R2 are shorthands for unigram and bigram overlap; RL is the longest common subsequence). Results for comparison systems are ",
+        "FLOAT SELECTED: Table 4: ROUGE F1 results on the XSum test set. Results for comparison systems are taken from the authors\u2019 respective papers or obtained on our data by running publicly released softwa",
+        "FLOAT SELECTED: Table 3: ROUGE Recall results on NYT test set. Results for comparison systems are taken from the authors\u2019 respective papers or obtained on our data by running publicly released softwar"
+      ],
+      "paper_id": "1908.08345"
+    },
+    {
+      "question": "What are the datasets used for evaluation?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "5.3 Human Evaluation",
+        "5.1 Automatic Evaluation",
+        "5.1 Automatic Evaluation",
+        "5.3 Human Evaluation",
+        "6 Conclusions",
+        "5.3 Human Evaluation",
+        "5.1 Automatic Evaluation"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "We evaluated our model on three benchmark datasets, namely the CNN/DailyMail news highlights dataset BIBREF24, the New York Times Annotated Corpus (NYT; BIBREF25), and XSum BIBREF22. These datasets re"
+      ],
+      "paper_id": "1908.08345"
+    },
+    {
+      "question": "What is best performing model among author's submissions, what performance it had?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 5.1,
+      "retrieved_sections": [
+        "3.2 Results: Fragment-Level Propaganda",
+        "4 Conclusion and FutureWork",
+        "1 Introduction",
+        "Abstract",
+        "3.1 Results: Sentence-Level Propaganda",
+        "2.2 Sentence-level Propaganda Detection",
+        "1 Introduction"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "FLOAT SELECTED: Table 2: Comparison of our system (MIC-CIS) with top-5 participants: Scores on Test set for SLC and FLC"
+      ],
+      "paper_id": "1909.06162"
+    },
+    {
+      "question": "What extracted features were most influencial on performance?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "4 Conclusion and FutureWork",
+        "Abstract",
+        "2.2 Sentence-level Propaganda Detection",
+        "2.1 Linguistic, Layout and Topical Features",
+        "2.1 Linguistic, Layout and Topical Features",
+        "2.1 Linguistic, Layout and Topical Features",
+        "2.1 Linguistic, Layout and Topical Features"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "FLOAT SELECTED: Table 3: SLC: Scores on Dev (internal) of Fold1 and Dev (external) using different classifiers and features."
+      ],
+      "paper_id": "1909.06162"
+    },
+    {
+      "question": "Did ensemble schemes help in boosting peformance, by how much?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.5,
+      "retrieved_sections": [
+        "3.1 Results: Sentence-Level Propaganda",
+        "4 Conclusion and FutureWork",
+        "Abstract",
+        "2.3 Fragment-level Propaganda Detection",
+        "3.1 Results: Sentence-Level Propaganda",
+        "3 Experiments and Evaluation",
+        "2.1 Linguistic, Layout and Topical Features"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 0.16666666666666666,
+      "rr": 1.0,
+      "evidence": [
+        "Table TABREF10 shows the scores on dev (internal and external) for SLC task. Observe that the pre-trained embeddings (FastText or BERT) outperform TF-IDF vector representation. In row r2, we apply log",
+        "We choose the three different models in the ensemble: Logistic Regression, CNN and BERT on fold1 and subsequently an ensemble+ of r3, r6 and r12 from each fold1-5 (i.e., 15 models) to obtain predictio",
+        "Finally, we use the configuration of r19 on the test set. The ensemble+ of (r4, r7 r12) was analyzed after test submission. Table TABREF9 (SLC) shows that our submission is ranked at 4th position.",
+        "FLOAT SELECTED: Table 3: SLC: Scores on Dev (internal) of Fold1 and Dev (external) using different classifiers and features.",
+        "Table TABREF11 shows the scores on dev (internal and external) for FLC task. Observe that the features (i.e., polarity, POS and NER in row II) when introduced in LSTM-CRF improves F1. We run multi-gra",
+        "Finally, we use the ensemble+ of (II and IV) from each of the folds 1-3, i.e., $|{\\mathcal {M}}|=6$ models to obtain predictions on test. Table TABREF9 (FLC) shows that our submission is ranked at 3rd"
+      ],
+      "paper_id": "1909.06162"
+    },
+    {
+      "question": "Which basic neural architecture perform best by itself?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "Abstract",
+        "3.2 Results: Fragment-Level Propaganda",
+        "2.3 Fragment-level Propaganda Detection",
+        "4 Conclusion and FutureWork",
+        "Neural Architectures for Fine-Grained Propaganda Detection in News",
+        "2.3 Fragment-level Propaganda Detection",
+        "2.3 Fragment-level Propaganda Detection"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "FLOAT SELECTED: Table 3: SLC: Scores on Dev (internal) of Fold1 and Dev (external) using different classifiers and features."
+      ],
+      "paper_id": "1909.06162"
+    },
+    {
+      "question": "What participating systems had better results than ones authors submitted?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.4,
+      "retrieved_sections": [
+        "Abstract",
+        "4 Conclusion and FutureWork",
+        "2.2 Sentence-level Propaganda Detection",
+        "1 Introduction",
+        "3.1 Results: Sentence-Level Propaganda",
+        "2.3 Fragment-level Propaganda Detection",
+        "2.3 Fragment-level Propaganda Detection"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "FLOAT SELECTED: Table 2: Comparison of our system (MIC-CIS) with top-5 participants: Scores on Test set for SLC and FLC"
+      ],
+      "paper_id": "1909.06162"
+    },
+    {
+      "question": "What is specific to multi-granularity and multi-tasking neural arhiteture design?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.3,
+      "retrieved_sections": [
+        "1 Introduction",
+        "4 Conclusion and FutureWork",
+        "Abstract",
+        "2.3 Fragment-level Propaganda Detection",
+        "2.3 Fragment-level Propaganda Detection",
+        "1 Introduction",
+        "2.1 Linguistic, Layout and Topical Features"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 1.0,
+      "evidence": [
+        "Shared Task: This work addresses the two tasks in propaganda detection BIBREF3 of different granularities: (1) Sentence-level Classification (SLC), a binary classification that predicts whether a sent",
+        "Contributions: (1) To address SLC, we design an ensemble of different classifiers based on Logistic Regression, CNN and BERT, and leverage transfer learning benefits using the pre-trained embeddings/m",
+        "Figure FIGREF2 (right) describes our system for FLC task, where we design sequence taggers BIBREF9, BIBREF10 in three modes: (1) LSTM-CRF BIBREF11 with word embeddings ($w\\_e$) and character embedding",
+        "FLOAT SELECTED: Figure 1: (Left): System description for SLC, including features, transfer learning using pre-trained word embeddings from FastText and BERT and classifiers: LogisticRegression, CNN an"
+      ],
+      "paper_id": "1909.06162"
+    },
+    {
+      "question": "What are the 18 propaganda techniques?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 14.9,
+      "retrieved_sections": [
+        "1 Introduction",
+        "7 Evaluation",
+        "Abstract",
+        "3 Propaganda Techniques",
+        "2 RelatedWork",
+        "8 Baselines",
+        "4 Tasks"
+      ],
+      "parse_coverage": 0.5135135135135135,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 0.24324324324324326,
+      "rr": 0.25,
+      "evidence": [
+        "Propaganda uses psychological and rhetorical techniques to achieve its objective. Such techniques include the use of logical fallacies and appeal to emotions. For the shared task, we use 18 techniques",
+        "Propaganda Techniques ::: 1. Loaded language.",
+        "Using words/phrases with strong emotional implications (positive or negative) to influence an audience BIBREF11.",
+        "Propaganda Techniques ::: 2. Name calling or labeling.",
+        "Labeling the object of the propaganda as something the target audience fears, hates, finds undesirable or otherwise loves or praises BIBREF12.",
+        "Propaganda Techniques ::: 3. Repetition.",
+        "Repeating the same message over and over again, so that the audience will eventually accept it BIBREF13, BIBREF12.",
+        "Propaganda Techniques ::: 4. Exaggeration or minimization.",
+        "Either representing something in an excessive manner: making things larger, better, worse, or making something seem less important or smaller than it actually is BIBREF14, e.g., saying that an insult ",
+        "Propaganda Techniques ::: 5. Doubt.",
+        "Questioning the credibility of someone or something.",
+        "Propaganda Techniques ::: 6. Appeal to fear/prejudice.",
+        "Seeking to build support for an idea by instilling anxiety and/or panic in the population towards an alternative, possibly based on preconceived judgments.",
+        "Propaganda Techniques ::: 7. Flag-waving.",
+        "Playing on strong national feeling (or with respect to a group, e.g., race, gender, political preference) to justify or promote an action or idea BIBREF15.",
+        "Propaganda Techniques ::: 8. Causal oversimplification.",
+        "Assuming one cause when there are multiple causes behind an issue. We include scapegoating as well: the transfer of the blame to one person or group of people without investigating the complexities of",
+        "Propaganda Techniques ::: 9. Slogans.",
+        "A brief and striking phrase that may include labeling and stereotyping. Slogans tend to act as emotional appeals BIBREF16.",
+        "Propaganda Techniques ::: 10. Appeal to authority.",
+        "Stating that a claim is true simply because a valid authority/expert on the issue supports it, without any other supporting evidence BIBREF17. We include the special case where the reference is not an",
+        "Propaganda Techniques ::: 11. Black-and-white fallacy, dictatorship.",
+        "Presenting two alternative options as the only possibilities, when in fact more possibilities exist BIBREF13. As an extreme case, telling the audience exactly what actions to take, eliminating any oth",
+        "Propaganda Techniques ::: 12. Thought-terminating clich\u00e9.",
+        "Words or phrases that discourage critical thought and meaningful discussion about a given topic. They are typically short and generic sentences that offer seemingly simple answers to complex questions",
+        "Propaganda Techniques ::: 13. Whataboutism.",
+        "Discredit an opponent's position by charging them with hypocrisy without directly disproving their argument BIBREF19.",
+        "Propaganda Techniques ::: 14. Reductio ad Hitlerum.",
+        "Persuading an audience to disapprove an action or idea by suggesting that the idea is popular with groups hated in contempt by the target audience. It can refer to any person or concept with a negativ",
+        "Propaganda Techniques ::: 15. Red herring.",
+        "Introducing irrelevant material to the issue being discussed, so that everyone's attention is diverted away from the points made BIBREF11. Those subjected to a red herring argument are led away from t",
+        "Propaganda Techniques ::: 16. Bandwagon.",
+        "Attempting to persuade the target audience to join in and take the course of action because \u201ceveryone else is taking the same action\u201d BIBREF15.",
+        "Propaganda Techniques ::: 17. Obfuscation, intentional vagueness, confusion.",
+        "Using deliberately unclear words, to let the audience have its own interpretation BIBREF21, BIBREF11. For instance, when an unclear phrase with multiple possible meanings is used within the argument a",
+        "Propaganda Techniques ::: 18. Straw man.",
+        "When an opponent's proposition is substituted with a similar one which is then refuted in place of the original BIBREF22."
+      ],
+      "paper_id": "1910.09982"
+    },
+    {
+      "question": "What dataset was used?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "6 Setup",
+        "9.1 Teams Participating in the Fragment-Level Classification Only",
+        "11 Conclusion and FurtherWork",
+        "9.2 Teams Participating in the Sentence-Level Classification Only"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "The input for both tasks consists of news articles in free-text format, collected from 36 propagandist and 12 non-propagandist news outlets and then annotated by professional annotators. More details "
+      ],
+      "paper_id": "1910.09982"
+    },
+    {
+      "question": "What was the baseline for this task?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "8 Baselines",
+        "11 Conclusion and FurtherWork",
+        "Abstract",
+        "10 Evaluation Results",
+        "11 Conclusion and FurtherWork",
+        "9.3 Teams Participating in Both Tasks",
+        "9.3 Teams Participating in Both Tasks"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 1.0,
+      "evidence": [
+        "The baseline system for the SLC task is a very simple logistic regression classifier with default parameters, where we represent the input instances with a single feature: the length of the sentence. ",
+        "The baseline for the FLC task generates spans and selects one of the 18 techniques randomly. The inefficacy of such a simple random baseline is illustrated in Tables TABREF36 and TABREF41."
+      ],
+      "paper_id": "1910.09982"
+    },
+    {
+      "question": "Do they report results only on English data?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 5.8,
+      "retrieved_sections": [
+        "4.4 Error Analysis",
+        "4.3 Implementation and Results Analysis",
+        "Abstract",
+        "1 Introduction",
+        "5 Conclusion",
+        "4.3 Implementation and Results Analysis",
+        "2 Previous Works"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "We evaluate our method on two widely-studied datasets provided by Waseem and Hovey BIBREF5 and Davidson et al. BIBREF9. Waseem and Hovy BIBREF5 collected $16k$ of tweets based on an initial ad-hoc app"
+      ],
+      "paper_id": "1910.12574"
+    },
+    {
+      "question": "What evidence do the authors present that the model can capture some biases in data annotation and collection?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "Abstract",
+        "4.4 Error Analysis",
+        "2 Previous Works",
+        "2 Previous Works",
+        "4.4 Error Analysis",
+        "5 Conclusion",
+        "2 Previous Works"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.5,
+      "evidence": [
+        "By examining more samples and with respect to recently studies BIBREF2, BIBREF24, BIBREF19, it is clear that many errors are due to biases from data collection BIBREF19 and rules of annotation BIBREF2"
+      ],
+      "paper_id": "1910.12574"
+    },
+    {
+      "question": "Which publicly available datasets are used?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "Abstract",
+        "1 Introduction",
+        "4.1 Dataset Description",
+        "4.3 Implementation and Results Analysis",
+        "4.3 Implementation and Results Analysis",
+        "4.4 Error Analysis",
+        "2 Previous Works"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.3333333333333333,
+      "evidence": [
+        "We evaluate our method on two widely-studied datasets provided by Waseem and Hovey BIBREF5 and Davidson et al. BIBREF9. Waseem and Hovy BIBREF5 collected $16k$ of tweets based on an initial ad-hoc app"
+      ],
+      "paper_id": "1910.12574"
+    },
+    {
+      "question": "What baseline is used?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "4.3 Implementation and Results Analysis"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": true,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 1.0,
+      "evidence": [
+        "As it is understandable from Tables TABREF16(classdistributionwaseem) and TABREF16(classdistributiondavidson), we are dealing with imbalance datasets with various classes\u2019 distribution. Since hate spe"
+      ],
+      "paper_id": "1910.12574"
+    },
+    {
+      "question": "What new fine-tuning methods are presented?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "1 Introduction",
+        "3.1 Fine-Tuning Strategies",
+        "5 Conclusion",
+        "3 Methodology",
+        "4.3 Implementation and Results Analysis",
+        "2 Previous Works",
+        "Abstract"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 0.6,
+      "rr": 0.5,
+      "evidence": [
+        "Different layers of a neural network can capture different levels of syntactic and semantic information. The lower layer of the BERT model may contain more general information whereas the higher layer",
+        "1. BERT based fine-tuning: In the first approach, which is shown in Figure FIGREF8, very few changes are applied to the BERTbase. In this architecture, only the [CLS] token output provided by BERT is ",
+        "2. Insert nonlinear layers: Here, the first architecture is upgraded and an architecture with a more robust classifier is provided in which instead of using a fully connected network without hidden la",
+        "3. Insert Bi-LSTM layer: Unlike previous architectures that only use [CLS] as the input for the classifier, in this architecture all outputs of the latest transformer encoder are used in such a way th",
+        "4. Insert CNN layer: In this architecture shown in Figure FIGREF8, the outputs of all transformer encoders are used instead of using the output of the latest transformer encoder. So that the output ve"
+      ],
+      "paper_id": "1910.12574"
+    },
+    {
+      "question": "What are the existing biases?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "Abstract",
+        "5 Conclusion",
+        "4.4 Error Analysis",
+        "2 Previous Works",
+        "1 Introduction",
+        "2 Previous Works",
+        "2 Previous Works"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.3333333333333333,
+      "evidence": [
+        "As one of the first attempts in neural network models, Djuric et al. BIBREF16 proposed a two-step method including a continuous bag of words model to extract paragraph2vec embeddings and a binary clas",
+        "By examining more samples and with respect to recently studies BIBREF2, BIBREF24, BIBREF19, it is clear that many errors are due to biases from data collection BIBREF19 and rules of annotation BIBREF2"
+      ],
+      "paper_id": "1910.12574"
+    },
+    {
+      "question": "What biases does their model capture?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.2,
+      "retrieved_sections": [
+        "Abstract",
+        "2 Previous Works",
+        "5 Conclusion",
+        "4.4 Error Analysis",
+        "2 Previous Works",
+        "1 Introduction",
+        "4.4 Error Analysis"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.14285714285714285,
+      "evidence": [
+        "By examining more samples and with respect to recently studies BIBREF2, BIBREF24, BIBREF19, it is clear that many errors are due to biases from data collection BIBREF19 and rules of annotation BIBREF2"
+      ],
+      "paper_id": "1910.12574"
+    },
+    {
+      "question": "What existing approaches do they compare to?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "Abstract",
+        "2 Previous Works",
+        "4.3 Implementation and Results Analysis",
+        "3.1 Fine-Tuning Strategies",
+        "1 Introduction"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.3333333333333333,
+      "evidence": [
+        "As it is understandable from Tables TABREF16(classdistributionwaseem) and TABREF16(classdistributiondavidson), we are dealing with imbalance datasets with various classes\u2019 distribution. Since hate spe"
+      ],
+      "paper_id": "1910.12574"
+    },
+    {
+      "question": "How larger are the training sets of these versions of ELMo compared to the previous ones?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 2.9,
+      "retrieved_sections": [
+        "6. Conclusion",
+        "2. ELMo",
+        "Abstract",
+        "5.2. Named Entity Recognition",
+        "5.2. Named Entity Recognition",
+        "5.2. Named Entity Recognition",
+        "2. ELMo"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 0.5,
+      "rr": 0.5,
+      "evidence": [
+        "Although ELMo is trained on character level and is able to handle out-of-vocabulary words, a vocabulary file containing most common tokens is used for efficiency during training and embedding generati",
+        "FLOAT SELECTED: Table 1: The training corpora used. We report their size (in billions of tokens), and ELMo vocabulary size (in millions of tokens)."
+      ],
+      "paper_id": "1911.10049"
+    },
+    {
+      "question": "What is the improvement in performance for Estonian in the NER task?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.2,
+      "retrieved_sections": [
+        "5.2. Named Entity Recognition",
+        "6. Conclusion",
+        "5.2. Named Entity Recognition",
+        "5.2. Named Entity Recognition",
+        "Abstract",
+        "5.2. Named Entity Recognition",
+        "5.2. Named Entity Recognition"
+      ],
+      "parse_coverage": 0.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "FLOAT SELECTED: Table 4: The results of NER evaluation task, averaged over 5 training and evaluation runs. The scores are average F1 score of the three named entity classes. The columns show FastText,"
+      ],
+      "paper_id": "1911.10049"
+    },
+    {
+      "question": "How is segmentation quality evaluated?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 4.9,
+      "retrieved_sections": [
+        "ABSTRACT",
+        "6 Experiments",
+        "7 Conclusions and perspectives",
+        "1 Introduction",
+        "6.1 Results",
+        "4 Discourse Segmenter Overall Description",
+        "5.1 Segmentation with explicit use of a marker"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": true,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 0.3333333333333333,
+      "rr": 0.5,
+      "evidence": [
+        "Two batch of tests were performed. The first on the $D$ set of documents common to the two subcorpus \u201cspecialist\u201d $E$ and \u201cnaive\u201d $N$ from Annodis. $D$ contains 38 documents with 13 364 words. This fi",
+        "We have found that segmentation by experts and naive produces two subcorpus $E$ and $N$ with very similar characteristics. This surprised us, as we expected a more important difference between them. I",
+        "We calculate the precision $P$, the recall $R$ and the $F$-score on the text corpus used in our tests, as follow:"
+      ],
+      "paper_id": "2002.04095"
+    },
+    {
+      "question": "Which eight NER tasks did they evaluate on?",
+      "evidence_type": "table/figure",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 7.8,
+      "retrieved_sections": [
+        "Abstract",
+        "4.2 Finetuning",
+        "1 Introduction",
+        "6 Conclusion",
+        "Notes on Covid-QA",
+        "1 Introduction",
+        "5 Experiment 2: Covid-19 QA"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": false
+      },
+      "hit_at_k": false,
+      "recall_at_k": 0.0,
+      "rr": 0.0,
+      "evidence": [
+        "FLOAT SELECTED: Table 2: Top: Examples of within-space and cross-space nearest neighbors (NNs) by cosine similarity in GreenBioBERT\u2019s wordpiece embedding layer. Blue: Original wordpiece space. Green: "
+      ],
+      "paper_id": "2004.03354"
+    },
+    {
+      "question": "What in-domain text did they use?",
+      "evidence_type": "text",
+      "broad": false,
+      "k": 7,
+      "latency_ms": 0.1,
+      "retrieved_sections": [
+        "Abstract",
+        "1 Introduction",
+        "2.2 Domain-adapted PTLMs",
+        "3 Method",
+        "1 Introduction",
+        "Word2Vec training",
+        "2.3 Word vectors"
+      ],
+      "parse_coverage": 1.0,
+      "hit": {
+        "1": false,
+        "3": false,
+        "5": true
+      },
+      "hit_at_k": true,
+      "recall_at_k": 1.0,
+      "rr": 0.2,
+      "evidence": [
+        "In Section SECREF4, we use the proposed method to domain-adapt BERT on PubMed+PMC (the data used for BioBERTv1.0) and/or CORD-19 (Covid-19 Open Research Dataset). We improve over general-domain BERT o"
+      ],
+      "paper_id": "2004.03354"
+    }
+  ]
+}
