@@ -13,8 +13,13 @@ class SourceCitation(BaseModel):
     snippet: Optional[str] = None
 
 
+# Session ids become folder names (faiss_<id>), so only safe characters are accepted:
+# "../x" or "a/b" would otherwise read, write or delete outside the index folder.
+SESSION_ID_PATTERN = r"^[A-Za-z0-9_-]{1,64}$"
+
+
 class ChatRequest(BaseModel):
-    session_id: str
+    session_id: str = Field(..., pattern=SESSION_ID_PATTERN)
     question: str = Field(..., min_length=1, description="Question asked by user")
 
 
