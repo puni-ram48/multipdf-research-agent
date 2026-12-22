@@ -1,19 +1,22 @@
-from typing import List, Optional, Dict, Any
-from pydantic import BaseModel, Field
+from typing import List, Optional
+from pydantic import BaseModel
 
 
 class PageLayoutInfo(BaseModel):
     page: int
     layout: str
-    gutter_x: Optional[float] = None
-    transition_y: Optional[float] = None
+    width: Optional[float] = None   # PDF points; needed to map chunk bboxes onto a rendered page
+    height: Optional[float] = None
 
 
 class DocumentSummary(BaseModel):
     filename: str
+    doc_id: str
+    parser: str
     total_pages: int
     abstract_found: bool
     tables_found: int
+    parse_seconds: float
     layouts: List[PageLayoutInfo]
 
 

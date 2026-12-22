@@ -27,7 +27,7 @@ async def lifespan(app: FastAPI):
     # 2. Pre-warm models into RAM
     logger.info("Pre-warming models into RAM to eliminate ingestion cold-starts...")
     embedding_service.get_embeddings()
-    _ = pdf_parser_service.digital_converter
+    pdf_parser_service.warm_up()
     logger.info("✅ All core models pre-warmed successfully!")
 
     yield  # Application processes HTTP requests

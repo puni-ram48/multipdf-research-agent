@@ -54,46 +54,55 @@ class VectorStoreService:
             allow_dangerous_deserialization=True
         )
 
-    def similarity_search_with_boost(
-        self, 
-        session_id: str, 
-        query: str, 
-        k: int = settings.SEARCH_TOP_K
-    ) -> List[Document]:
-        """
-        Performs similarity search with section priority boosting:
-        Reranks retrieved chunks so Abstract, Introduction, and Conclusion sections
-        are prioritized when answering broad overview or summary questions.
-        """
-        db = self.load_index(session_id)
-        if db is None:
-            return []
+    @staticmethod
+    def wants_references(query: str) -> bool:
+        """Bibliography chunks are only useful when the user asks about references."""
+        q = query.lower()
+        return any(w in q for w in ("reference", "cite", "citation", "bibliograph", "prior work by"))
 
-        # 1. Perform L2 similarity search with distance scores
-        results_with_scores: List[Tuple[Document, float]] = db.similarity_search_with_score(
-            query, k=k
+    @staticmethod
+    def all_chunks(db: FAISS) -> List[Document]:
+        return list(db.docstore._dict.values())
+
+    def paper_names(self, db: FAISS) -> List[str]:
+        return sorted({d.metadata.get("source", "") for d in self.all_chunks(db)} - {""})
+
+    def retrieve(self, db: FAISS, query: str, k: int, broad: bool) -> List[Document]:
+        """
+        Retrieval used by the RAG engine.
+
+        - References chunks are filtered out unless the question is about references.
+          (On the SAM paper they were 14 of 49 chunks and crowded out real content.)
+        - Broad questions ("what is this paper about?") have few content words, so
+          pure similarity ranks the Abstract poorly (30th of 49 on the SAM paper).
+          For those, every paper's Abstract chunk(s) are always included first, then
+          the rest is filled by section-boosted similarity.
+        """
+        filter_fn = None if self.wants_references(query) else (
+            lambda md: md.get("section_group") != "References"
+        )
+        fetch_k = max(4 * k, 40)
+        results = db.similarity_search_with_score(query, k=k, filter=filter_fn, fetch_k=fetch_k)
+        if not broad:
+            return [doc for doc, _ in results]
+
+        priority_groups = {"Abstract", "Introduction", "Conclusion", "Methodology"}
+        boosted = sorted(
+            results,
+            key=lambda pair: pair[1] / settings.SECTION_BOOST_WEIGHT
+            if pair[0].metadata.get("section_group") in priority_groups else pair[1],
         )
 
-        boosted_docs: List[Tuple[Document, float]] = []
-
-        # 2. Apply section priority multipliers to distance scores (lower distance = higher similarity)
-        priority_sections = {"abstract", "introduction", "conclusion", "methodology", "summary"}
-        boost_weight = getattr(settings, "SECTION_BOOST_WEIGHT", 1.5)
-
-        for doc, score in results_with_scores:
-            section = str(doc.metadata.get("section", "")).lower()
-            doc_type = str(doc.metadata.get("type", "")).lower()
-
-            adjusted_score = score
-            if any(p in section for p in priority_sections) or doc_type == "abstract":
-                adjusted_score = score / boost_weight  # Lower distance score increases rank
-
-            boosted_docs.append((doc, adjusted_score))
-
-        # 3. Sort by adjusted distance score ascending
-        boosted_docs.sort(key=lambda x: x[1])
-
-        return [doc for doc, _ in boosted_docs]
+        abstracts = [d for d in self.all_chunks(db) if d.metadata.get("section_group") == "Abstract"]
+        abstracts.sort(key=lambda d: (d.metadata.get("source", ""), d.metadata.get("chunk_id", "")))
+        selected, seen = [], set()
+        for doc in abstracts + [d for d, _ in boosted]:
+            cid = doc.metadata.get("chunk_id")
+            if cid in seen:
+                continue
+            seen.add(cid)
+            selected.append(doc)
+        return selected[:max(k, len(abstracts))]
 
     def delete_index(self, session_id: str) -> bool:
         """Deletes a session FAISS index folder."""

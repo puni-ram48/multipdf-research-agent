@@ -18,3 +18,4 @@ def render_layout_viewer():
             st.markdown(f"**📄 {file_info['filename']}** ({file_info['total_pages']} pages)")
             st.text(f"Abstract Detected: {'Yes' if file_info['abstract_found'] else 'No'}")
             st.text(f"Tables Extracted: {file_info['tables_found']}")
+            st.text(f"Parser: {file_info.get('parser', 'n/a')} · {file_info.get('parse_seconds', 0):.0f}s")

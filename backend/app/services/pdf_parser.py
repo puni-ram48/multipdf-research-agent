@@ -1,16 +1,26 @@
-import io
+import hashlib
 import os
 import re
-import pymupdf as fitz
-from pathlib import Path
-from typing import List, Tuple, Dict, Any, Optional
+import time
+from typing import Optional, Tuple
 
+import pymupdf as fitz
+from docling.datamodel.base_models import InputFormat
+from docling.datamodel.pipeline_options import AcceleratorOptions, PdfPipelineOptions
 from docling.document_converter import DocumentConverter, PdfFormatOption
-from docling.datamodel.pipeline_options import PdfPipelineOptions, AcceleratorOptions
-from langchain_core.documents import Document
 
 from app.core.config import settings
-from app.schemas.ingest import PageLayoutInfo, DocumentSummary
+from app.core.logging import logger
+from app.schemas.ingest import DocumentSummary, PageLayoutInfo
+from app.services.document_blocks import (
+    TABLE,
+    TEXT,
+    Block,
+    Box,
+    ParsedDocument,
+    blocks_from_docling,
+    blocks_from_pymupdf,
+)
 
 # Assign CPU thread budget
 os.environ["OMP_NUM_THREADS"] = str(settings.NUM_CPU_THREADS)
@@ -18,67 +28,54 @@ os.environ["OMP_NUM_THREADS"] = str(settings.NUM_CPU_THREADS)
 
 class PDFParserService:
     def __init__(self):
-        # Configure speed-optimized digital PDF pipeline by default
+        # Speed-optimized pipeline for digital PDFs (has a text layer)
         self.digital_pipeline_options = PdfPipelineOptions()
         self.digital_pipeline_options.do_ocr = False
         self.digital_pipeline_options.accelerator_options = AcceleratorOptions(
             num_threads=settings.NUM_CPU_THREADS
         )
 
-        # Configure OCR-enabled pipeline for scanned/handwritten pages
+        # OCR-enabled pipeline for scanned/handwritten pages
         self.ocr_pipeline_options = PdfPipelineOptions()
         self.ocr_pipeline_options.do_ocr = True
         self.ocr_pipeline_options.accelerator_options = AcceleratorOptions(
             num_threads=settings.NUM_CPU_THREADS
         )
 
-        # Fast digital converter (pre-loaded)
         self.digital_converter = DocumentConverter(
             format_options={
-                "pdf": PdfFormatOption(pipeline_options=self.digital_pipeline_options)
+                InputFormat.PDF: PdfFormatOption(pipeline_options=self.digital_pipeline_options)
             }
         )
-
-        # OCR converter (initialized on demand for scanned/handwritten files)
+        # OCR converter is created on demand for scanned files
         self._ocr_converter: Optional[DocumentConverter] = None
+
+    def warm_up(self) -> None:
+        """
+        Loads Docling's layout/table models into memory. DocumentConverter is lazy:
+        constructing it does not load models, the first convert() does. Calling
+        initialize_pipeline at startup moves that cost out of the first upload.
+        """
+        self.digital_converter.initialize_pipeline(InputFormat.PDF)
 
     @property
     def ocr_converter(self) -> DocumentConverter:
-        """Lazy load OCR converter only when a scanned document is uploaded."""
         if self._ocr_converter is None:
             self._ocr_converter = DocumentConverter(
                 format_options={
-                    "pdf": PdfFormatOption(pipeline_options=self.ocr_pipeline_options)
+                    InputFormat.PDF: PdfFormatOption(pipeline_options=self.ocr_pipeline_options)
                 }
             )
         return self._ocr_converter
 
     @staticmethod
-    def is_scanned_or_handwritten(file_bytes: bytes) -> bool:
-        """
-        Fast pre-check (<5ms): Inspects if the document has a digital text layer.
-        Returns True if the document is scanned/handwritten (requires OCR).
-        """
+    def is_scanned_or_handwritten(pdf: fitz.Document) -> bool:
+        """Fast pre-check: True if the first pages have no digital text layer (needs OCR)."""
         try:
-            doc = fitz.open(stream=file_bytes, filetype="pdf")
-            has_digital_text = any(len(page.get_text().strip()) > 50 for page in list(doc)[:3])
-            doc.close()
-            return not has_digital_text
+            pages = [pdf[i] for i in range(min(3, len(pdf)))]
+            return not any(len(page.get_text().strip()) > 50 for page in pages)
         except Exception:
             return False
-
-    def parse_with_docling(self, temp_filepath: str, is_scanned: bool = False) -> str:
-        """
-        Parses PDF using Docling's layout engine. Uses fast digital mode for research papers,
-        and dynamically activates full-page OCR for scanned or handwritten documents.
-        """
-        try:
-            converter = self.ocr_converter if is_scanned else self.digital_converter
-            result = converter.convert(temp_filepath)
-            return result.document.export_to_markdown()
-        except Exception as e:
-            print(f"Docling parsing failed: {e}. Falling back to PyMuPDF raw extraction.")
-            return ""
 
     @staticmethod
     def count_real_tables(markdown_text: str) -> int:
@@ -86,171 +83,107 @@ class PDFParserService:
         if not markdown_text:
             return 0
 
-        lines = markdown_text.split("\n")
+        ignore_keywords = ["acm acknowledges", "copyright", "arxiv:", "department of", "permission block"]
         table_count = 0
-        in_table = False
-        current_table_rows = 0
-        current_table_text = []
+        current_rows: list = []
 
-        ignore_keywords = [
-            "acm acknowledges", 
-            "copyright", 
-            "arxiv:", 
-            "department of", 
-            "permission block"
-        ]
+        def close_table() -> int:
+            if len(current_rows) >= 3:
+                full = "\n".join(current_rows).lower()
+                if not any(kw in full for kw in ignore_keywords):
+                    return 1
+            return 0
 
-        for line in lines:
+        for line in markdown_text.split("\n"):
             stripped = line.strip()
             if stripped.startswith("|") and stripped.endswith("|"):
-                if not in_table:
-                    in_table = True
-                    current_table_rows = 1
-                    current_table_text = [stripped]
-                else:
-                    current_table_rows += 1
-                    current_table_text.append(stripped)
-            else:
-                if in_table:
-                    full_str = "\n".join(current_table_text).lower()
-                    is_metadata = any(kw in full_str for kw in ignore_keywords)
-                    if current_table_rows >= 3 and not is_metadata:
-                        table_count += 1
-                    in_table = False
-                    current_table_rows = 0
-                    current_table_text = []
-
-        if in_table and current_table_rows >= 3:
-            full_str = "\n".join(current_table_text).lower()
-            if not any(kw in full_str for kw in ignore_keywords):
-                table_count += 1
-
+                current_rows.append(stripped)
+            elif current_rows:
+                table_count += close_table()
+                current_rows = []
+        table_count += close_table()
         return table_count
 
     @staticmethod
-    def extract_abstract_fallback(file_bytes: bytes, filename: str) -> Optional[Document]:
-        """Regex fallback scanning first 4 pages for Abstract section."""
-        doc = fitz.open(stream=file_bytes, filetype="pdf")
-        raw_text = ""
-        for page in list(doc)[:4]:
-            raw_text += page.get_text("text") + "\n"
-        doc.close()
-
-        pattern = re.compile(
-            r'(?i)abstract[\s\-—:.]*\n?(.*?)'
-            r'(?=\n\s*(?:keywords?|index terms?|1[\.\s]|introduction|i[\.\s]+introduction))',
-            re.DOTALL
-        )
-        match = pattern.search(raw_text)
-        if match:
-            text = re.sub(r'\s+', ' ', match.group(1).strip())
-            if len(text) > 50:
-                return Document(
-                    page_content=f"[ABSTRACT]\n{text}",
-                    metadata={"source": filename, "page": 1, "type": "abstract", "section": "Abstract"}
-                )
+    def extract_abstract_fallback(pdf: fitz.Document) -> Optional[Block]:
+        """Regex fallback over the first 4 pages when layout parsing found no Abstract section."""
+        for page_no in range(min(4, len(pdf))):
+            raw_text = pdf[page_no].get_text("text")
+            match = re.search(
+                r"(?i)abstract[\s\-—:.]*\n?(.*?)"
+                r"(?=\n\s*(?:keywords?|index terms?|1[\.\s]|introduction|i[\.\s]+introduction))",
+                raw_text,
+                re.DOTALL,
+            )
+            if match:
+                text = re.sub(r"\s+", " ", match.group(1).strip())
+                if len(text) > 50:
+                    page = pdf[page_no]
+                    hits = page.search_for(text[:60])
+                    boxes = [Box(page=page_no + 1, bbox=tuple(round(v, 1) for v in hits[0]))] if hits else \
+                        [Box(page=page_no + 1, bbox=tuple(round(v, 1) for v in page.rect))]
+                    return Block(text=text, kind=TEXT, section="Abstract", boxes=boxes, group="Abstract")
         return None
 
-    @staticmethod
-    def extract_keywords_fallback(file_bytes: bytes, filename: str) -> Optional[Document]:
-        """Regex fallback scanning first 4 pages for Keywords / Index Terms section."""
-        doc = fitz.open(stream=file_bytes, filetype="pdf")
-        raw_text = ""
-        for page in list(doc)[:4]:
-            raw_text += page.get_text("text") + "\n"
-        doc.close()
-
-        pattern = re.compile(
-            r'(?i)(?:keywords?|index terms?)[\s:—\-]*(.*?)'
-            r'(?=\n\s*(?:1[\.\s]|introduction|i[\.\s]))',
-            re.DOTALL
-        )
-        match = pattern.search(raw_text)
-        if match:
-            text = re.sub(r'\s+', ' ', match.group(1).strip())
-            if len(text) > 5:
-                return Document(
-                    page_content=f"[KEYWORDS]\n{text}",
-                    metadata={"source": filename, "page": 1, "type": "keywords", "section": "Abstract"}
-                )
-        return None
+    def _parse_with_docling(self, temp_filepath: str, is_scanned: bool) -> Optional[ParsedDocument]:
+        try:
+            converter = self.ocr_converter if is_scanned else self.digital_converter
+            result = converter.convert(temp_filepath)
+            parsed = blocks_from_docling(result.document)
+            return parsed if parsed.blocks else None
+        except Exception as e:
+            logger.warning(f"Docling parsing failed ({e}); falling back to PyMuPDF block extraction.")
+            return None
 
     def process_pdf_file(
         self, file_bytes: bytes, filename: str, temp_filepath: str
-    ) -> Tuple[List[Document], DocumentSummary]:
+    ) -> Tuple[ParsedDocument, DocumentSummary]:
         """
-        Orchestrates processing pipeline:
-        1. Fast digital text check vs. scanned/handwritten detection.
-        2. Priority Abstract/Keywords extraction.
-        3. Docling layout parsing with adaptive OCR routing.
+        1. Detect whether the PDF needs OCR.
+        2. Parse into layout blocks with Docling (PyMuPDF fallback), keeping page + bbox.
+        3. Add a regex-extracted abstract only if layout parsing missed it.
         """
-        documents: List[Document] = []
-        
-        # 1. Scanned / Handwritten Pre-Check
-        is_scanned = self.is_scanned_or_handwritten(file_bytes)
+        started = time.perf_counter()
+        doc_id = hashlib.sha256(file_bytes).hexdigest()[:12]
 
-        # 2. Priority Abstract & Keywords Extraction
-        abstract_doc = self.extract_abstract_fallback(file_bytes, filename)
-        keywords_doc = self.extract_keywords_fallback(file_bytes, filename)
-        
-        if abstract_doc:
-            documents.append(abstract_doc)
-        if keywords_doc:
-            documents.append(keywords_doc)
+        with fitz.open(stream=file_bytes, filetype="pdf") as pdf:
+            total_pages = len(pdf)
+            is_scanned = self.is_scanned_or_handwritten(pdf)
 
-        # 3. Adaptive Docling Parsing (Digital = Fast Mode, Scanned = OCR Mode)
-        docling_md = self.parse_with_docling(temp_filepath, is_scanned=is_scanned)
-        
-        if docling_md:
-            documents.append(
-                Document(
-                    page_content=docling_md,
-                    metadata={
-                        "source": filename,
-                        "type": "body_docling",
-                        "parser": "docling_ocr" if is_scanned else "docling_digital"
-                    }
-                )
-            )
-        else:
-            doc = fitz.open(stream=file_bytes, filetype="pdf")
-            for page_num, page in enumerate(doc, start=1):
-                text = page.get_text("text")
-                if text.strip():
-                    documents.append(
-                        Document(
-                            page_content=text,
-                            metadata={
-                                "source": filename,
-                                "page": page_num,
-                                "type": "text_fallback",
-                                "layout": "single"
-                            }
-                        )
-                    )
-            doc.close()
+            parsed = self._parse_with_docling(temp_filepath, is_scanned)
+            parser_name = "docling_ocr" if is_scanned else "docling_digital"
+            if parsed is None:
+                parsed = blocks_from_pymupdf(pdf)
+                parser_name = "pymupdf_fallback"
 
-        doc_fitz = fitz.open(stream=file_bytes, filetype="pdf")
-        total_pages = len(doc_fitz)
-        doc_fitz.close()
+            abstract_found = any(b.group == "Abstract" for b in parsed.blocks)
+            if not abstract_found:
+                fallback = self.extract_abstract_fallback(pdf)
+                if fallback:
+                    parsed.blocks.insert(0, fallback)
+                    abstract_found = True
 
-        tables_found = self.count_real_tables(docling_md) if docling_md else 0
+        tables_found = sum(self.count_real_tables(b.text) for b in parsed.blocks if b.kind == TABLE)
+        elapsed = time.perf_counter() - started
+        logger.info(
+            f"Parsed '{filename}' ({total_pages} pages) with {parser_name} in {elapsed:.1f}s: "
+            f"{len(parsed.blocks)} blocks, {tables_found} tables"
+        )
 
         summary = DocumentSummary(
             filename=filename,
+            doc_id=doc_id,
+            parser=parser_name,
             total_pages=total_pages,
-            abstract_found=abstract_doc is not None,
+            abstract_found=abstract_found,
             tables_found=tables_found,
+            parse_seconds=round(elapsed, 2),
             layouts=[
-                PageLayoutInfo(
-                    page=i + 1,
-                    layout="docling_ocr" if is_scanned else "docling_adaptive"
-                )
-                for i in range(total_pages)
-            ]
+                PageLayoutInfo(page=no, layout=parser_name, width=w, height=h)
+                for no, (w, h) in sorted(parsed.page_sizes.items())
+            ],
         )
-
-        return documents, summary
+        return parsed, summary
 
 
 # Global singleton instance

@@ -1,4 +1,3 @@
-import os
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -6,9 +5,15 @@ class Settings(BaseSettings):
     PROJECT_NAME: str = "MultiPDF Research Agent"
     API_V1_STR: str = "/api/v1"
 
-    # API Keys
-    GROQ_API_KEY: str
-    GEMINI_API_KEY: str = "dummy_key_for_pydantic"
+    # API Keys. An empty key does not stop the server from starting (health checks,
+    # ingestion and tests still work); /chat returns a clear error instead.
+    GROQ_API_KEY: str = ""
+
+    # LLMs (Groq)
+    LLM_MODEL: str = "openai/gpt-oss-120b"
+    LLM_TEMPERATURE: float = 0.1
+    REWRITE_MODEL: str = "openai/gpt-oss-20b"   # small/fast model for follow-up query rewriting
+    QUERY_REWRITE_ENABLED: bool = True
 
     # Embedding Models
     PRIMARY_EMBED_MODEL: str = "BAAI/bge-large-en-v1.5"
@@ -18,11 +23,12 @@ class Settings(BaseSettings):
     INDEX_STORAGE_PATH: str = "./faiss_indices"
     NUM_CPU_THREADS: int = 8
     ENABLE_ADAPTIVE_OCR: bool = True
+    CHUNK_SIZE: int = 2000      # characters (~450-500 tokens; bge-large truncates at 512)
+    CHUNK_OVERLAP: int = 400    # characters of whole trailing paragraphs carried into the next chunk
 
     # Retrieval & RAG Hyperparameters
     RETRIEVAL_K: int = 7    # Default K for standard specific questions
     SEARCH_TOP_K: int = 12  # Expanded K for high-level summary / overview questions
-    QUERY_EXPANSION_ENABLED: bool = True     # Expands broad user queries into targeted sub-queries
     SECTION_BOOST_WEIGHT: float = 1.5        # Priority weight multiplier for Abstract/Intro/Conclusion chunks
     MAX_MEMORY_TURNS: int = 6         # Number of Q&A turns retained in conversation memory
 
@@ -34,9 +40,10 @@ class Settings(BaseSettings):
     POSTGRES_PORT: int = 5432
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        # Works whether the server is started from the repo root or from backend/
+        env_file=(".env", "../.env"),
         env_file_encoding="utf-8",
-        extra="ignore"
+        extra="ignore",
     )
 
 

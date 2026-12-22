@@ -5,7 +5,7 @@ from api_client import api_client
 def render_sidebar():
     with st.sidebar:
         st.title("📄 MultiPDF Research Agent")
-        st.caption("Docling Parsing · BGE Embeddings · Gemini 2.5 Flash")
+        st.caption("Docling Parsing · BGE Embeddings · Groq gpt-oss-120b")
         st.divider()
 
         # Backend Connection Monitor

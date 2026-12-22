@@ -1,45 +1,59 @@
-import streamlit as st
+"""
+Session analytics, computed only from this browser session's real chat turns.
+Cross-user analytics (latency, errors, feedback) come from the backend once
+tracing/feedback logging is in place.
+"""
 import pandas as pd
-import numpy as np
+import streamlit as st
 
-st.set_page_config(page_title="Analytics & Grounding Evaluation", page_icon="📊", layout="wide")
+st.set_page_config(page_title="Session Analytics", page_icon="📊", layout="wide")
 
-st.title("📊 RAG Pipeline Analytics & Grounding Evaluation")
-st.markdown("Real-time monitoring for answer faithfulness scores, citation density, and retrieval quality across active user sessions.")
+st.title("📊 Session Analytics")
+st.caption("Computed from the questions asked in this session. Nothing on this page is sample data.")
 
-# Fetch messages from current state
-messages = st.session_state.get("messages", [])
-faithfulness_scores = [m.get("faithfulness_score") for m in messages if m.get("faithfulness_score") is not None]
+history = st.session_state.get("chat_history", [])
+if not history:
+    st.info("No questions asked yet in this session. Ask something on the main page and come back.")
+    st.stop()
 
-# ----------------- TOP METRICS -----------------
+scores = [t["faithfulness_score"] for t in history if t.get("faithfulness_score") is not None]
+sources = [s for t in history for s in t.get("sources", [])]
+
 col1, col2, col3, col4 = st.columns(4)
-
-avg_faithfulness = np.mean(faithfulness_scores) if faithfulness_scores else 0.82
-total_queries = len(messages) // 2 if messages else 0
-
-col1.metric("Avg. Grounding Score", f"{avg_faithfulness * 100:.1f}%")
-col2.metric("Total User Queries", total_queries)
-col3.metric("Avg. Citations / Query", "3.2")
-col4.metric("Active Sessions", "1")
+col1.metric("Questions", len(history))
+col2.metric("Avg. grounding (heuristic)", f"{sum(scores) / len(scores):.0%}" if scores else "n/a")
+col3.metric("Avg. sources / answer", f"{len(sources) / len(history):.1f}")
+col4.metric("Follow-ups rewritten", sum(1 for t in history if t.get("search_query")))
 
 st.divider()
+left, right = st.columns(2)
 
-# ----------------- ANALYTICS VISUALIZATION -----------------
-col_left, col_right = st.columns(2)
+with left:
+    st.subheader("Grounding score per question")
+    if scores:
+        st.bar_chart(pd.DataFrame(
+            {"Grounding (%)": [round(s * 100) for s in scores]},
+            index=[f"Q{i + 1}" for i in range(len(scores))],
+        ))
 
-with col_left:
-    st.subheader("📈 Grounding Faithfulness Trend")
-    trend_data = faithfulness_scores if faithfulness_scores else [0.85, 0.90, 0.72, 0.68, 0.95]
-    trend_df = pd.DataFrame({
-        "Query ID": [f"Q{i+1}" for i in range(len(trend_data))],
-        "Faithfulness Score (%)": [s * 100 if s <= 1.0 else s for s in trend_data]
-    }).set_index("Query ID")
-    st.line_chart(trend_df)
+with right:
+    st.subheader("Retrieved passages by section")
+    if sources:
+        groups = pd.Series([s.get("section_group") or "Unknown" for s in sources]).value_counts()
+        st.bar_chart(groups.rename("Passages"))
 
-with col_right:
-    st.subheader("📄 Citation Source Section Distribution")
-    sources_df = pd.DataFrame({
-        "Section": ["Abstract/Intro", "Methodology", "Results/Tables", "Discussion"],
-        "Citations Count": [42, 35, 58, 18]
-    }).set_index("Section")
-    st.bar_chart(sources_df)
+st.subheader("Per-question log")
+st.dataframe(
+    pd.DataFrame([
+        {
+            "Question": t["question"],
+            "Searched for": t.get("search_query") or "",
+            "Grounding": t.get("faithfulness_score"),
+            "Papers": ", ".join(sorted({s.get("source", "") for s in t.get("sources", [])})),
+            "Pages": ", ".join(str(p) for p in sorted({p for s in t.get("sources", []) for p in (s.get("pages") or [])})),
+        }
+        for t in history
+    ]),
+    use_container_width=True,
+    hide_index=True,
+)
