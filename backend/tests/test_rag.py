@@ -59,3 +59,7 @@ def test_rewrite_falls_back_to_question_on_llm_error(monkeypatch):
 
 def test_citation_markers_are_normalized():
     assert normalize_citations("Uses attention【S4】【S12】 and [ S2 ].") == "Uses attention[S4][S12] and [S2]."
+
+
+def test_citation_markers_with_line_ranges_are_normalized():
+    assert normalize_citations("French-English【S1†L1-L3】【S5†L5-L7】.") == "French-English[S1][S5]."
