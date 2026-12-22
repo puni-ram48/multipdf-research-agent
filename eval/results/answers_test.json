@@ -1,0 +1,868 @@
+{
+  "meta": {
+    "split": "test",
+    "seed": 42,
+    "papers": 30,
+    "complete": true,
+    "llm_model": "openai/gpt-oss-120b",
+    "judge_model": "qwen/qwen3.8-27b",
+    "retrieval_mode": "hybrid",
+    "retrieval_k": 7,
+    "sanity_checks": 10
+  },
+  "summary": {
+    "answerable_questions": 28,
+    "correct": "85.7% (24/28, 95% range 68%-94%)",
+    "partially_correct": "7.1% (2/28, 95% range 2%-23%)",
+    "incorrect": "7.1% (2/28, 95% range 2%-23%)",
+    "grounded_yes": "92.0% (23/25, 95% range 75%-98%)",
+    "grounded_partly": "8.0% (2/25, 95% range 2%-25%)",
+    "grounded_no": "0.0% (0/25, 95% range 0%-13%)",
+    "false_refusals": "10.7% (3/28, 95% range 4%-27%)",
+    "answers_with_citations": "88.0% (22/25, 95% range 70%-96%)",
+    "answers_with_invalid_citations": "0.0% (0/25, 95% range 0%-13%)",
+    "qasper_answer_f1": 0.121,
+    "correct_when_evidence_retrieved": "87.0% (20/23, 95% range 68%-96%)",
+    "correct_when_evidence_missed": "80.0% (4/5, 95% range 38%-96%)",
+    "heuristic_score_when_grounded_yes": 0.76,
+    "heuristic_score_when_not_fully_grounded": 0.58,
+    "unanswerable_questions": 4,
+    "correct_refusals": "25.0% (1/4, 95% range 5%-70%)",
+    "unanswerable_answered_and_grounded": "66.7% (2/3, 95% range 21%-94%)",
+    "judge_sanity_human_vs_human_correct": "80.0% (8/10, 95% range 49%-94%)",
+    "judge_sanity_human_vs_human_correct_or_partial": "80.0% (8/10, 95% range 49%-94%)",
+    "median_answer_latency_s": 0.95
+  },
+  "questions": [
+    {
+      "paper_id": "1604.02038",
+      "question_id": "bc8526d4805e2554adb2e9c01736d3f3a3b19895",
+      "question": "What baselines did they compare with?",
+      "kind": "answerable",
+      "references": [
+        "LDA; Doc-NADE; HTMM; GMNTM",
+        "LDA; Doc-NADE; HTMM; GMNTM",
+        "LDA BIBREF2; Doc-NADE BIBREF24; HTMM BIBREF9; GMNTM BIBREF12",
+        "LDA BIBREF2; Doc-NADE BIBREF24; HTMM BIBREF9; GMNTM BIBREF12; LDA BIBREF2; Doc-NADE BIBREF24; HTMM BIBREF9; GMNTM BIBREF12"
+      ],
+      "answer": "The authors evaluated SLRTM against a set of established topic\u2011model baselines:\n\n* **LDA** \u2013 the classic latent\u2011Dirichlet\u2011allocation model\u202f[Blei et\u202fal.,\u202f2003]\u202fimplemented with GibbsLDA++\u202f[S1]  \n* **Doc\u2011NADE** \u2013 a neural\u2011network\u2011based topic model\u202f[Larochelle & Lauly,\u202f2012]\u202f[S1]  \n* **HTMM** \u2013 a hidden\u2011topic Markov model that captures sentence\u2011level transitions\u202f[Gruber et\u202fal.,\u202f2007]\u202f[S1]  \n* **GMNTM** \u2013 a recurrent\u2011neural\u2011network topic model that also incorporates sequential information within sentences\u202f[S2][S3]  \n* **LSTM\u2011RNN** \u2013 a standard LSTM language\u2011model baseline used to assess the benefit of the topic\u2011aware recurrent architecture\u202f[S3]  \n\nThese baselines were used in both the generative\u2011document (perplexity) and document\u2011classification experiments to demonstrate SLRTM\u2019s advantages.",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.77,
+      "latency_s": 1.33,
+      "evidence_retrieved": true,
+      "answer_f1": 0.069,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies the four main baselines (LDA, Doc-NADE, HTMM, GMNTM) listed in the reference answers and supported by passage S1. The inclusion of LSTM-RNN is supported by passage S3, which compares SLRTM's perplexity to a standard LSTM language model, and does not contradict the reference answers."
+      }
+    },
+    {
+      "paper_id": "1604.02201",
+      "question_id": "b210c3e48c15cdc8c47cf6f4b6eb1c29a1933654",
+      "question": "What high-resource language pair is the parent model trained on?",
+      "kind": "answerable",
+      "references": [
+        "French-English parent model",
+        "French-English"
+      ],
+      "answer": "The parent model is trained on a high\u2011resource French\u202f\u2194\u202fEnglish bilingual corpus[S1][S5].",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 1.0,
+      "latency_s": 0.71,
+      "evidence_retrieved": true,
+      "answer_f1": 0.286,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies the parent model as being trained on French-English, which matches the reference answers. This claim is explicitly supported by passage S5, which mentions 'French-English parent model', and S2, which mentions a 'parent model trained on a large French/English bilingual corpus'."
+      }
+    },
+    {
+      "paper_id": "1605.04278",
+      "question_id": "73c535a7b46f0c2408ea2b1da0a878b376a2bca5",
+      "question": "Did they use crowdsourcing to annotate the dataset?",
+      "kind": "answerable",
+      "references": [
+        "No",
+        "No"
+      ],
+      "answer": "No. The treebank was annotated by a small, trained team of six students (five undergraduates and one graduate student), not by a crowdsourced workforce[S1].",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.75,
+      "latency_s": 0.83,
+      "evidence_retrieved": true,
+      "answer_f1": 0.091,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies that the dataset was not crowdsourced, matching the reference answers. The supporting details about the six students are explicitly found in passage S1."
+      }
+    },
+    {
+      "paper_id": "1605.05156",
+      "question_id": "8ddf78dbdc6ac964a7102ae84df18582841f2e3c",
+      "question": "how many annotators were there?",
+      "kind": "answerable",
+      "references": [
+        "three",
+        "three"
+      ],
+      "answer": "There were **three** undergraduate annotators who independently labeled each tweet\u202f[S1].",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.88,
+      "latency_s": 0.8,
+      "evidence_retrieved": true,
+      "answer_f1": 0.182,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies the number of annotators as three, which matches the reference answers. This claim is directly supported by passage S1, which states 'We then asked three undergraduate annotators'."
+      }
+    },
+    {
+      "paper_id": "1612.03762",
+      "question_id": "ab37ae82e38f64d3fa95782f2c791488f26cd43f",
+      "question": "Do the authors offer a hypothesis as to why the system performs better on short descriptions than longer ones?",
+      "kind": "answerable",
+      "references": [
+        "No",
+        "No",
+        "No"
+      ],
+      "answer": "This information is not available in the provided research papers.",
+      "refused": true,
+      "citations": {
+        "has_citation": false,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 1.0,
+      "latency_s": 0.66,
+      "evidence_retrieved": false,
+      "answer_f1": 0.0,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer states that the information is not available, which aligns with the reference answers ('No'). The provided passages confirm that while the performance drop on long descriptions is noted (S1), no specific hypothesis for this behavior is offered in the text."
+      }
+    },
+    {
+      "paper_id": "1612.07486",
+      "question_id": "4cf05da602669a4c09c91ff5a1baae6e30adefdf",
+      "question": "Do they explore how their word representations vary across languages?",
+      "kind": "answerable",
+      "references": [
+        "Yes",
+        "Yes",
+        "No"
+      ],
+      "answer": "This information is not available in the provided research papers.",
+      "refused": true,
+      "citations": {
+        "has_citation": false,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.4,
+      "latency_s": 0.76,
+      "evidence_retrieved": true,
+      "answer_f1": 0.0,
+      "judge": {
+        "correctness": "incorrect",
+        "grounded": "no",
+        "unsupported_claims": [
+          "This information is not available in the provided research papers."
+        ],
+        "reason": "The system claims the information is not available, but the passages explicitly state that the authors explore the language vectors and their structure (e.g., Section 5.2 'Structure of the language space' and the Abstract). Therefore, the answer contradicts the reference answers and the provided text."
+      }
+    },
+    {
+      "paper_id": "1703.04009",
+      "question_id": "ba39317e918b4386765f88e8c8ae99f9a098c935",
+      "question": "What type of model do they train?",
+      "kind": "answerable",
+      "references": [
+        "logistic regression; na\u00efve Bayes; decision trees; random forests; linear SVMs",
+        "logistic regression; na\u00efve Bayes; decision trees; random forests; linear SVM",
+        "logistic regression, na\u00efve Bayes, decision trees, random forests, and linear SVMs"
+      ],
+      "answer": "They train a **logistic\u2011regression classifier** (using a one\u2011versus\u2011rest scheme) with **L2 regularization** as the final model\u202f[S1].",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.9,
+      "latency_s": 0.49,
+      "evidence_retrieved": true,
+      "answer_f1": 0.0,
+      "judge": {
+        "correctness": "partially_correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies the final model as logistic regression with L2 regularization, which is supported by the text. However, the reference answers list the variety of models tested (logistic regression, na\u00efve Bayes, decision trees, random forests, linear SVMs), whereas the system answer only mentions the final selected model, thus missing the full scope of 'what type of model do they train' as implied by the references."
+      }
+    },
+    {
+      "paper_id": "1704.03279",
+      "question_id": "73d87f6ead32653a518fbe8cdebd81b4a3ffcac0",
+      "question": "What were the performance results of their network?",
+      "kind": "answerable",
+      "references": [
+        "For the test set a BLEU score of 25.7 on Ja-En and 20.7 (2014 test set), 23.1 (2015 test set), and 26.1 (2016 test set) on En-De",
+        "gain of 2.2 BLEU compared to the original single NMT network"
+      ],
+      "answer": "The paper reports several quantitative results that demonstrate how **unfolding** an ensemble of NMT models and then **shrinking** the resulting large network improves both translation quality (BLEU) and decoding speed.\n\n| Experiment | BLEU (development / test) | Decoding speed (words\u202f/\u202fmin) | Remarks |\n|------------|---------------------------|------------------------------|---------|\n| **Single\u2011system NMT** (baseline) | 25.2\u202fBLEU on Ja\u2011En dev set (Table\u202f1, row\u202fa) | \u2013 | \u2013 |\n| **2\u2011Ensemble** (standard ensembling) | 25.8\u202fBLEU (Ja\u2011En dev) | \u2013 | Baseline ensemble performance |\n| **2\u2011Unfold\u2011Norm.** (unfolded ensemble, no shrinking) | 25.3\u202fBLEU (Ja\u2011En dev) \u2013 essentially the same as the ensemble (row\u202fc) | \u2013 | Shows that unfolding alone preserves BLEU |\n| **2\u2011Unfold\u2011Norm.\u202f+\u202fSVD\u2011shrunken embeddings** | Same BLEU as ensemble (25.3) | \u2013 | Shrinking only the linear embedding layers with SVD does not hurt quality (S5) |\n| **2\u2011Unfold\u2011Norm.\u202f+\u202fGRU\u2011shrunken (data\u2011bound) + attention\u2011shrunken (data\u2011free)** | 25.3\u202fBLEU (row\u202ff) | \u2013 | Full shrinking of all layers except maxout yields almost the same BLEU as the ensemble while reducing parameters by a factor of\u202f1.05 (S5) |\n| **3\u2011Unfold\u2011Tiny** (aggressive shrinking) | 0.3\u202fBLEU lower than Single (\u2248\u202f25.0) | **3.4\u202f\u00d7 faster** on a single CPU thread (row\u202fa vs. row\u202fe in Table\u202f5) | Demonstrates large speed gains with only a small BLEU loss (S3) |\n| **Japanese\u2011English (Ja\u2011En) results** (Table\u202f3) | Unfold\u2011+\u2011shrink improves BLEU by **+2.2** over the original single system while keeping decoding speed roughly unchanged (S6) | \u2013 | \u201c2.2\u202fBLEU gain at about the same decoding speed\u201d (S6) |\n| **CPU decoding speed** (Table\u202f3) | \u2013 | **3.4\u202f\u00d7** faster than the single system when using the 3\u2011Unfold\u2011Tiny configuration (S3) | Practical speed that exceeds typical production targets (2000\u202fwpm) |\n| **English\u2011German (En\u2011De) results** (Table\u202f6) | \u2022 Single: 19.6\u202f/\u202f21.9\u202f/\u202f24.6 BLEU (2014\u20112016)  <br>\u2022 2\u2011Ensemble: 20.5\u202f/\u202f22.9\u202f/\u202f26.1 BLEU  <br>\u2022 2\u2011Unfold\u2011Norm.: **20.7\u202f/\u202f23.1\u202f/\u202f25.8** BLEU | \u2022 Single: 2128.7\u202fwpm (GPU)  <br>\u2022 2\u2011Ensemble: 1135.3\u202fwpm  <br>\u2022 2\u2011Unfold\u2011Norm.: **2099.1\u202fwpm** (GPU) | Unfold\u2011+\u2011shrinking reaches almost the same speed as the single system while giving a BLEU improvement of **+0.2\u202f/\u202f+1.2\u202f/\u202f+1.2** over the single model (S4) |\n\n### Key take\u2011aways from the performance results\n1. **Unfolding preserves ensemble quality.** An unfolded network (rows\u202fb\u202f\u2192\u202fc) matches the BLEU of the original ensemble (S2, S5).  \n2. **Shrinking does not substantially degrade BLEU.** Using the authors\u2019 SVD\u2011based method for embeddings and the data\u2011bound method for GRU layers keeps BLEU within **0.1\u202f\u2013\u202f0.3** points of the ensemble (S5).  \n3. **Speed gains are significant.**  \n   * On **CPU**, the aggressively shrunk 3\u2011Unfold\u2011Tiny model is **3.4\u202f\u00d7** faster than the single system while losing only ~0.3 BLEU (S3).  \n   * On **GPU**, the 2\u2011Unfold\u2011Norm. model runs at **2099\u202fwpm**, almost the same as the single system (2129\u202fwpm) but with higher BLEU (S4).  \n4. **Overall improvement:** The authors claim a **+2.2\u202fBLEU** gain over the original single NMT system at comparable speed, or a **3.4\u00d7** CPU speed\u2011up with only a minor BLEU drop (S6).\n\nThus, the network\u2019s performance results show that **unfolding + targeted shrinking yields ensemble\u2011level translation quality while dramatically reducing decoding time**, especially on CPUs.",
+      "refused": false,
+      "citations": {
+        "has_citation": false,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.57,
+      "latency_s": 2.24,
+      "evidence_retrieved": true,
+      "answer_f1": 0.053,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "partly",
+        "unsupported_claims": [
+          "2-Ensemble (standard ensembling) | 25.8 BLEU (Ja-En dev)",
+          "2-Unfold-Norm. (unfolded ensemble, no shrinking) | 25.3 BLEU (Ja-En dev) \u2013 essentially the same as the ensemble (row c)"
+        ],
+        "reason": "The system answer correctly includes the key performance metrics from the reference answers (Ja-En BLEU 25.7/25.3 context and En-De scores 20.7/23.1/26.1, plus the 2.2 BLEU gain). However, it contains specific numerical claims about Ja-En development set scores (e.g., 25.8 for 2-Ensemble, 25.3 for 2-Unfold-Norm) that are not present in the provided passages; the passages only mention test set scores or relative differences for Ja-En, not these specific dev set values."
+      }
+    },
+    {
+      "paper_id": "1706.08568",
+      "question_id": "0f9678e11079ee9ea1a1ce693f017177dd495ee5",
+      "question": "How much is the gap between pretraining on SQuAD and not pretraining on SQuAD?",
+      "kind": "unanswerable",
+      "references": [],
+      "answer": "This information is not available in the provided research papers.",
+      "refused": true,
+      "citations": {
+        "has_citation": false,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.2,
+      "latency_s": 0.74
+    },
+    {
+      "paper_id": "1710.11027",
+      "question_id": "c01a8b42fd27b0a3bec717ededd98b6d085a0f5c",
+      "question": "What features are extracted from images?",
+      "kind": "answerable",
+      "references": [
+        "LOC (Building, Suburb, Street, City, Country, Mountain, Highway, Forest, Coast and Map), ORG (Company Logo), PER (Human Face ).",
+        "BoF (Bag of Features) BIBREF13; SIFT (Scale Invariant Feature Transform) features BIBREF12"
+      ],
+      "answer": "The image\u2011processing component first extracts **SIFT (Scale\u2011Invariant Feature Transform) descriptors** from each retrieved picture and then represents each image as a **Bag\u2011of\u2011Features (BoF) histogram** of visual words built from those descriptors (the visual vocabulary is obtained by k\u2011means clustering)[S1].",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.88,
+      "latency_s": 1.02,
+      "evidence_retrieved": true,
+      "answer_f1": 0.208,
+      "judge": {
+        "correctness": "partially_correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies SIFT and BoF features, which matches one of the reference answers. However, it omits the specific object classes (LOC, ORG, PER) listed in the other reference answer, making it only partially complete."
+      }
+    },
+    {
+      "paper_id": "1710.11027",
+      "question_id": "7f8fc3c7d59aba80a3e7c839db6892a1fc329210",
+      "question": "Do they evaluate only on English datasets?",
+      "kind": "unanswerable",
+      "references": [],
+      "answer": "Yes. The experimental evaluation of the proposed NER approach is carried out exclusively on the English\u2011language Ritter micro\u2011blog dataset. All reported precision, recall and F\u2011measure results (Tables\u202f2 and\u202f3) are obtained on this gold\u2011standard English corpus\u202f[S2][S3][S6]. Although the authors discuss the possibility of extending the system to multilingual processing, no non\u2011English dataset is used for evaluation in the paper.",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.6,
+      "latency_s": 0.97,
+      "judge": {
+        "correctness": "incorrect",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The reference answers indicate that the question is unanswerable, but the system provides a definitive 'Yes' based on the provided passages. While the system's answer is well-grounded in the text (which only shows English datasets), it contradicts the reference annotation that the information is not explicitly stated or is unanswerable."
+      }
+    },
+    {
+      "paper_id": "1801.04433",
+      "question_id": "cf0b7d8a2449d04078f69ec9717a547adfb67d17",
+      "question": "what are the existing approaches?",
+      "kind": "answerable",
+      "references": [
+        "BIBREF12 , in which character n-grams and gender information were used as features; BIBREF5 investigated the impact of the experience of the annotator in the performance; two step classification BIBREF16; BIBREF13 , which focuses on various classes of Sexism; CNN in, BIBREF16"
+      ],
+      "answer": "Existing approaches for automated detection of offensive or hateful text can be grouped into several families that have been explored in the literature:\n\n1. **Traditional NLP\u2011based methods** \u2013 Most early systems rely on natural\u2011language\u2011processing pipelines that extract lexical, syntactic or semantic features from a tweet or comment and feed them to a classifier.  These approaches often use pre\u2011trained word embeddings (e.g., GloVe, Word2Vec) to represent the text\u202f[S1].\n\n2. **Unsupervised / lexical\u2011feature methods** \u2013  \n   * **Lexical\u2011syntactic feature extraction** (e.g., character\u2011level n\u2011grams, word\u2011level n\u2011grams) has been used to capture spelling variations and obfuscation tricks\u202f[S2][S7].  \n   * **Bag\u2011of\u2011words representations** and **paragraph2vec** embeddings have also been applied, though they perform poorly when offensive words are deliberately altered\u202f[S2].  \n   * **Rule\u2011based criteria** (e.g., a set of tweet\u2011level conditions proposed by Waseem & Hovy, 2016) constitute another unsupervised strategy\u202f[S2].\n\n3. **Crowd\u2011sourced annotation and dataset augmentation** \u2013 Waseem (2016) created an extended, crowd\u2011annotated corpus to improve hate\u2011speech detection and studied the effect of annotator experience\u202f[S2].\n\n4. **Supervised machine\u2011learning classifiers** \u2013  \n   * **Support Vector Machines (SVM)** and **Na\u00efve Bayes** have been combined with linguistic or syntactic features (e.g., character uni\u2011grams/bi\u2011grams) to detect abusive content\u202f[S7].  \n   * **Decision\u2011tree ensembles** have also been explored\u202f[S7].  \n   * **FastText** (Joulin et\u202fal., 2016) was used together with SVM for sexism classification\u202f[S2].  \n   * **LSTM\u2011based neural networks** have been employed both as single models and as ensembles (e.g., the 3\u2011 or 5\u2011classifier ensemble described in this work)\u202f[S6].\n\n5. **Hybrid or ensemble approaches** \u2013 Recent work combines multiple classifiers (e.g., several LSTM models) and aggregates their predictions via majority voting or confidence\u2011based selection\u202f[S6].\n\n6. **Simple word\u2011blocking or blacklist methods** \u2013 Although widely used in practice, these approaches suffer from high false\u2011positive rates due to word ambiguity and are ineffective against subtle or misspelled offensive content\u202f[S7].\n\nTogether, these methods represent the current state of the art in hate\u2011speech and offensive\u2011language detection, spanning unsupervised lexical techniques, rule\u2011based criteria, traditional supervised classifiers, and deep\u2011learning ensembles.\u202f[S1][S2][S7]",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.66,
+      "latency_s": 1.55,
+      "evidence_retrieved": false,
+      "answer_f1": 0.097,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies the key approaches mentioned in the reference answers (character n-grams, annotator experience, sexism classification, CNN/LSTM) and supports all claims with the provided passages, particularly S2 and S7."
+      }
+    },
+    {
+      "paper_id": "1801.05617",
+      "question_id": "f2b8a2ed5916d75cf568a931829a5a3cde2fc345",
+      "question": "What features are used?",
+      "kind": "answerable",
+      "references": [
+        "Word INLINEFORM0 -gram bag-of-words; Character INLINEFORM0 -gram bag-of-words; Term lists; Subjectivity lexicon features; Topic model features",
+        "Topic model features; Subjectivity lexicon features; Term lists; Character INLINEFORM0 -gram bag-of-words; Word INLINEFORM0 -gram bag-of-words"
+      ],
+      "answer": "The classifier is built from several complementary feature groups that capture lexical, stylistic and semantic information:\n\n| Feature group | Description |\n|---------------|-------------|\n| **Word\u2011n\u2011gram bag\u2011of\u2011words** | Binary indicators for the presence of word unigrams, bigrams and trigrams. [S4] |\n| **Character\u2011n\u2011gram bag\u2011of\u2011words** | Binary indicators for character bigrams, trigrams and four\u2011grams (no crossing of word boundaries), which add robustness to spelling variation. [S4] |\n| **Term\u2011list features** | Six binary features, each indicating whether a post contains an item from one of the following lists: proper names, \u201callness\u201d indicators (e.g., *always*, *everybody*), diminishers (e.g., *slightly*), intensifiers (e.g., *absolutely*), negation words, and aggressive\u2011language/profanity words. A separate binary feature captures *person alternation* (presence of a first\u2011person followed by a second\u2011person pronoun). [S3] |\n| **Subjectivity\u2011lexicon features** | Ratios of positive and negative opinion words, overall polarity, and the relative frequencies of the 68 psychometric categories from the LIWC dictionary (English and Dutch versions). [S3] |\n| **Topic\u2011model features** | Probabilistic topic distributions derived from LDA and LSI models (k\u202f=\u202f20,\u202f50,\u202f100,\u202f200) trained on a large background corpus of cyberbullying\u2011related posts. These produce thousands of numeric features per post. [S6] |\n\nThese five groups (word n\u2011grams\u202f=\u202fA, subjectivity lexicons\u202f=\u202fB, character n\u2011grams\u202f=\u202fC, term lists\u202f=\u202fD, topic models\u202f=\u202fE) constitute the full feature set used for the cyberbullying detection experiments[S7].",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.82,
+      "latency_s": 1.35,
+      "evidence_retrieved": true,
+      "answer_f1": 0.081,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies all five feature groups listed in the reference answers (Word n-grams, Character n-grams, Term lists, Subjectivity lexicon features, Topic model features). All specific details provided in the table are directly supported by the retrieved passages S3, S4, S6, and S7."
+      }
+    },
+    {
+      "paper_id": "1802.03052",
+      "question_id": "641fe5dc93611411582e6a4a0ea2d5773eaf0310",
+      "question": "What does it mean for sentences to be \"lexically overlapping\"?",
+      "kind": "answerable",
+      "references": [
+        "They share words.",
+        "share words"
+      ],
+      "answer": "\u201cLexically overlapping\u201d means that the sentences in an explanation are explicitly linked by sharing the same words (or lexical items). In the corpus each sentence must be **lexically connected** \u2013 i.e., it shares at least one word with the question, the answer, or another sentence in the same explanation \u2013 so that the set of sentences forms an **explanation graph**\u202f[S3]. This lexical sharing is what the authors refer to as \u201clexical overlap\u201d (or \u201clexical glue\u201d when the sentence\u2019s purpose is simply to provide that word\u2011level link)\u202f[S3].",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.72,
+      "latency_s": 0.9,
+      "evidence_retrieved": false,
+      "answer_f1": 0.026,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies that 'lexically overlapping' means sentences share words, which matches the reference answers. The specific claim that sentences must share words with the question, answer, or other sentences to form an explanation graph is explicitly supported by passage S3."
+      }
+    },
+    {
+      "paper_id": "1803.02155",
+      "question_id": "4d887ce7dc43528098e7a3d9cd13c6c36f158c53",
+      "question": "Does the new relative position encoder require more parameters?",
+      "kind": "answerable",
+      "references": [
+        "Yes",
+        "No"
+      ],
+      "answer": "Yes. The relative\u2011position extension adds learnable parameters that are not present in the original Transformer\u2019s sinusoidal encodings.  \n\nThe method introduces two sets of vectors\u202f\\(w^{K}_{i}\\)\u202fand\u202f\\(w^{V}_{i}\\)\u202ffor each possible relative offset\u202f\\(i\\in\\{-k,\\dots,k\\}\\) (a total of\u202f\\(2k+1\\)\u202foffsets) and each vector has dimensionality\u202f\\(d_{a}\\)\u202f[\u200bS2\u200b]. Thus the encoder adds\u202f\\(2(2k+1)d_{a}\\)\u202fextra parameters (one\u202f\\(w^{K}\\)\u202fand one\u202f\\(w^{V}\\)\u202fper offset).  \n\nIn contrast, the baseline Transformer uses sinusoidal position encodings, which are deterministic functions of position and do not involve learned parameters\u202f[\u200bS5\u200b]. Therefore, the new relative\u2011position encoder does require more parameters than the original absolute (sinusoidal) position scheme.",
+      "refused": false,
+      "citations": {
+        "has_citation": false,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.46,
+      "latency_s": 1.33,
+      "evidence_retrieved": true,
+      "answer_f1": 0.022,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies that the new encoder requires more parameters, which matches one of the reference answers. All factual claims regarding the specific parameters ($w^K, w^V$) and the nature of sinusoidal encodings are supported by passages S2 and S5."
+      }
+    },
+    {
+      "paper_id": "1803.08419",
+      "question_id": "f92c344e9b1a986754277fd0f08a47dc3e5f9feb",
+      "question": "What are the limitations of the currently used quantitative metrics? e.g. why are they not 'good'?",
+      "kind": "answerable",
+      "references": [
+        "perplexity and BLEU score are not good enough and correlate very weakly with human judgments; word-overlap metrics like BLEU simply require too many ground-truth responses to find a significant match for a reasonable response due to the high diversity of dialogue responses; metrics that are embedding-based consist of basic averages of vectors obtained through distributional semantics and so they are also insufficiently complex for modeling sentence-level compositionality",
+        "The metrics correlate very weakly with human judgements, word-overlap metrics require too many ground-truth reposnses and embedding-based metrics are insufficiently complex for modeling sentence-level compositionality in dialogue",
+        "As there can be multiple correct output utterances for a given input utterance there is no quantitative way to evaluate how well a model is performing.; The current evaluation methods like perplexity and BLEU score are not good enough and correlate very weakly with human judgments.; According to them, the metrics (like Kiros et al, 2015 BIBREF32 ) that are based on distributed sentence representations hold the most promise for the future. It is because word-overlap metrics like BLEU simply require too many ground-truth responses to find a significant match for a reasonable response due to the high diversity of dialogue responses."
+      ],
+      "answer": "The quantitative metrics that are most commonly used today\u2014perplexity and word\u2011overlap scores such as BLEU\u2014are considered inadequate for evaluating conversational agents for several reasons.\n\n* **Weak correlation with human judgments** \u2013 Both perplexity and BLEU have been shown to correlate only very loosely with how humans rate dialogue quality, making them unreliable proxies for real\u2011world performance\u202f[S1].\n\n* **Dependence on many reference responses** \u2013 BLEU (and similar word\u2011overlap metrics) require a large set of ground\u2011truth replies in order to find a statistically significant match. Because dialogue responses are highly diverse, a reasonable system output often has little lexical overlap with any single reference, causing BLEU to give a low score even when the response is appropriate\u202f[S1].\n\n* **Oversimplified representation of meaning** \u2013 Embedding\u2011based metrics that have been proposed (e.g., those based on simple averages of word vectors) still fail to capture sentence\u2011level compositionality and the nuanced semantics needed for dialogue, limiting their usefulness\u202f[S1].\n\n* **Lack of contextual awareness** \u2013 Most of the current metrics ignore the conversational context. They evaluate a single turn in isolation rather than assessing how well a response fits into the ongoing dialogue, which is essential for natural interaction\u202f[S1].\n\n* **Borrowed from other tasks** \u2013 Perplexity and BLEU were originally designed for language modeling and machine translation, respectively. They were not created with the open\u2011ended, multi\u2011turn nature of conversation in mind, and the field still lacks a \u201cperfect\u201d quantitative method, relying instead on these imperfect measures and qualitative assessments\u202f[S2].\n\nTogether, these limitations mean that the existing quantitative metrics do not reliably reflect the true quality of conversational agents, especially those that aim to handle emotion, context, and the inherent variability of human dialogue.",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.58,
+      "latency_s": 1.46,
+      "evidence_retrieved": true,
+      "answer_f1": 0.284,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies the key limitations mentioned in the reference answers (weak correlation with human judgment, need for many ground-truths for BLEU, and lack of compositionality in embedding metrics). All claims are supported by the provided passages, specifically S1 and S2."
+      }
+    },
+    {
+      "paper_id": "1805.06648",
+      "question_id": "143409d16125790c8db9ed38590a0796e0b2b2e2",
+      "question": "What dimensions do the considered embeddings have?",
+      "kind": "answerable",
+      "references": [
+        "Answer with content missing: (Models sections) 100, 200 and 400",
+        "100, 200, 400"
+      ],
+      "answer": "The experiments evaluate word\u2011embedding models with three different dimensionalities: **100,\u202f200, and\u202f400** dimensions[S2]. (These same dimensions are shown in the analogy\u2011task results table[S3].)",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.73,
+      "latency_s": 0.75,
+      "evidence_retrieved": true,
+      "answer_f1": 0.375,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies the dimensions (100, 200, 400) as stated in the reference answers and explicitly supported by passage S2 and S3."
+      }
+    },
+    {
+      "paper_id": "1906.00424",
+      "question_id": "0715d510359eb4c851cf063c8b3a0c61b8a8edc0",
+      "question": "What is the extractive technique used for summarization?",
+      "kind": "answerable",
+      "references": [
+        "Answer with content missing: (baseline list) TextRank, KLSum, Lead-1, Lead-K and Random-K",
+        "TextRank, KLSum, Lead-1, Lead-K, Random-K"
+      ],
+      "answer": "The paper evaluates **unsupervised extractive summarization** methods as its baselines.  \nSpecifically, the following extractive techniques are employed:\n\n* **TextRank** \u2013 a graph\u2011based ranking algorithm that selects sentences with the highest similarity scores to the original document\u202f[\u200bS5]  \n* **KLSum** (Greedy KL) \u2013 an algorithm that greedily picks sentences that minimize the Kullback\u2011Leibler divergence between the source text and the summary\u202f[\u200bS5]  \n* **Lead\u20111** \u2013 selects the first sentence of the document (the standard \u201clead\u201d baseline in news summarization)\u202f[\u200bS5]  \n* **Lead\u2011K** \u2013 selects the first *k* sentences until a word\u2011budget is met\u202f[\u200bS5]  \n* **Random\u2011K** \u2013 randomly chooses sentences until the same word\u2011budget is satisfied\u202f[\u200bS5]  \n\nThese five unsupervised extractive methods constitute the extractive techniques used for summarization in the study.",
+      "refused": false,
+      "citations": {
+        "has_citation": false,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.76,
+      "latency_s": 0.89,
+      "evidence_retrieved": true,
+      "answer_f1": 0.09,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly lists all five extractive techniques (TextRank, KLSum, Lead-1, Lead-K, Random-K) mentioned in the reference answers. All descriptions and the list of methods are fully supported by passage S5."
+      }
+    },
+    {
+      "paper_id": "1906.01076",
+      "question_id": "b537832bba2eb6d34702a9d71138e661c05a7c3a",
+      "question": "What text classification tasks are considered?",
+      "kind": "answerable",
+      "references": [
+        "news classification; sentiment analysis; Wikipedia article classification; questions and answers categorization",
+        "AGNews (4 classes), Yelp (5 classes), DBPedia (14 classes), Amazon (5 classes), and Yahoo (10 classes)",
+        "news classification; sentiment analysis; Wikipedia article classification"
+      ],
+      "answer": "The paper evaluates its continual\u2011learning model on five text\u2011classification datasets, which together cover a range of classification tasks:\n\n* **AGNews** \u2013 news\u2011topic classification (4 classes)  \n* **Yelp** \u2013 sentiment analysis of reviews (5 classes)  \n* **Amazon** \u2013 sentiment analysis of product reviews (5 classes) \u2013 merged with Yelp for a common label space  \n* **DBPedia** \u2013 Wikipedia\u2011article topic classification (14 classes)  \n* **Yahoo** \u2013 question\u2011and\u2011answer category classification (10 classes)\n\nThese five datasets constitute the text\u2011classification tasks used in the experiments[S3].",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.67,
+      "latency_s": 0.73,
+      "evidence_retrieved": true,
+      "answer_f1": 0.349,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies the five specific datasets (AGNews, Yelp, Amazon, DBPedia, Yahoo) and their corresponding task types (news, sentiment, Wikipedia, Q&A), which matches the reference answers. All details, including class counts and the merging of Yelp/Amazon, are explicitly supported by passage S3."
+      }
+    },
+    {
+      "paper_id": "1908.10149",
+      "question_id": "d418bf6595b1b51a114f28ac8a6909c278838aeb",
+      "question": "What QA system was used in this work?",
+      "kind": "answerable",
+      "references": [
+        "We implement our question answering system using state-of-the-art open source components.",
+        "Rasa natural language understanding framework"
+      ],
+      "answer": "This information is not available in the provided research papers.",
+      "refused": true,
+      "citations": {
+        "has_citation": false,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.6,
+      "latency_s": 0.65,
+      "evidence_retrieved": false,
+      "answer_f1": 0.0,
+      "judge": {
+        "correctness": "incorrect",
+        "grounded": "no",
+        "unsupported_claims": [
+          "This information is not available in the provided research papers."
+        ],
+        "reason": "The system claims the information is unavailable, but the reference answers and passage S2 explicitly state that the QA system was implemented using state-of-the-art open source components (and the reference mentions Rasa). Therefore, the answer is incorrect and the claim of unavailability is not supported by the passages."
+      }
+    },
+    {
+      "paper_id": "1909.05372",
+      "question_id": "81e101b2c803257492d67a00e8a1d9a07cbab136",
+      "question": "How does Overton handles contradictory or incomplete supervision data?",
+      "kind": "answerable",
+      "references": [
+        "Overton learns the accuracy of these sources using ideas from the Snorkel project",
+        "Overton uses techniques from Snorkel BIBREF1 and Google's Snorkel DryBell BIBREF0"
+      ],
+      "answer": "Overton treats supervision as a set of **label sources** (human annotators, heuristics, data\u2011augmentation programs, etc.) that can be **incomplete** and even **conflicting**.  \n* Each label is tagged with the source that produced it, and Overton explicitly **models the quality of each source** using ideas from the Snorkel project\u202f[23]\u202f\u2014 it learns an accuracy estimate for every source from the data itself\u202f[S2].  \n* With these accuracy estimates, Overton **computes a probability that each training point\u2019s label is correct** and folds that probability into the task\u2019s loss function\u202f[S2].  This probabilistic treatment lets the system **automatically reconcile contradictory labels** and still train a useful model.  \n* Because the source accuracies are learned, Overton can also **handle missing (incomplete) supervision**: when a source does not provide a label for a particular example, the model relies on the learned reliabilities of the other sources and the overall loss formulation\u202f[S2].  \n\nIn short, Overton\u202f(1) tags every supervision datum with its origin, (2) learns per\u2011source accuracies using weak\u2011supervision techniques, and (3) incorporates those accuracies as probabilistic weights in the training loss, thereby **automatically resolving contradictions and filling gaps** in the supervision data\u202f[S1][S2].",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.65,
+      "latency_s": 1.2,
+      "evidence_retrieved": true,
+      "answer_f1": 0.126,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies that Overton uses techniques from the Snorkel project to learn source accuracies, which matches the reference answers. All specific claims about tagging sources, learning accuracy, and incorporating probabilities into the loss function are directly supported by passage S2."
+      }
+    },
+    {
+      "paper_id": "1909.09070",
+      "question_id": "91336f12ab94a844b66b607f8621eb8bbd209f32",
+      "question": "What supervised baselines did they compare with?",
+      "kind": "answerable",
+      "references": [
+        "direct combination; supervised pre-training",
+        "direct combination baseline; supervised pre-training baseline",
+        "The direct combination baseline; The supervised pre-training baseline",
+        "direct combination baseline; supervised pre-training baseline"
+      ],
+      "answer": "The authors evaluated their Figure\u2011Caption Correspondence (FCC) model against **two supervised baselines** that were trained on a classification task using the SciGraph taxonomy:\n\n1. **Direct\u2011combination baseline** \u2013 the vision and language networks are trained separately, their soft\u2011max outputs are multiplied (scalar product) and a fixed threshold (0.325) decides whether a figure and caption match.  \n2. **Supervised\u2011pre\u2011training baseline** \u2013 the feature\u2011extraction trunks of the two networks are frozen, assembled in the FCC architecture, and only the top fully\u2011connected layers are trained on the same SciGraph classification task.\n\nBoth baselines use the same feature\u2011extraction back\u2011bones as the FCC model, with a 128\u2011neuron ReLU\u2011activated fully\u2011connected layer followed by a softmax over the target classes[S2].",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.78,
+      "latency_s": 1.04,
+      "evidence_retrieved": true,
+      "answer_f1": 0.059,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies the two supervised baselines (direct combination and supervised pre-training) as requested, and all details provided are explicitly supported by passage S2."
+      }
+    },
+    {
+      "paper_id": "1910.02677",
+      "question_id": "23cbf6ab365c1eb760b565d8ba51fb3f06257d62",
+      "question": "What are the baseline models?",
+      "kind": "answerable",
+      "references": [
+        "PBMT-R, Hybrid, SBMT+PPDB+SARI, DRESS-LS, Pointer+Ent+Par, NTS+SARI, NSELSTM-S and DMASS+DCSS",
+        "BIBREF12; BIBREF33; BIBREF9; BIBREF10; BIBREF17; BIBREF15; BIBREF35; BIBREF16"
+      ],
+      "answer": "The paper compares its proposed ACCESS system against a set of previously published text\u2011simplification systems that serve as baselines.  According to the experimental results (Table\u202f2) the baseline models include:\n\n| Baseline model | Brief description |\n|----------------|-------------------|\n| **PBMT\u2011R** | Phrase\u2011based machine\u2011translation system with a reranking step[S6] |\n| **Hybrid** | Model that generates very simple (short) sentences, achieving the lowest FKGL but lower SARI[S6] |\n| **SBMT+PPDB+SARI** (Xu\u202fet\u202fal.,\u202f2016) | Syntax\u2011based MT model augmented with the PPDB paraphrase database and fine\u2011tuned toward SARI[S5] |\n| **DRESS\u2011LS** | A recent simplification system (details not given in the excerpt)[S6] |\n| **Pointer+Ent+Par** | Pointer\u2011generator model with entity and paraphrase handling[S6] |\n| **NTS+SARI** (Nisioi\u202fet\u202fal.,\u202f2017) | Standard Seq2Seq model that selects the second beam\u2011search hypothesis during decoding, tuned for SARI[S7] |\n| **NSELSTM\u2011S** | Neural sequence\u2011to\u2011sequence model with an LSTM encoder\u2011decoder (details not given in the excerpt)[S6] |\n| **DMASS+DCSS** (Zhao\u202fet\u202fal.,\u202f2018) | Seq2Seq model that integrates the Simple\u202fPPDB database as a dynamic memory and re\u2011weights loss to favor simpler words[S2] |\n\nThese systems constitute the baselines against which the ACCESS model (with control tokens NbChars0.95\u202f+\u202fLevSim0.75, optionally +\u202fWordRank0.75) is evaluated[S6].",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.6,
+      "latency_s": 1.16,
+      "evidence_retrieved": true,
+      "answer_f1": 0.074,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "partly",
+        "unsupported_claims": [
+          "PBMT-R is a Phrase-based machine-translation system with a reranking step",
+          "Pointer+Ent+Par is a Pointer-generator model with entity and paraphrase handling",
+          "NSELSTM-S is a Neural sequence-to-sequence model with an LSTM encoder-decoder"
+        ],
+        "reason": "The system correctly identifies all baseline models listed in the reference answers and Table 2. However, it provides specific descriptions for PBMT-R, Pointer+Ent+Par, and NSELSTM-S that are not present in the provided passages (which only list their names and scores), making those specific claims ungrounded."
+      }
+    },
+    {
+      "paper_id": "1910.07973",
+      "question_id": "3a33512d253005ac280ee9ca4f9dfa69aa38d48f",
+      "question": "Which four QA datasets are examined?",
+      "kind": "answerable",
+      "references": [
+        "(1) WikiPassageQA BIBREF13; (2) InsuranceQA (version 1.0) BIBREF14; (3) Quasar-t BIBREF15; (4) SearchQA BIBREF16",
+        "WikiPassageQA; InsuranceQA; Quasar-t; SearchQA",
+        "WikiPassageQA; InsuranceQA; Quasar-t; SearchQA"
+      ],
+      "answer": "The passage\u2011level experiments evaluate BERT embeddings on the following four question\u2011answering datasets:\n\n1. **WikiPassageQA**\u202f[Cohen et\u202fal.,\u202f2018]  \n2. **InsuranceQA** (version\u202f1.0)\u202f[Feng et\u202fal.,\u202f2016]  \n3. **Quasar\u2011t**\u202f[Dhingra et\u202fal.,\u202f2017]  \n4. **SearchQA**\u202f[Dunn et\u202fal.,\u202f2017]  \n\nThese four datasets are listed in the paper\u2019s description of the QA evaluation setting[S2].",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.84,
+      "latency_s": 0.75,
+      "evidence_retrieved": true,
+      "answer_f1": 0.29,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly lists the four QA datasets (WikiPassageQA, InsuranceQA, Quasar-t, SearchQA) exactly as specified in the reference answers and supported by passage S2."
+      }
+    },
+    {
+      "paper_id": "1910.07973",
+      "question_id": "a17fc7b96753f85aee1d2036e2627570f4b50c30",
+      "question": "Do they report results only on English data?",
+      "kind": "unanswerable",
+      "references": [],
+      "answer": "Yes. All of the experiments in the paper are conducted on English resources. The passage\u2011level evaluation is performed on four English question\u2011answering corpora\u2014WikiPassageQA, InsuranceQA (v1.0), Quasar\u2011t and SearchQA\u2014\u200band the sentence\u2011level evaluation uses the English benchmark suite provided by the SentEval toolkit\u202f[S3][S5]. No non\u2011English datasets are mentioned.",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.6,
+      "latency_s": 1.01,
+      "judge": {
+        "correctness": "incorrect",
+        "grounded": "partly",
+        "unsupported_claims": [
+          "Yes. All of the experiments in the paper are conducted on English resources.",
+          "No non-English datasets are mentioned."
+        ],
+        "reason": "The reference answers indicate the question is unanswerable, meaning the provided text does not explicitly state the language of the datasets or confirm that *only* English data was used. The system answer asserts a definitive 'Yes' and claims no non-English datasets are mentioned, which is an inference not explicitly supported by the provided passages (which list dataset names but do not specify their language or the absence of others)."
+      }
+    },
+    {
+      "paper_id": "1910.07973",
+      "question_id": "c6170bb09ba2a416f8fa9b542f0ab05a64dbf2e4",
+      "question": "What is the BM25 baseline?",
+      "kind": "unanswerable",
+      "references": [],
+      "answer": "The **BM25 baseline** refers to the traditional\u202fOkapi\u202fBM25 retrieval model that is used as a lexical\u2011matching reference point for the passage\u2011ranking experiments. In the paper the authors compare BERT\u2011derived passage embeddings against this classic information\u2011retrieval method on several QA datasets. The BM25 scores reported in the experiments serve as the baseline performance:\n\n| Dataset | Metric | BM25 score |\n|---------|--------|------------|\n| **WikiPassageQA** | MAP |\u202f53.7 |\n|  | P@5 |\u202f19.5 |\n|  | P@10 |\u202f11.5 |\n| **InsuranceQA** | P@1 |\u202f60.2 |\n|  | P@5 |\u202f19.5 |\n|  | P@10 |\u202f10.9 |\n| **Quasar\u2011t** | R@1 |\u202f38.7 |\n|  | R@5 |\u202f59.2 |\n|  | R@10 |\u202f66.0 |\n| **SearchQA** | R@1 |\u202f50.5 |\n|  | R@5 |\u202f83.3 |\n|  | R@10 |\u202f90.9 |\n\nThese numbers are taken from Table\u202f3 of the paper, which lists the BM25 results alongside those of BERT\u2011based embeddings and other models\u202f[S1]. The authors explicitly state that BM25 is the baseline against which they evaluate BERT passage embeddings\u202f[S2][S4].",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.6,
+      "latency_s": 8.2,
+      "judge": {
+        "correctness": "incorrect",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The reference answers indicate that the question is unanswerable (likely because the paper does not define BM25, only uses it as a baseline), but the system provided a detailed definition and data table. While the system's answer is factually grounded in the provided passages (which contain the data and mention BM25 as a baseline), it contradicts the reference answer's determination that the question is unanswerable."
+      }
+    },
+    {
+      "paper_id": "1911.03090",
+      "question_id": "441be93e2830cc0fc65afad6959db92754c9f5a8",
+      "question": "Do they test against the large version of RoBERTa?",
+      "kind": "answerable",
+      "references": [
+        "For GLUE bencmark no, for dataset MRPC, SST-B, SST-2 and COLA yes.",
+        "Yes",
+        "Yes"
+      ],
+      "answer": "Yes. The study evaluates the large variant of RoBERTa (RoBERTaLARGE). Results for this model are reported in the paper\u2019s tables, e.g., Table\u202f2 shows RoBERTaLARGE\u2019s performance on the GLUE development sets, and Table\u202f5 presents development\u2011set results for RoBERTaLARGE when different numbers of layers are frozen during fine\u2011tuning[S4][S7].",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.79,
+      "latency_s": 5.88,
+      "evidence_retrieved": true,
+      "answer_f1": 0.179,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies that the large version of RoBERTa is tested, which matches the reference answers. The specific claims about Table 2 and Table 5 are directly supported by passages S4 and S7."
+      }
+    },
+    {
+      "paper_id": "1911.03977",
+      "question_id": "54002c15493d4082d352a66fb9465d65bfe9ddca",
+      "question": "What are special architectures this review focuses on that are related to multimodal fusion?",
+      "kind": "answerable",
+      "references": [
+        "attention mechanism; bilinear pooling",
+        "attention mechanism; bilinear pooling"
+      ],
+      "answer": "The review highlights two \u201cspecial\u201d fusion architectures that have become central in multimodal deep\u2011learning research:\n\n* **Attention mechanisms** \u2013 architectures that use attention to integrate the unimodal representations (e.g., text\u2011to\u2011image or image\u2011to\u2011text)\u202f[S2][S4][S5].  \n* **Bilinear pooling** \u2013 architectures that combine modalities via bilinear (tensor\u2011product) operations, often referred to as bilinear pooling\u202f[S2][S4][S5].\n\nThese two mechanisms are singled out as the primary special architectures for multimodal fusion in the surveyed literature.",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.81,
+      "latency_s": 0.72,
+      "evidence_retrieved": false,
+      "answer_f1": 0.091,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies 'attention mechanisms' and 'bilinear pooling' as the special architectures, which matches the reference answers. These claims are explicitly supported by passages S2, S4, and S5."
+      }
+    },
+    {
+      "paper_id": "1911.11025",
+      "question_id": "69a46a227269c3aac9bf9d7c3d698c787642f806",
+      "question": "Where do the supportive tweets about women come from? Are they automatically or manually generated?",
+      "kind": "answerable",
+      "references": [
+        "Manualy (volunteers composed them)",
+        "Volunteers submitted many of these positivitweets through an online form"
+      ],
+      "answer": "The \u201cpositivitweets\u201d that ParityBOT posts are **written by human volunteers**.  Volunteers submit encouraging messages, facts about women in politics and other uplifting content through an online form.  Each submission is then reviewed, copy\u2011edited and fact\u2011checked before the bot broadcasts it on Twitter\u202f\u2014\u202fthe bot itself handles the posting, but the content originates from manual, volunteer\u2011authored contributions[S3].",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.63,
+      "latency_s": 0.92,
+      "evidence_retrieved": true,
+      "answer_f1": 0.133,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies that the tweets are manually generated by volunteers via an online form, which matches the reference answers. All specific details regarding the submission process and review steps are directly supported by passage S3."
+      }
+    },
+    {
+      "paper_id": "1912.11637",
+      "question_id": "a98ae529b47362f917a398015c8525af3646abf0",
+      "question": "What datasets they used for evaluation?",
+      "kind": "answerable",
+      "references": [
+        "For En-De translation the newstest 2014 set from WMT 2014 En-De translation dataset, for En-Vi translation the tst2013 from IWSLT 2015 dataset. and for De-En translation the teste set from IWSLT 2014.",
+        "newstest 2014; tst2013; Following BIBREF21, we used the same test set with around 7K sentences.; MSCOCO 2014 test set; Enwiki8"
+      ],
+      "answer": "The authors evaluated the Explicit\u202fSparse\u202fTransformer on three different kinds of tasks, each with its own benchmark data:\n\n| Task | Evaluation datasets |\n|------|----------------------|\n| **Neural Machine Translation (NMT)** | \u2022 **English\u2011to\u2011German (En\u2011De)** \u2013 the WMT\u202f2014 En\u2011De training set (\u2248\u202f4.5\u202fM sentence pairs) with newstest\u202f2013 for validation and newstest\u202f2014 for testing[S1]. <br>\u2022 **English\u2011to\u2011Vietnamese (En\u2011Vi)** \u2013 the IWSLT\u202f2015 training set (\u2248\u202f133\u202fK sentence pairs); tst2012 used for validation and tst2013 for testing[S1]. <br>\u2022 **German\u2011to\u2011English (De\u2011En)** \u2013 the IWSLT\u202f2014 training set (\u2248\u202f160\u202fK sentence pairs); a 7\u202fK\u2011sentence validation set and the same\u2011size test set as in Edunov\u202fet\u202fal. (2018)[S1]. |\n| **Image Captioning** | \u2022 **Microsoft COCO\u202f2014** \u2013 123,287 images, each paired with five descriptive sentences. The standard Karpathy splits are used, with 5\u202f000 images for validation and 5\u202f000 images for testing[S2]. |\n| **Language Modeling** | \u2022 **Enwiki8** \u2013 a large\u2011scale character\u2011level corpus of 100\u202fM bytes of Wikipedia text (90\u202fM bytes for training, 5\u202fM bytes each for validation and test)[S3]. |\n\nThus, the evaluation covered the WMT\u202f2014 En\u2011De, IWSLT\u202f2015 En\u2011Vi, IWSLT\u202f2014 De\u2011En translation datasets, the MS\u202fCOCO\u202f2014 image\u2011captioning dataset, and the Enwiki8 character\u2011level language\u2011modeling corpus.",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.88,
+      "latency_s": 1.04,
+      "evidence_retrieved": true,
+      "answer_f1": 0.172,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies all datasets mentioned in the reference answers (WMT 2014 En-De, IWSLT 2015 En-Vi, IWSLT 2014 De-En, MSCOCO 2014, and Enwiki8) and provides accurate details supported by the retrieved passages."
+      }
+    },
+    {
+      "paper_id": "2002.06851",
+      "question_id": "7561bd3b8ba7829b3a01ff07f9f3e93a7b8869cc",
+      "question": "What extractive models were trained on this dataset?",
+      "kind": "answerable",
+      "references": [
+        "LEAD-$k$; TextRank; LexRank; SumBasic; C_SKIP",
+        "LEAD-$k$; TextRank; LexRank; SumBasic; C_SKIP"
+      ],
+      "answer": "The authors trained a set of standard extractive summarization baselines on the GameWikiSum corpus.  \nAccording to the paper, the extractive models evaluated are:\n\n* **LEAD\u2011k** (specifically LEAD\u20113 and LEAD\u20115) \u2013 a simple baseline that selects the first *k* sentences of the document\u202f[S2][S4]  \n* **TextRank** \u2013 a graph\u2011based ranking method\u202f[S2][S4]  \n* **LexRank** \u2013 another graph\u2011based ranking method\u202f[S2][S4]  \n* **SumBasic** \u2013 a frequency\u2011based sentence\u2011selection approach\u202f[S2][S4]  \n* **C\u202fSKIP** \u2013 an embedding\u2011based model that leverages word embeddings\u202f[S2][S4]  \n* **SemSenSum** \u2013 a semantic\u2011sentence\u2011graph model that combines two types of sentence embeddings\u202f[S2][S4]\n\nThese six models (plus the two LEAD\u2011k variants) constitute the extractive systems that were trained and evaluated on GameWikiSum.\u202f[S1] also discusses their performance relative to each other.",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.68,
+      "latency_s": 1.03,
+      "evidence_retrieved": true,
+      "answer_f1": 0.061,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly lists all the extractive models mentioned in the reference answers (LEAD-k, TextRank, LexRank, SumBasic, C_SKIP) and additionally includes SemSenSum, which is also explicitly listed as an extractive baseline in the provided passages (S2). All claims are supported by the text."
+      }
+    },
+    {
+      "paper_id": "2002.08902",
+      "question_id": "6bce04570d4745dcfaca5cba64075242308b65cf",
+      "question": "what was the baseline?",
+      "kind": "answerable",
+      "references": [
+        "BiGRU+CRF",
+        "BiGRU+CRF"
+      ],
+      "answer": "The baseline model used in the experiments was a **BiGRU\u202f+\u202fCRF** architecture.\u202fWhen evaluated on the MSRA\u20112006 Chinese NER dataset it achieved\u202f**Precision\u202f=\u202f92.54\u202f%**,\u202f**Recall\u202f=\u202f88.20\u202f%**, and **F1\u202f=\u202f90.32\u202f%**[S1][S2].",
+      "refused": false,
+      "citations": {
+        "has_citation": true,
+        "invalid_citations": []
+      },
+      "heuristic_grounding": 0.85,
+      "latency_s": 0.64,
+      "evidence_retrieved": true,
+      "answer_f1": 0.0,
+      "judge": {
+        "correctness": "correct",
+        "grounded": "yes",
+        "unsupported_claims": [],
+        "reason": "The system answer correctly identifies the baseline as BiGRU+CRF, matching the reference answers. All specific metrics (Precision, Recall, F1) and the dataset name are explicitly supported by passages S1 and S2."
+      }
+    }
+  ]
+}
