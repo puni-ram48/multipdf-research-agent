@@ -31,3 +31,6 @@ setup_project.py
 test_groq.py
 # Evaluation downloads and caches (PDFs, parsed blocks, indexes)
 eval/data/
+
+# Backend logs (rotating files)
+logs/

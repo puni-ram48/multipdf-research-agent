@@ -152,6 +152,18 @@ streamlit run frontend/app.py --server.port 8501
 
 Access the app at `http://localhost:8501` and the API docs at `http://localhost:8000/docs`.
 
+#### Several users and logs
+
+Several people can use the app at the same time: each upload gets its own session (a random id), and a slow upload or answer for one person does not block the others. Uploads are parsed one at a time (`MAX_CONCURRENT_INGESTIONS=1`) to stay within a laptop's RAM, so a second upload waits until the first one finishes.
+
+Logs go to the console and to `logs/backend.log` (rotating, 3 x 5 MB). Every line carries the request id, which is also returned in the `X-Request-ID` header and shown with errors in the UI, so one user's request can be found among everyone else's. Each answer logs where the time went, for example:
+
+```text
+[INFO] [5b2352111fdc] chat session=9958...ced4c rewritten=False broad=False chunks=7 cited=3 refused=False rewrite_ms=0 retrieve_ms=43 llm_ms=2110 total_ms=2167
+```
+
+Logs contain metadata only (timings, counts, status codes), never questions, answers or PDF text. Set `LOG_FORMAT=json` for log tools.
+
 ---
 
 ### 4. Running via Docker Compose

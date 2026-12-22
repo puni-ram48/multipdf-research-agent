@@ -40,6 +40,17 @@ class Settings(BaseSettings):
     RRF_K: int = 60                  # Reciprocal Rank Fusion constant (standard value from Cormack et al., 2009)
     MAX_MEMORY_TURNS: int = 6         # Number of Q&A turns retained in conversation memory
 
+    # Several users at once
+    # Parsing + embedding a PDF needs ~1-2 GB of RAM at peak; two at once could run a
+    # 16 GB laptop out of memory, so further uploads wait for a free slot. Chat is not limited.
+    MAX_CONCURRENT_INGESTIONS: int = 1
+    INDEX_CACHE_SIZE: int = 8         # session indexes kept in RAM (each ~1-5 MB) instead of reloaded per question
+
+    # Logging
+    LOG_LEVEL: str = "INFO"
+    LOG_FORMAT: str = "text"          # "text" for reading in a terminal, "json" for log tools
+    LOG_FILE: str = "logs/backend.log"   # rotating file next to the console output; "" = console only
+
     # PostgreSQL Database Configuration
     POSTGRES_USER: str = "postgres"
     POSTGRES_PASSWORD: str = "mysecretpassword"

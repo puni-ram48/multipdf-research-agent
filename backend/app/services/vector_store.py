@@ -1,10 +1,14 @@
 import os
+import re
 import shutil
+import threading
+from collections import OrderedDict
 from typing import List, Optional, Tuple
 from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
 
 from app.core.config import settings
+from app.schemas.chat import SESSION_ID_PATTERN
 from app.services.embedding import embedding_service
 from app.services.keyword_search import KeywordIndex, reciprocal_rank_fusion
 
@@ -13,47 +17,76 @@ class VectorStoreService:
     def __init__(self, base_storage_path: str = settings.INDEX_STORAGE_PATH):
         self.base_storage_path = base_storage_path
         os.makedirs(self.base_storage_path, exist_ok=True)
+        # Recently used session indexes stay in RAM: loading from disk and rebuilding
+        # the BM25 index on every question is wasted work. Least recently used go first.
+        self._cache: "OrderedDict[str, FAISS]" = OrderedDict()
+        self._cache_lock = threading.Lock()
 
     def _get_session_index_path(self, session_id: str) -> str:
         """Returns the local storage directory for a given session FAISS index."""
+        # The API validates session ids already; checked again here because this is
+        # where an unsafe id ("../x") would turn into a path outside the index folder.
+        if not re.fullmatch(SESSION_ID_PATTERN, session_id or ""):
+            raise ValueError(f"Invalid session id: {session_id!r}")
         return os.path.join(self.base_storage_path, f"faiss_{session_id}")
+
+    def _remember(self, session_id: str, store: FAISS) -> None:
+        with self._cache_lock:
+            self._cache[session_id] = store
+            self._cache.move_to_end(session_id)
+            while len(self._cache) > max(0, settings.INDEX_CACHE_SIZE):
+                self._cache.popitem(last=False)
+
+    def _forget(self, session_id: str) -> None:
+        with self._cache_lock:
+            self._cache.pop(session_id, None)
 
     def build_index(self, session_id: str, chunks: List[Document]) -> FAISS:
         """
         Builds a new FAISS vector store or appends new document chunks 
         to an existing session index.
+
+        Appending works on a fresh copy loaded from disk, never on the cached
+        object, so a question being answered from the old index at the same
+        time is not affected. The cache then switches to the new index.
         """
         index_path = self._get_session_index_path(session_id)
         embeddings = embedding_service.get_embeddings()
 
         # If an index already exists for this session, append new chunks
         if os.path.exists(os.path.join(index_path, "index.faiss")):
-            existing_vector_store = FAISS.load_local(
+            vector_store = FAISS.load_local(
                 index_path,
                 embeddings,
                 allow_dangerous_deserialization=True
             )
-            existing_vector_store.add_documents(chunks)
-            existing_vector_store.save_local(index_path)
-            return existing_vector_store
+            vector_store.add_documents(chunks)
         else:
             # Create a brand new index if none exists
             vector_store = FAISS.from_documents(chunks, embedding=embeddings)
-            vector_store.save_local(index_path)
-            return vector_store
+        vector_store.save_local(index_path)
+        self._remember(session_id, vector_store)
+        return vector_store
 
     def load_index(self, session_id: str) -> Optional[FAISS]:
         """Loads an existing session FAISS vector store index if available."""
         index_path = self._get_session_index_path(session_id)
+        with self._cache_lock:
+            cached = self._cache.get(session_id)
+            if cached is not None:
+                self._cache.move_to_end(session_id)
+                return cached
         if not os.path.exists(os.path.join(index_path, "index.faiss")):
             return None
 
         embeddings = embedding_service.get_embeddings()
-        return FAISS.load_local(
+        store = FAISS.load_local(
             index_path,
             embeddings,
             allow_dangerous_deserialization=True
         )
+        self._remember(session_id, store)
+        return store
 
     @staticmethod
     def wants_references(query: str) -> bool:
@@ -138,6 +171,7 @@ class VectorStoreService:
     def delete_index(self, session_id: str) -> bool:
         """Deletes a session FAISS index folder."""
         index_path = self._get_session_index_path(session_id)
+        self._forget(session_id)
         if os.path.exists(index_path):
             shutil.rmtree(index_path)
             return True

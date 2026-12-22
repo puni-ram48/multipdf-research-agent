@@ -1,4 +1,5 @@
 import re
+import time
 from typing import Any, Dict, List, Optional, Tuple
 
 from langchain_core.documents import Document
@@ -22,7 +23,7 @@ Guidelines:
 - For comparison questions, address each paper separately (sources name their paper) before comparing.
 - Resolve references like 'that', 'it', or 'this' using the conversation history above.
 - If the answer is not contained within the sources, say exactly:
-"This information is not available in the provided research papers."
+"{refusal}"
 - Do NOT infer facts that the sources do not support.
 
 Sources:
@@ -31,6 +32,8 @@ Sources:
 Question: {question}
 
 Answer:"""
+
+REFUSAL_SENTENCE = "This information is not available in the provided research papers."
 
 REWRITE_PROMPT = """Rewrite the user's latest question into a single standalone search query for retrieving passages from research papers.
 Replace pronouns and references ("it", "that model", "the second paper", "its results") with the specific method, model or dataset names from the conversation.
@@ -179,7 +182,8 @@ class RAGEngineService:
             rewritten = _message_text(self.rewrite_llm.invoke([HumanMessage(content=prompt)]).content)
             rewritten = rewritten.strip().strip('"').strip()
             if rewritten and len(rewritten) < 500:
-                logger.info(f"Query rewrite: {question!r} -> {rewritten!r}")
+                # DEBUG only: questions can reveal what is in a user's private papers
+                logger.debug(f"Query rewrite: {question!r} -> {rewritten!r}")
                 return rewritten
         except Exception as e:
             logger.warning(f"Query rewrite failed ({e}); using original question.")
@@ -287,8 +291,11 @@ class RAGEngineService:
         passes persist=False so nothing is written to Postgres).
         """
 
+        t0 = time.perf_counter()
+
         # 1. Turn follow-ups into standalone queries
         search_query = self.rewrite_query(session_id, question, papers=vector_store_service.paper_names(db))
+        t_rewrite = time.perf_counter()
 
         # 2. Retrieval depth based on query intent (intent is read from the user's own words)
         broad = self.is_broad_summary_query(question) or self.is_broad_summary_query(search_query)
@@ -298,16 +305,19 @@ class RAGEngineService:
             k=settings.SEARCH_TOP_K if broad else settings.RETRIEVAL_K,
             broad=broad,
         )
+        t_retrieve = time.perf_counter()
 
         context = self.format_context(source_docs)
 
         # 3. Prompt with conversation history
         history_text = self.format_memory_for_prompt(session_id)
         history_block = f"\nConversation history so far:\n{history_text}\n" if history_text else ""
-        prompt = ANSWER_PROMPT.format(history_block=history_block, context=context, question=question)
+        prompt = ANSWER_PROMPT.format(
+            history_block=history_block, context=context, question=question, refusal=REFUSAL_SENTENCE)
 
         # 4. Generate
         answer = normalize_citations(self._generate(prompt))
+        t_generate = time.perf_counter()
 
         # 5. Score, remember, cite, persist
         faithfulness = self.compute_faithfulness_score(answer, "\n".join(d.page_content for d in source_docs))
@@ -315,6 +325,15 @@ class RAGEngineService:
         citations = self.build_citations(source_docs)
         if persist:
             save_chat_turn_to_db(session_id, question, answer, faithfulness, citations)
+
+        # One line per answer: where the time went and what came out (no question/answer text)
+        cited = {int(n) for n in re.findall(r"\[S(\d+)\]", answer)}
+        logger.info(
+            f"chat session={session_id} rewritten={search_query != question} broad={broad} "
+            f"chunks={len(source_docs)} cited={len(cited)} refused={REFUSAL_SENTENCE.lower() in answer.lower()} "
+            f"rewrite_ms={(t_rewrite - t0) * 1000:.0f} retrieve_ms={(t_retrieve - t_rewrite) * 1000:.0f} "
+            f"llm_ms={(t_generate - t_retrieve) * 1000:.0f} total_ms={(time.perf_counter() - t0) * 1000:.0f}"
+        )
 
         response = ChatResponse(
             question=question,

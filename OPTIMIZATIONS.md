@@ -17,6 +17,7 @@ This document details the step-by-step engineering challenges, debugging process
 9. **Hybrid Search (BM25 + Dense with Reciprocal Rank Fusion)**
 10. **Answer Evaluation (LLM-as-Judge on QASPER)**
 11. **How Much to Trust These Numbers (Sample Size and Constraints)**
+12. **Several Users at Once, and Logs to Debug Them**
 
 ---
 
@@ -371,4 +372,82 @@ The scripts are built to scale without code changes: everything is cached and re
 * **Judge calibration**: measure how often the judge agrees with human labels on a sample before trusting it at scale.
 * **Pass/fail thresholds tied to the use case** (for example ≥95% grounded, ≤2% ungrounded claims), checked automatically on every change, like the unit tests in CI.
 * **Live monitoring**: refusal rate, user feedback, p95 latency and cost per question over time.
+
+---
+
+## 12. Several Users at Once, and Logs to Debug Them
+
+### 🚨 Problem
+
+Before sharing the app with 2-3 friends, two questions had to be answered: does one person's upload or question slow down everyone else, and when something goes wrong for one of them, can it be found in the logs?
+
+### 🔍 Root Causes
+
+1. **One slow request froze the whole server.** `/chat` and `/ingest` were `async def`, but everything inside them blocks: Docling parsing, embedding, FAISS and the Groq call. In an `async def`, blocking code holds the server's only event loop, so no other request runs until it returns. Measured with a test that replaces the slow work with a 1.5 s sleep:
+   * 3 users asking at the same time took **4.5 s**, because the questions ran one after another.
+   * `/health` waited until another user's chat had finished.
+   * A 1-minute PDF upload therefore froze the app for everybody for that minute.
+2. **Session ids were unchecked file paths.** The session id is used as a folder name (`faiss_<id>`), and the server accepted any value from the client. An id like `../../x` could read, write or delete outside the index folder.
+3. **Session ids were short.** 8 hex characters (32 bits). The session id is what keeps one user's private papers apart from another's.
+4. **Every question reloaded the index.** FAISS was loaded from disk and the BM25 index rebuilt on every question.
+5. **Groq errors became a bare 500.** With the free tier shared by everyone (8K tokens/minute), hitting the limit showed users "Internal Server Error".
+6. **Logs could not be traced per user.** Plain lines with no request id or timings, so two users' log lines were mixed with no way to separate them. The query-rewrite line also printed the user's question.
+
+### 🛠️ Solution
+
+| Change | How |
+| --- | --- |
+| Blocking work off the event loop | `/chat` is a plain `def`, which FastAPI runs in its thread pool. `/ingest` reads the upload asynchronously, then parses and embeds in `run_in_threadpool` |
+| One turn per session at a time | A per-session lock (`app/core/concurrency.py`): a second question in the same chat waits for the first, so the conversation memory stays in order. Different users never wait for each other |
+| Limit on memory-heavy uploads | A semaphore, `MAX_CONCURRENT_INGESTIONS=1`. Parsing + embedding is the app's memory peak (section 8), so a second upload waits for a free slot instead of risking an out-of-memory crash. Chat is not limited |
+| No deadlock | Uploads take the session lock first, then the global slot. Chat only takes the session lock, so no cycle is possible |
+| Safe session ids | Only `[A-Za-z0-9_-]{1,64}` is accepted, at the API (422/400) and again where the path is built. New sessions get a full random UUID (122 bits) |
+| Index cache | The 8 most recently used session indexes stay in RAM (`INDEX_CACHE_SIZE`). An upload appends to a fresh copy, then swaps it in, so a question being answered at the same time is unaffected |
+| Clear errors | Groq rate limit → **429** "please wait a minute and ask again". Groq outage → **503**. Anything unexpected → **500** with the request id, and the traceback goes to the log, not to the user |
+| Request ids in logs | A middleware gives each request an id, puts it on every log line of that request (a context variable, which also reaches worker threads) and returns it in `X-Request-ID`. The UI shows it with errors, so a friend can report "request id 5b2352111fdc" |
+| Timings per answer | One line per answer: `rewrite_ms`, `retrieve_ms`, `llm_ms`, `total_ms`, chunks, citations, refused. Per upload: time waited for a slot, embedding time, total time |
+| Privacy | Logs hold metadata only. Questions, answers and PDF text stay in the session and in Postgres. The query-rewrite line moved to DEBUG |
+| Log files | Console plus `logs/backend.log`, rotating 3 x 5 MB so the disk cannot fill. `LOG_FORMAT=json` for log tools |
+
+### 📈 Results
+
+* **Tests** (`backend/tests/test_concurrency.py`, 14 new tests, 44 in total). The first two failed on the old code and pass now:
+  * `/health` answers while another user's chat is running.
+  * 3 users' questions run in parallel, under 3 s instead of 4.5 s.
+  * Turns of one session never overlap.
+  * Unsafe session ids are rejected.
+  * Groq errors map to 429/503.
+  * Unexpected errors return the request id.
+  * Log lines carry their request's id.
+  * The cache drops the least recently used session.
+* **Real server**: two users uploaded at the same time while `/health` was probed every 0.5 s. The real Docling parser and Groq calls were used, but with the small `all-MiniLM-L6-v2` embedding model, because only 1.5 GB of RAM was free.
+
+| What was checked | Result |
+| --- | --- |
+| Second upload waited for the first | yes, 18.6 s (logged as `ingest waited 18.6s`) |
+| `/health` during both uploads | median **3 ms**, worst 1.4 s (was: blocked for the whole upload) |
+| Questions from users A and B at once | 1.8 s and 2.2 s, overlapping |
+| User C with no papers | answered in 19 ms while A and B waited for Groq |
+| Isolation | user B's answer cited only user B's paper |
+| Session id `../../x` | rejected, HTTP 422 |
+
+The worst `/health` time of 1.4 s comes from Docling using every CPU core while it parses. Requests are still served, just more slowly while a parse runs.
+
+### 🧭 Choices and Alternatives
+
+| Option | Decision | Why |
+| --- | --- | --- |
+| Thread pool for blocking endpoints | **Chosen** | One-line change per endpoint, standard FastAPI practice; 40 threads are far more than 2-3 users need |
+| Several uvicorn worker processes | Not chosen | Each process loads its own models (~2-3 GB with Docling + bge-large), too much for 16 GB. Conversation memory and the cache would not be shared either |
+| Async Groq client (`ainvoke`) | Not chosen | Would need the whole pipeline to be async; FAISS and embeddings would still block. Threads give the same result here |
+| One global lock around everything | Not chosen | Simplest, but it is the old behaviour: users wait for each other |
+| Job queue (Celery/RQ + Redis) for uploads | Next step at larger scale | Uploads would survive a browser refresh and could show progress, but it adds a broker and a worker process. It becomes worth it when uploads queue up regularly |
+| structlog / loguru | Not chosen | The standard library covers request ids, rotation and JSON in ~50 lines, with no new dependency |
+| Tracing (Langfuse) | Phase 4 | Request ids and timings answer "what happened to this request"; tracing adds the prompts and LLM calls per step, which needs consent from users |
+
+### ⚠️ Known Limits
+
+* **One process only**: conversation memory, locks and the cache live in the server process. A restart forgets the chat memory (the indexes on disk survive).
+* **The Groq free tier is shared by everyone**: about 100 answers per day in total, and two long questions in the same minute can hit the per-minute limit (the user now sees "please wait a minute").
+* **The session id is the only access control**: anyone who has an id can ask about that session's papers. Logins come with deployment in Phase 4.
 
